@@ -178,7 +178,7 @@
   .notes h3{margin:0 0 4px;font-size:15px}
   .notes ul{margin:0;padding:14px 16px 14px 30px;background:#f6f8fa;border-radius:14px;font-size:14px;line-height:1.8}
   .notes .howto ul{background:#faf6f7}
-  footer{text-align:center;font-size:12px;color:#999;padding:0 0 24px}
+  footer{text-align:center;font-size:12px;color:#777;padding:0 0 24px}
 
   /* ===== 第23弾 ===== */
   /* 使い方：最初は畳んでおく */
@@ -242,6 +242,24 @@
   @media (min-width:1100px) and (min-aspect-ratio:5/4){.pages{max-width:1600px}}
   @media (orientation:landscape) and (max-height:520px){.pages{max-width:none}.pages>*{height:34px;font-size:13.5px}.pages small{font-size:9px}}
   @media (max-width:699px) and (orientation:portrait){#fig{max-height:calc(100vh - 322px);max-height:calc(100svh - 322px)}}
+  /* タブと中身の間の空白（両ページ共通） */
+  .pages,.hero .pages{padding-bottom:16px}
+  @media(max-width:699px){.pages,.hero .pages{padding-bottom:10px}}
+  @media (orientation:landscape) and (max-height:520px){.pages,.hero .pages{padding-bottom:6px}}
+  /* 説明欄：続きがある時は下をぼかす。スマホでは大事な文を先に */
+  .info.more{-webkit-mask-image:linear-gradient(#000 calc(100% - 26px),rgba(0,0,0,.12));mask-image:linear-gradient(#000 calc(100% - 26px),rgba(0,0,0,.12))}
+  .info .empty{height:100%;margin:0;display:grid;place-items:center;color:#8a8086;font-size:14px}
+  @media (min-width:700px){.info{height:216px}.fig{max-height:calc(100vh - var(--heroH) - 326px);max-height:calc(100svh - var(--heroH) - 326px)}}
+  @media (min-width:1100px) and (min-aspect-ratio:5/4){.info{height:190px}}
+  @media (max-width:699px),(orientation:landscape) and (max-height:520px){
+    .info .icat,.info .lg{display:none}
+    .info p{margin-top:2px}
+    .info .tag{font-size:11px;padding:0 8px;margin-top:1px}
+    .info .empty{font-size:13px;margin:0}
+  }
+  @media (max-width:699px){.info{height:114px;line-height:1.45}}
+  @media (orientation:landscape) and (max-height:520px){.info{height:98px;line-height:1.45}}
+  @media (max-width:699px) and (orientation:portrait){#fig{max-height:calc(100vh - 378px);max-height:calc(100svh - 378px)}}
 </style>
 
 </head>
@@ -737,7 +755,7 @@ const CATS = [
 const COL = {1:'var(--c1)',2:'var(--c2)',3:'var(--c3)',4:'var(--c4)',5:'var(--c5)',6:'var(--c6)'};
 
 // ===== 1音ずつの説明 =====
-const NASAL_HEAD = '鼻音：口の中を完全にふさいだまま軟口蓋を下げて、声を鼻からだけ出す音です（母音で鼻に抜けすぎる「開鼻声」とは別もの）。';
+const NASAL_HEAD = '鼻音：口の中を完全にふさいだまま軟口蓋を下げて、声を鼻からだけ出す音です<span class="lg">（母音で鼻に抜けすぎる「開鼻声」とは別もの）</span>。';
 const NOTE = {
   m:  NASAL_HEAD+'<br>「ま行」は、上下のくちびるを閉じて口の出口をふさぎます。くちびるを開くと、そのまま母音につながります。',
   'ɸ':'上下のくちびるを近づけて、狭いすき間から息をこすらせて出します。ろうそくの火を、そっと吹く時の形に近いです。',
@@ -809,7 +827,8 @@ if(document.fonts) document.fonts.ready.then(setThTop);
 // スマホ：部位の名前の文字を大きくした分、ふりがなと図の説明の行を少し離す
 if(matchMedia('(max-width:699px)').matches){
   document.querySelectorAll('#names .nm').forEach(g=>{ const t=g.querySelectorAll('text'); t[0].setAttribute('y', +t[1].getAttribute('y')-13); });
-  document.getElementById('vfState').setAttribute('y',143);
+  document.getElementById('vfState').setAttribute('y',142.5);
+  document.getElementById('vfPanel').setAttribute('transform','translate(128,642) scale(0.78)');
 }
 // 指で触る端末では、図の中のタップできる場所を広くする
 if(matchMedia('(pointer:coarse)').matches) document.querySelectorAll('#hits circle').forEach(c=>c.setAttribute('r',24));
@@ -847,8 +866,8 @@ function kindKey(ipa){ const c=CONS[ipa]; return (c.kind==='stop' && c.opt && !p
 
 function stateTags(ipa){
   const kind=kindKey(ipa), voiced=!VOICELESS.has(ipa), vel=velumUpFor(kind);
-  let out = `<span class="tag">声帯：${voiced?'ふるえる（声あり）':'ふるえない（息だけ）'}</span>`;
-  out += `<span class="tag">軟口蓋：${vel?'上がる（鼻への道をふさぐ）':'下がったまま'}</span>`;
+  let out = `<span class="tag">声帯：${voiced?'ふるえる<span class="lg">（声あり）</span>':'ふるえない<span class="lg">（息だけ）</span>'}</span>`;
+  out += `<span class="tag">軟口蓋：${vel?'上がる<span class="lg">（鼻への道をふさぐ）</span>':'下がったまま'}</span>`;
   if(kind==='nasal') out += `<span class="tag">声の出口：鼻だけ</span>`;
   return out;
 }
@@ -876,7 +895,7 @@ const onTable = e=>{
     document.querySelectorAll(`.vh[data-v="${v}"]`).forEach(e=>e.classList.add('on'));
     endLid(); lightVowel(v); setVelum(false); V.forEach(x=>target[x]=0); target[v]=1; target.fold=1; kick();
     info.innerHTML = `<div class="ihead"><span class="big" style="color:#d6336c">${v}</span><b class="iname">母音「${v}」の舌の形</b></div>
-      <p>${VNOTE[v]}</p><p><span class="tag">声帯：ふるえる（声あり）</span><span class="tag">軟口蓋：下がったまま（鼻腔の響きも使う）</span></p>`;
+      <p>${VNOTE[v]}</p><p><span class="tag">声帯：ふるえる<span class="lg">（声あり）</span></span><span class="tag">軟口蓋：下がったまま<span class="lg">（鼻腔の響きも使う）</span></span></p>`;
   }
 };
 cardsEl.addEventListener('click', onTable);
@@ -898,7 +917,12 @@ info.addEventListener('click', e=>{
     showConsInfo(gest.ipa, c, k.innerHTML);
   }
 });
-const INFO0 = '';
+const INFO0 = '<p class="empty">表の文字を選択ッ!!</p>';
+info.innerHTML = INFO0;
+// 説明に続きがある時だけ、下をぼかして知らせる
+const infoMore=()=>info.classList.toggle('more', info.scrollHeight-info.clientHeight-info.scrollTop>6);
+new MutationObserver(()=>{ info.scrollTop=0; infoMore(); }).observe(info,{childList:true});
+info.addEventListener('scroll',infoMore,{passive:true}); addEventListener('resize',infoMore);
 function reset(){
   clearSel(); stopGesture(); V.forEach(x=>target[x]=0); target.fold=0; kick();
   info.innerHTML = INFO0;
@@ -1797,7 +1821,7 @@ document.querySelector('.pages').addEventListener('click',e=>{ const a=e.target.
   @media(min-width:700px) and (orientation:portrait){
     .steps button{min-height:clamp(50px,6vw,62px);font-size:clamp(17px,2.1vw,22px)}.steps i{width:30px;height:30px;font-size:17px}
     body[data-step="1"] .stage{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);grid-template-areas:"lx minis" "pitch pitch" "flow flow"}
-    body[data-step="2"] .stage{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:12px;grid-template-areas:"fig lx" "choice choice" "pitch pitch" "info info"}
+    body[data-step="2"] .stage{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:12px;grid-template-areas:"fig lx" "pitch pitch" "choice choice" "info info"}
     body[data-step="2"] .choice button{min-height:clamp(60px,7.8vw,82px);font-size:clamp(19px,2.4vw,25px)}
     body[data-step="2"] .pitch{padding:clamp(14px,2.1vw,24px)}body[data-step="2"] .pitch input{height:48px}
     body[data-step="2"] .info h2{font-size:clamp(22px,2.8vw,29px)}body[data-step="2"] .info p{font-size:clamp(18px,2.3vw,24px)}
@@ -1817,16 +1841,16 @@ document.querySelector('.pages').addEventListener('click',e=>{ const a=e.target.
     .pages,.wrap{max-width:1600px}
     .steps button{font-size:17px}
     body[data-step="1"] .stage{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-areas:"lx pitch" "lx flow" "lx minis"}
-    body[data-step="2"] .stage{--w:min(50% - 8px,max(300px,(100vh - 368px)*1.03));grid-template-columns:repeat(2,var(--w));justify-content:center;column-gap:14px;grid-template-areas:"fig lx" "choice choice" "pitch info"}
-    body[data-step="2"] #c3{grid-template-columns:repeat(4,minmax(0,1fr))}
+    body[data-step="2"] .stage{--w:min(50% - 8px,max(300px,(100vh - 444px)*1.03));grid-template-columns:repeat(2,var(--w));justify-content:center;column-gap:14px;grid-template-areas:"fig lx" "pitch pitch" "choice info"}
+    body[data-step="2"] #c3{grid-template-columns:repeat(2,minmax(0,1fr))}
     .bars{font-size:clamp(12px,1.9vh,18px)}
-    body[data-step="1"] #lx{max-height:max(300px,calc(100vh - 165px));max-height:max(300px,calc(100svh - 165px))}
+    body[data-step="1"] #lx{max-height:max(300px,calc(100vh - 189px));max-height:max(300px,calc(100svh - 189px))}
     .choice button{font-size:15.5px;min-height:46px}.flow4 li{font-size:16.5px;padding-top:8px;padding-bottom:8px}
     .minis{max-width:min(460px,52vh)}.info p{font-size:16px;min-height:3.5em}.info h2{font-size:19px}
   }
   /* 横に長い画面：図2枚の右にボタンと説明 */
   @media(min-width:700px) and (min-aspect-ratio:3/2){
-    body[data-step="2"] .stage{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"fig lx choice" "fig lx pitch" "fig lx info";row-gap:12px;align-content:center}
+    body[data-step="2"] .stage{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"fig lx pitch" "fig lx choice" "fig lx info";row-gap:12px;align-content:center}
     body[data-step="2"] #c3{grid-template-columns:1fr 1fr}
     body[data-step="2"] .choice button{font-size:14.5px}
     .bars{font-size:min(1.05vw,17px);align-self:center;margin:0;transform:translateY(calc((min(100vw,1600px) - 60px)/3*.36))}
@@ -1838,7 +1862,7 @@ document.querySelector('.pages').addEventListener('click',e=>{ const a=e.target.
     #fig,body[data-step="1"] #lx{max-height:84vh;max-height:84svh}
     .pFig,body[data-step="1"] .pLx{position:sticky;top:8px}
     .minis{max-width:340px}
-    body[data-step="2"] .stage{grid-template-areas:"fig lx choice" "fig lx pitch" "fig lx bars" "fig lx info"}
+    body[data-step="2"] .stage{grid-template-areas:"fig lx pitch" "fig lx choice" "fig lx bars" "fig lx info"}
     .bars{grid-area:bars;width:100%;font-size:13px;transform:none}.pLx{position:sticky;top:8px}
     body[data-step="2"] #lx .lt{display:none}
   }
@@ -1866,6 +1890,21 @@ document.querySelector('.pages').addEventListener('click',e=>{ const a=e.target.
   #e48067,#e48525,#e52577,#e56673,#e48797,#e49071,#e53191,#e57288,#e58193{display:none!important}
   #vfPanel,#vfLead,#vfLeadDot{display:none}
   #fig .lbl:not(.keep){display:none}
+  /* タブと中身の間の空白（両ページ共通） */
+  .pages,.hero .pages{padding-bottom:16px}
+  @media(max-width:699px){.pages,.hero .pages{padding-bottom:10px}}
+  @media (orientation:landscape) and (max-height:520px){.pages,.hero .pages{padding-bottom:6px}}
+  body[data-step] #txt.fit p{font-size:var(--fs)}
+  /* 下に送ってもタブが残る */
+  :root{--tabH:72px}
+  .pages{padding-bottom:24px;position:sticky;top:0;z-index:20}
+  .steps{top:var(--tabH);padding-top:0}
+  @media(max-width:699px){:root{--tabH:62px} .pages{padding-bottom:16px}}
+  @media(orientation:landscape) and (max-height:520px){
+    :root{--tabH:50px} .pages{padding-bottom:10px;max-width:none}.pages>*{height:34px;font-size:13.5px}.pages small{font-size:9px}
+    #fig,body[data-step="1"] #lx,body[data-step="2"] #lx{max-height:calc(100vh - 62px);max-height:calc(100svh - 62px)}
+    .pFig,.pLx,body[data-step="1"] .pLx{top:calc(var(--tabH) + 4px)}
+  }
 </style>
 </head>
 <body data-step="1">
@@ -1873,7 +1912,7 @@ document.querySelector('.pages').addEventListener('click',e=>{ const a=e.target.
 <div class="wrap">
 <h1 class="vhide">美しい高い声の出し方</h1>
 <nav class="steps" id="steps">
-  <button data-n="1"><i>1</i>声帯を伸ばす</button><button data-n="2"><i>2</i>美しい高い声</button>
+  <button data-n="1"><i>1</i>高音が出る仕組み</button><button data-n="2"><i>2</i>良い例・悪い例</button>
 </nav>
 <main class="stage">
 <div class="pFig" data-s="2">
@@ -2336,14 +2375,14 @@ document.querySelector('.pages').addEventListener('click',e=>{ const a=e.target.
 </svg>
 </div>
 <div class="side">
-  <div class="choice" id="c3" data-s="2"><button class="ok" data-m="good">○ 美しい高い声</button><button class="ng" data-m="stuck">× 出ない</button><button class="ng" data-m="shout">× 怒鳴る・叫ぶ</button><button class="ng" data-m="squeeze">× 喉を閉めて絞り出す</button></div>
   <div class="pitch" data-s="1 2">
     <div class="row"><span>声帯の開閉<br>1秒に <span class="num" id="hz"></span> 回（<span id="nn"></span>）</span>
       <span class="sp"><button id="auto">自動で動かす</button><button id="snd" data-s="1">音を鳴らす</button></span></div>
     <input id="pit" type="range" min="0" max="1000" value="0" aria-label="声の高さ">
     <div class="ends"><span>低い</span><span>高い</span></div>
   </div>
-  <ol class="flow4" id="flow4" data-s="1"><li>輪状甲状筋が縮む</li><li>甲状軟骨と輪状軟骨が近づく</li><li>声帯が長く薄く伸びる</li><li>速く開閉して高い声になる</li></ol>
+  <div class="choice" id="c3" data-s="2"><button class="ok" data-m="good">○ 美しい高音</button><button class="ng" data-m="stuck">× 高音が出ない</button><button class="ng" data-m="shout">× 怒鳴る・叫ぶ</button><button class="ng" data-m="squeeze">× 喉が絞まる</button></div>
+  <ol class="flow4" id="flow4" data-s="1"><li>輪状甲状筋が縮む</li><li>甲状軟骨と輪状軟骨が近づく</li><li>声帯が長く薄く引き伸ばされる</li><li>声帯が素早く開閉して高い声が出る</li></ol>
   <div class="minis" data-s="1">
     <figure><svg viewBox="0 0 150 150"><g id="mTop"></g></svg><figcaption>上から見た声帯<b id="mT1"></b></figcaption></figure>
     <figure><svg viewBox="0 0 150 150"><g id="mCut"></g></svg><figcaption>声帯の断面<b id="mT2"></b></figcaption></figure>
@@ -3097,10 +3136,10 @@ const tens=mk(fig,'g',{fill:'none',stroke:'#e8202a','stroke-width':4.5,'stroke-l
 ['M196,486 l9,9 l-9,9 l9,9 l-9,9 l9,9','M226,492 l9,9 l-9,9 l9,9 l-9,9 l9,9','M256,506 l9,9 l-9,9 l9,9 l-9,9 l9,9','M246,616 l8,9 l-8,9 l8,9 l-8,9 l8,9 l-8,9','M366,668 l9,10 l-9,10 l9,10 l-9,10 l9,10 l-9,10 l9,10','M390,668 l9,10 l-9,10 l9,10 l-9,10 l9,10 l-9,10 l9,10'].forEach(d=>mk(tens,'path',{d}));
 let step=1, m3='good', p=0, auto=true, t0=performance.now(), cur={st:0,pr:.35,sq:0};
 const T3={
- good:['良い声のまま、高い方へ','喉の共鳴空間は広いまま。輪状甲状筋が声帯をしっかり伸ばすので、ゆとりのある高音になります。'],
- stuck:['声帯が伸びきらない','息の圧力も、輪状甲状筋の力も弱いままです。ヘニャヘニャなので、高い声になりません。'],
- shout:['怒鳴ったり叫んだりしたら負け','声帯が伸びない分を、息の力で押し上げています。息が供給過多になり、声が荒れます。'],
- squeeze:['喉が閉まらないように要注意','首や舌が力んで喉仏が上がり、声帯も強く閉じすぎています。喉の共鳴空間がつぶれて、固い声になります。']};
+ good:['声帯がしっかり伸びている','どの音域も喉の共鳴空間は広いまま。輪状甲状筋が声帯を引き伸ばすので、聴き心地の良い高音が出る。'],
+ stuck:['声帯が伸びないし息も足りない','輪状甲状筋の力と、息の圧力が足りていない状態。声帯が短く厚いままだと高音を出すことはできない。'],
+ shout:['怒鳴ったり叫んだりしたら負け','声帯を伸ばせないことを、強い息で誤魔化している。喉仏が上がって空間も狭くなって暴れた声になる。'],
+ squeeze:['狭い空間から無理やり絞り出す','首や舌が過度に力んでしまい、声帯も強く閉じすぎて共鳴空間も狭い。固い声になるし喉を痛めやすい。']};
 function text(){ const t=T3[m3]; $('txt').innerHTML=`<h2>${t[0]}</h2><p>${t[1]}</p>`; $('txt').classList.toggle('bad',m3!=='good');
  fig.setAttribute('viewBox',step===2?'-120 236 540 524':'0 236 420 524');
  $('steps').querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.n===step));
@@ -3238,6 +3277,15 @@ $('pit').oninput=e=>{auto=false;p=e.target.value/1000;text();};
 $('auto').onclick=()=>{auto=!auto;t0=performance.now();text();};
 $('snd').onclick=()=>sound(!on);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&on)sound(false);});
+// ②の解説文：4つとも2行に収まる文字の大きさを、画面の幅に合わせて選ぶ（4つとも同じ大きさ。13pxより小さくはしない）
+function fitInfo(){ if(step!==2) return; const box=$('txt'); box.classList.remove('fit');
+ const q=document.createElement('p'); q.style.cssText='visibility:hidden;position:absolute;min-height:0;margin:0'; box.appendChild(q);
+ q.style.width=box.querySelector('p').clientWidth+'px'; const base=parseFloat(getComputedStyle(box.querySelector('p')).fontSize);
+ const ok=(fs,n)=>{ q.style.fontSize=fs+'px'; q.style.lineHeight='20px'; return Object.values(T3).every(t=>{ q.textContent=t[1]; return q.offsetHeight<=20*n+2; }); };
+ let best=base; out: for(const n of [2,3,4]) for(let f=base;f>=13;f-=.25) if(ok(f,n)){ best=f; break out; }
+ q.remove(); box.style.setProperty('--fs',best+'px'); box.classList.add('fit'); }
+addEventListener('resize',fitInfo); if(document.fonts) document.fonts.ready.then(fitInfo);
+$('steps').addEventListener('click',fitInfo);
 text(); requestAnimationFrame(tick);
 })();
 <\/script>
