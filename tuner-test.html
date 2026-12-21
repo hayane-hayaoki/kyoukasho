@@ -150,7 +150,6 @@
   .shin{position:relative;width:min(460px,100%);height:100%;max-height:100vh;max-height:100dvh;overflow-y:scroll;overscroll-behavior:contain;touch-action:pan-y;background:#fff;padding:58px 16px 24px;display:block;-webkit-overflow-scrolling:touch}.shin>details+details{margin-top:12px}   /* 中身が長い時は、つぶさずに下へ送れるようにする */
   .x{position:absolute;top:10px;right:10px;width:40px;height:40px;padding:10px;border:0;background:none;border-radius:50%}.x svg{display:block;width:100%;height:100%;stroke:#5d6a71;stroke-width:1.8;stroke-linecap:round}
   .opt{padding:14px 16px 16px!important}
-  .dg{margin:12px 0 0;padding:10px 14px;border:1px dashed #c3d0d7;border-radius:10px;font-size:12px;line-height:1.7;color:#5d6a71;white-space:pre-wrap;font-family:inherit}
   /* 設定の中身 */
   details{border-radius:14px;background:#fff;border:1px solid #c3d0d7;overflow:hidden}
   summary{display:flex;align-items:center;min-height:42px;cursor:pointer;font-size:13.5px;font-weight:500;color:var(--sub);list-style:none;padding:0 16px}
@@ -217,14 +216,13 @@
         <div><span>鍵盤が鳴っている間</span><div class="seg" data-k="kbm"><button data-v="1" class="on">測らない</button><button data-v="0">測る</button></div></div>
         <div><span>グラフの長さ</span><div class="seg" data-k="len"><button data-v="3">3秒</button><button data-v="5" class="on">5秒</button><button data-v="10">10秒</button></div></div>
       </div></details>
-      <pre class="dg" id="dg"></pre>
-      <details class="fold"><summary>このチューナーの特徴</summary><div class="in">
+            <details class="fold"><summary>このチューナーの特徴</summary><div class="in">
         <h3>歌専用</h3><p class="tx2">声の出る高さだけを探します。ギターの低い弦や、金物の高い音などは最初から探しません。基準は冊子と同じ <b>A=442Hz</b>。青く光るのは、心得と同じ<b>上下5cent</b>の中に入った時です。</p>
         <h3>倍音ではなく、基音を測る</h3><p class="tx2">声は、一番低い「基音」と、その2倍・3倍・4倍…の高さの「倍音」が重なってできています。「い」「う」や、響きの多い声では、基音より倍音の方が大きいこともよくあります。一番大きい音だけを拾う作りのチューナーは、ここでだまされて、1オクターブ上（2倍音）や、1オクターブと5度上（3倍音）を表示してしまいます。このチューナーは、波が何秒ごとに繰り返すか（＝基音の高さ）を探すので、母音や声の色が変わっても、歌っている高さそのものを測れます。</p>
         <h3>針が暴れない</h3><p class="tx2">声はビブラートや息で細かく揺れています。直前の数回の真ん中の値を使い、さらに少しゆっくり追いかけるので、針が落ち着きます。別の音へ移った時は、すぐに動きます。一瞬だけ1オクターブ跳んだ時は測り間違いとして無視し、続いた時だけ本当に跳んだと判断します。</p>
         <h3>音の動きが見える</h3><p class="tx2">過去5秒の高さを線で残します。しゃくり上げ、ビブラートの幅と速さ、語尾の下がり方など、針だけでは見えない癖がハッキリ分かります。</p>
         <h3>鍵盤つき</h3><p class="tx2">鍵盤で音を取って、すぐに歌って確かめられます。鍵盤が鳴っている間は、チューナーがその音を拾わないように休みます。歌っている音の鍵盤には色が付きます。</p>
-        <h3>女声と男声の違い</h3><p class="tx2">探す高さの範囲が違います。<b>女声はD3〜D6のあたり、男声はC♯2〜B5のあたり</b>（男声は裏声の高い所まで）。範囲をしぼるほど、オクターブの測り間違いが減ります。声より高い「シャー」という雑音を削る位置も、女声と男声で変えています。楽譜は、女声はト音記号、男声は下に8の付いたト音記号（とても低い音はヘ音記号）。鍵盤は、女声C3〜C6、男声C2〜C5。</p>
+        <h3>女声と男声の違い</h3><p class="tx2">声を探す範囲は、どちらを選んでも同じです（低いC2のあたりから、高いD6のあたりまで）。男性が女声のままで歌っても、ちゃんと測れます。切り替わるのは、楽譜の記号（女声はト音記号、男声は下に8の付いたト音記号。とても低い音はヘ音記号）と、鍵盤の範囲（女声C3〜C6、男声C2〜C5）です。前に選んだ方を覚えておきます。</p>
         <h3>苦手なこと</h3><p class="tx2">声の高さにある音なら、ピアノでも隣の人の声でも拾います。1人で、静かめの場所で使ってください。声の出だしやかすれた声では、時々オクターブを間違えます。</p>
       </div></details>
 </div></div>
@@ -408,7 +406,7 @@ function drawSF(){ if(VIEW!=='s')return; const z=fitCv(cvs); if(!z)return; const
 
 // ===================== マイクと、測る仕組み =====================
 let ac=null, stream=null, an=null, lp=[], hp=null, buf=null, dbuf=null, tr=null, raf=0, OPT={tau:.12,gate:.003};
-const RANGE={f:[150,1200],m:[70,1000]}, CUT={f:2400,m:1800}, LOW={f:120,m:60};
+const RANGE={f:[65,1200],m:[65,1200]}, CUT={f:2400,m:2400}, LOW={f:55,m:55};   // 女声・男声で同じ（切り替えるのは、楽譜の記号と鍵盤の範囲だけ）
 function setRange(){ if(!hp)return; lp.forEach(b=>b.frequency.value=CUT[G]); hp.frequency.value=LOW[G]; tr=new Tracker(OPT); }
 async function start(){
   $('err').hidden=true;
@@ -444,11 +442,10 @@ function loop(){
   hist.push([now,s.on&&s.raw!==null?s.raw:null]); while(hist.length&&now-hist[0][0]>LEN+.2)hist.shift();
   if(s.on){ last=s.m; tLast=now; show(s.m,'on'); } else if(last!==null&&now-tLast<60) show(last,'hold'); else show(null,'idle');
   fa.getFloatFrequencyData(fd); pushSpec(now); if(s.on&&r)measureSF(now); drawSF();
-  try{ drawGraph(now); }catch(e){ dErr=String(e&&e.message||e); }
-  if(!$('menu').hidden)diag(now);
+  drawGraph(now);
 }
 $('mic').onclick=()=>stream?stop():start();
-$('sex').onclick=e=>{ const b=e.target.closest('button'); if(!b||b.dataset.g===G)return; G=b.dataset.g; [...$('sex').children].forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b);}); last=null; hist=[]; setRange(); memo=''; show(null,'idle'); home(); drawGraph(ac?ac.currentTime:0); };
+$('sex').onclick=e=>{ const b=e.target.closest('button'); if(!b||b.dataset.g===G)return; G=b.dataset.g; try{localStorage.setItem('tuner-g',G);}catch(_){} [...$('sex').children].forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b);}); last=null; hist=[]; setRange(); memo=''; show(null,'idle'); home(); drawGraph(ac?ac.currentTime:0); };
 document.querySelectorAll('.opt .seg').forEach(s=>s.onclick=e=>{ const b=e.target.closest('button'); if(!b)return; [...s.children].forEach(x=>x.classList.toggle('on',x===b)); const k=s.dataset.k,v=+b.dataset.v;
   if(k==='len'){ LEN=v; } else if(k==='good'){ GOOD=v; memo=''; redraw(); } else if(k==='kbm'){ KBM=v; if(!v)muteUntil=0; } else if(k==='glow'){ GLOW=v; memo=''; redraw(); } else { OPT[k]=v; if(tr)tr.o[k]=v; } });
 // ほかのアプリやページに移ったら、マイクを止める（iPhone・iPadのマイク使用中の印を消すため）
@@ -461,17 +458,12 @@ $('gear').onclick=()=>{ $('menu').hidden=false; };
 $('menuX').onclick=()=>{ $('menu').hidden=true; };
 $('menu').addEventListener('click',e=>{ if(e.target===$('menu'))$('menu').hidden=true; });
 document.addEventListener('keydown',e=>{ if(e.key==='Escape')$('menu').hidden=true; });
-// ===================== 診断（iPadで線が出ない原因を調べるため。直ったら消す） =====================
-let dErr='なし';
-function diag(now){ const pts=hist.filter(p=>p[1]!==null), lp=pts[pts.length-1], k=geo(cv.clientWidth||1);
-  $('dg').textContent=['線の点の数：'+pts.length, '最後の高さ：'+(lp?lp[1].toFixed(2):'—')+'（横の位置 '+(lp?k.X(lp[1]).toFixed(0):'—')+'）', '最後の時刻：'+(lp?(now-lp[0]).toFixed(2)+'秒前':'—'),
-    '線の図の大きさ：'+cv.clientWidth+'×'+cv.clientHeight+'（中身 '+cv.width+'×'+cv.height+'）', '表示中：'+(VIEW==='g'?'音の動き':'響き')+(cv.hidden?'（線の図は隠れている）':''),
-    '画面：'+innerWidth+'×'+innerHeight+' 倍率'+devicePixelRatio, 'エラー：'+dErr].join('\n'); }
 let again=false;   // 戻ってきた時に、自動でマイクを入れ直すか
 document.addEventListener('visibilitychange',()=>{ if(document.hidden){ if(stream){ again=true; stop(); } } else if(again){ again=false; start(); } });
 window.addEventListener('pagehide',()=>{ if(stream)stop(); });
 document.addEventListener('pointerdown',()=>{ if(ac&&ac.state!=='running'&&ac.state!=='closed')ac.resume().catch(()=>{}); },true);
 new ResizeObserver(()=>{ redraw(); drawGraph(ac?ac.currentTime:0); drawSF(); }).observe(document.body);
+try{ const g=localStorage.getItem('tuner-g'); if(g==='m')$('sex').children[1].click(); }catch(_){}   // 前に男声を選んでいたら、男声で開く
 show(null,'idle'); drawGraph(0); home(); requestAnimationFrame(fitH); $('lv').lastChild.style.bottom=((Math.log10(OPT.gate)+4)/3.5*100)+'%';
 </script>
 </body>
