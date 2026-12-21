@@ -104,26 +104,33 @@
 
   /* いまの音：小さな楽譜・音の名前・ズレの数字・物差し */
   .meter{border:1px solid #a3b3bb;border-radius:14px;padding:14px 18px 8px}
-  .now{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:6px 12px;min-height:116px}
-  .cn{display:flex;align-items:center;gap:14px}
-  .now svg{display:block;width:84px;height:116px;overflow:visible}
-  .nm{font-family:"Acc","Noto Sans",sans-serif;font-size:46px;font-weight:600;line-height:1.05;white-space:nowrap;min-width:1.6em}
-  .hz{font-family:"Acc","Noto Sans",sans-serif;font-size:15px;font-weight:500;color:var(--sub);white-space:nowrap}
-  .meter.idle .hz{color:#b4c0c6}
-  .ct{font-family:"Acc","Noto Sans",sans-serif;font-size:28px;font-weight:600;white-space:nowrap;text-align:right}.ct small{font-size:13px;font-weight:500;color:var(--sub);margin-left:3px}
+  .now{display:flex;flex-direction:column;align-items:center;gap:2px;padding-top:4px}
+  .cn{display:flex;align-items:center;gap:18px}
+  .now svg{display:block;width:124px;height:172px;overflow:visible}
+  .nm{font-family:"Acc","Noto Sans",sans-serif;font-size:76px;font-weight:600;line-height:1;white-space:nowrap;min-width:1.7em}
+  .nb{display:flex;align-items:baseline;gap:22px;min-height:28px}
+  .hz{font-family:"Acc","Noto Sans",sans-serif;font-size:14px;font-weight:500;color:var(--sub);white-space:nowrap}
+  .ct{font-family:"Acc","Noto Sans",sans-serif;font-size:20px;font-weight:600;color:#4c5a61;white-space:nowrap}.ct small{font-size:12.5px;font-weight:500;color:var(--sub);margin-left:3px}
   .ct.ng{color:#c8330f}
-  .meter.idle .nm,.meter.idle .ct{color:#b4c0c6}
+  .meter.idle .nm,.meter.idle .ct,.meter.idle .hz{color:#b4c0c6}
   .meter.hold .now,.meter.hold .rul{opacity:.4}
   .rul{display:block;margin-top:6px}.rul svg{display:block;width:100%;overflow:visible}.rul text{font-family:"Acc","Noto Sans",sans-serif;fill:#5d6a71;text-anchor:middle;font-size:11.5px}
 
   /* 鍵盤（押すと鳴る。いま歌っている音の鍵盤に色が付く） */
-  .kb{border:1px solid #a3b3bb;border-radius:14px;padding:10px 12px;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+  .kb{touch-action:manipulation;user-select:none;-webkit-user-select:none}
   .kb svg{display:block;width:100%;cursor:pointer}.kb text{font-family:"Acc","Noto Sans",sans-serif;font-size:10.5px;fill:#5d6a71;text-anchor:middle;pointer-events:none}
   /* 音の動きのグラフ */
   .shape{border:1px solid #a3b3bb;border-radius:14px;padding:12px 16px 12px}
   .shape .h{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:26px}
-  #gr{display:block;width:100%;height:var(--gh,300px);margin-top:8px}
+  #gr,#sp{display:block;width:100%;height:var(--gh,260px)}
+  .lc{flex:1;min-width:0;display:flex;flex-direction:column}
+  .seg.sm{height:36px}.seg.sm button{font-size:14px;padding:0 14px}.vw .h{min-height:36px}.hd{margin:0 0 0 auto;font-size:12.5px;color:var(--sub)}
+  .sfc{margin:6px 0 0;font-size:12.5px;color:var(--sub)}
 
+  /* 響き（3000Hz前後の倍音） */
+  .sfv{margin:0 0 0 auto;font-family:"Acc","Noto Sans",sans-serif;font-size:17px;font-weight:600;white-space:nowrap}.sfv small{font-size:12px;font-weight:500;color:var(--sub);margin-left:2px}
+  .sfm{margin:8px 0 6px}.bar{height:10px;border-radius:5px;background:#e3eff5;overflow:hidden}.bar i{display:block;height:100%;width:0;background:#22bdf0;border-radius:5px}
+  .sfl{display:flex;justify-content:space-between;font-size:11.5px;color:var(--sub);margin-top:3px}
   /* 特徴の折りたたみ（音程のページと同じ形） */
   details.fold{border:1px solid #a9d3e5}
   .fold summary{min-height:44px;font-size:15px;font-weight:700;color:var(--ink);background:#d8f1fb;padding:0 14px 0 0}
@@ -141,7 +148,7 @@
   .opt>div{display:grid;grid-template-columns:150px minmax(0,1fr);align-items:center;gap:10px;font-size:14px}
   .opt .seg{height:36px;justify-self:start}.opt .seg button{font-size:13.5px;padding:0 13px}
   /* 音量メーター：グラフの右に縦に（DAWのフェーダーの横のメーターのように）。赤い線より下は反応しない */
-  .gw{display:flex;gap:12px;align-items:stretch;margin-top:8px}.gw canvas{flex:1;min-width:0;margin-top:0!important}
+  .gw{display:flex;gap:12px;align-items:stretch;margin-top:10px}
   .vm{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px}.vm span{font-size:10.5px;color:var(--sub);white-space:nowrap}
   .lv{position:relative;flex:1;width:10px;border-radius:5px;background:#e3eff5;overflow:hidden}.lv i{position:absolute;left:0;right:0;bottom:0;height:0;background:#22bdf0}.lv i.lo{background:#b4c0c6}.lv b{position:absolute;left:0;right:0;height:2px;background:#d93d17}
 
@@ -150,20 +157,20 @@
 
   @media(min-width:700px) and (orientation:landscape){.wrap,footer{max-width:1600px}}
   /* タブレット縦 */
-  @media(min-width:700px) and (orientation:portrait){ .duo{grid-template-columns:minmax(0,1fr);gap:20px} #gr{--gh:340px} }
+  @media(min-width:700px) and (orientation:portrait){ .duo{grid-template-columns:minmax(0,1fr);gap:20px} .lc{--gh:340px} }
   /* スマホ縦 */
   @media(max-width:699px){
     .wrap{padding:0 10px}.stage{padding-top:10px}.duo{grid-template-columns:minmax(0,1fr);gap:12px}.col{gap:12px}
-    .meter{padding:10px 12px 6px}.now{gap:4px 6px;min-height:100px}.cn{gap:8px}.now svg{width:70px;height:100px}.hz{font-size:13px}
-    .nm{font-size:38px}.ct{font-size:23px}.shape{padding:10px 12px}#gr{--gh:220px}
+    .meter{padding:8px 12px 6px}.cn{gap:12px}.now svg{width:96px;height:133px}.hz{font-size:13px}
+    .nm{font-size:58px}.ct{font-size:18px}.shape{padding:10px 12px}.lc{--gh:220px}
     .opt>div{grid-template-columns:minmax(0,1fr)}.mic{padding:0 14px 0 7px}
     footer::before{left:10px;right:10px}
   }
   /* スマホ横 */
   @media(orientation:landscape) and (max-height:520px){
     .stage{padding-top:8px}.trial{padding-top:6px}.duo{gap:10px 18px}.col{gap:10px}
-    .seg{height:36px}.mic{height:36px}.meter{padding:6px 12px 4px}.now{min-height:88px;gap:2px 10px}.now svg{width:62px;height:88px}.hz{font-size:13px}
-    .nm{font-size:34px}.ct{font-size:22px}.shape{padding:8px 12px}#gr{--gh:200px}
+    .seg{height:36px}.mic{height:36px}.meter{padding:4px 12px 4px}.now{flex-direction:row;justify-content:center;gap:24px;padding-top:0}.nb{flex-direction:column;align-items:flex-start;gap:0}.now svg{width:72px;height:100px}.hz{font-size:13px}
+    .nm{font-size:48px}.ct{font-size:18px}.shape{padding:8px 12px}.lc{--gh:200px}
     footer{max-width:none;padding:20px 0 12px}footer::before{top:9px}
   }
 </style>
@@ -177,14 +184,16 @@
       <div class="tool t1"><div class="seg" id="sex" role="group" aria-label="声の種類"><button data-g="f" class="on" aria-pressed="true">女声</button><button data-g="m" aria-pressed="false">男声</button></div>
         <button class="mic" id="mic" aria-pressed="false"><svg viewBox="0 0 26 26" aria-hidden="true"><circle class="rg" cx="13" cy="13" r="12"/><path class="ic" d="M13 7.2a2.4 2.4 0 0 1 2.4 2.4v3.6a2.4 2.4 0 0 1-4.8 0V9.6A2.4 2.4 0 0 1 13 7.2zM8.8 12.6a4.2 4.2 0 0 0 8.4 0M13 16.8v2.4"/><rect class="sq" x="8.6" y="8.6" width="8.8" height="8.8" rx="1.3"/></svg><span id="micT">マイクON</span></button></div>
       <div class="meter idle" id="meter">
-        <div class="now"><p class="hz" id="hz">&nbsp;</p><div class="cn"><div id="st"></div><p class="nm" id="nm">—</p></div><p class="ct" id="ct">&nbsp;</p></div>
+        <div class="now"><div class="cn"><div id="st"></div><p class="nm" id="nm">—</p></div><div class="nb"><p class="ct" id="ct">&nbsp;</p><p class="hz" id="hz">&nbsp;</p></div></div>
         <div class="rul" id="rul"></div>
       </div>
-      <div class="kb" id="kb" role="group" aria-label="鍵盤"></div>
       <div class="say" id="err" hidden><h2 class="band ng">マイクが使えません</h2><p class="tx" id="errP"></p></div>
     </div>
     <div class="col">
-      <div class="shape"><div class="h"><p class="sub">音の動き<small id="grS">過去5秒</small></p></div><div class="gw"><canvas id="gr" aria-hidden="true"></canvas><div class="vm"><div class="lv" id="lv" title="入ってくる音の大きさ"><i></i><b></b></div><span>音量</span></div></div></div>
+      <div class="shape vw" id="vw"><div class="h"><div class="seg sm" id="vsel" role="group" aria-label="表示の切り替え"><button data-v="g" class="on" aria-pressed="true">音の動き</button><button data-v="s" aria-pressed="false">響き</button></div><p class="hd" id="grS">過去5秒</p><p class="sfv" id="sfV" hidden>&nbsp;</p></div>
+        <p class="sfc" id="sfC" hidden>3000Hz前後の倍音（シンガーズフォルマント）</p>
+        <div class="gw"><div class="lc"><canvas id="gr" aria-hidden="true"></canvas><canvas id="sp" aria-hidden="true" hidden></canvas><div class="sfm" id="sfM" hidden><div class="bar"><i id="sfI"></i></div><div class="sfl"><span>弱い</span><span>強い</span></div></div><div class="kb" id="kb" role="group" aria-label="鍵盤"></div></div>
+          <div class="vm"><div class="lv" id="lv" title="入ってくる音の大きさ"><i></i><b></b></div><span>音量</span></div></div></div>
       <details class="fold"><summary>このチューナーの特徴</summary><div class="in">
         <h3>歌専用</h3><p class="tx2">声の出る高さだけを探します。ギターの低い弦や、金物の高い音などは最初から探しません。基準は冊子と同じ <b>A=442Hz</b>。青く光るのは、心得と同じ<b>上下5cent</b>の中に入った時です。</p>
         <h3>倍音ではなく、基音を測る</h3><p class="tx2">声は、一番低い「基音」と、その2倍・3倍・4倍…の高さの「倍音」が重なってできています。「い」「う」や、響きの多い声では、基音より倍音の方が大きいこともよくあります。一番大きい音だけを拾う作りのチューナーは、ここでだまされて、1オクターブ上（2倍音）や、1オクターブと5度上（3倍音）を表示してしまいます。このチューナーは、波が何秒ごとに繰り返すか（＝基音の高さ）を探すので、母音や声の色が変わっても、歌っている高さそのものを測れます。</p>
@@ -197,6 +206,7 @@
       <details><summary>試し用の設定（仕上げたら消します）</summary><div class="opt">
         <div><span>針の落ち着き</span><div class="seg" data-k="tau"><button data-v=".06">弱</button><button data-v=".12" class="on">中</button><button data-v=".25">強</button></div></div>
         <div><span>反応する声の大きさ</span><div class="seg" data-k="gate"><button data-v=".001">小さい声も</button><button data-v=".003" class="on">ふつう</button><button data-v=".01">大きい声だけ</button></div></div>
+        <div><span>光る幅</span><div class="seg" data-k="glow"><button data-v="1">1本</button><button data-v="3" class="on">3本</button><button data-v="5">5本</button></div></div>
         <div><span>青く光る範囲</span><div class="seg" data-k="good"><button data-v="5" class="on">上下5cent</button><button data-v="10">上下10cent</button></div></div>
         <div><span>グラフの長さ</span><div class="seg" data-k="len"><button data-v="3">3秒</button><button data-v="5" class="on">5秒</button><button data-v="10">10秒</button></div></div>
       </div></details>
@@ -263,12 +273,12 @@ function staff(m,col){ const sp=9,W=84,H=116,top=H/2-2*sp,x=W-sp*1.6,ink='#222',
   return `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${g}</svg>`; }
 
 // ===================== 針（縦の線を並べたもの。左右50cent。いまの位置の線が光る。真ん中の上下5centに入ると、真ん中が青く光る） =====================
-const R=50,XP=10,NB=51;   // 2centごとに1本
+const R=50,XP=10,NB=51; let GLOW=3;   // GLOW：光る線の本数   // 2centごとに1本
 function drawRul(c,col){ const el=$('rul'),w=el.clientWidth; if(!w)return; const H=58,step=(w-2*XP)/(NB-1),bw=Math.max(2,Math.min(6,step*.5)); let g='';
   const inC=c!==null&&Math.abs(c)<=GOOD, at=c===null?null:(Math.max(-R,Math.min(R,c))+R)/2;   // at：何本目が光るか
   for(let i=0;i<NB;i++){ const v=i*2-R, x=XP+i*step, mid=Math.abs(v)<GOOD, z=v===0; let f=mid?'#c9ecfa':'#e9eef1';
-    if(c!==null){ if(inC){ const d=(Math.abs(v)-GOOD+1)/2; f=mid?'#00a0e3':d<=1?'#6ccaf1':d<=2?'#a8def6':f; }
-      else{ const d=Math.abs(i-at); f=d<.6?'#d93d17':d<1.6?'#ec8a72':d<2.6?'#f6c6b8':f; } }
+    if(c!==null){ const d=Math.abs(i-at), h=(GLOW-1)/2;   // いまの位置から何本目か
+      if(d<=h+.5)f=inC?'#00a0e3':'#d93d17'; else if(d<=h+1.5)f=inC?'#8fd6f4':'#f2a690'; }
     if(z&&inC)f='#0084bd';
     const W=z?bw*2.2:bw, y=z?0:4, h=z?H:H-8;   // 真ん中（0cent）の線は太く長く
     g+=`<rect x="${(x-W/2).toFixed(1)}" y="${y}" width="${W.toFixed(1)}" height="${h}" rx="${(W/2).toFixed(1)}" fill="${f}"/>`; }
@@ -281,7 +291,7 @@ function drawRul(c,col){ const el=$('rul'),w=el.clientWidth; if(!w)return; const
 let G='f', last=null;   // last：最後に測れた音（声が止まっても、薄くして残す）
 let memo='';
 function show(m,state){   // state：'on' 測れている／'hold' 声が止まった直後／'idle' まだ何も無い
-  const key=state+(m===null?'':Math.round(m*100))+G+GOOD+$('rul').clientWidth+'/'+kbOn; if(key===memo)return; memo=key;
+  const key=state+(m===null?'':Math.round(m*100))+G+GOOD+GLOW+$('rul').clientWidth+'/'+kbOn; if(key===memo)return; memo=key;
   const me=$('meter'); me.classList.toggle('idle',state==='idle'); me.classList.toggle('hold',state==='hold');
   if(m===null){ $('st').innerHTML=staff(null); $('nm').innerHTML='—'; $('ct').innerHTML='&nbsp;'; $('hz').innerHTML='&nbsp;'; $('ct').classList.remove('ng'); drawRul(null); drawKb(null); return; }
   const n=Math.round(m), c=Math.round((m-n)*100), ng=Math.abs(c)>GOOD, col=ng?'#d93d17':'#00a0e3';
@@ -294,12 +304,18 @@ function show(m,state){   // state：'on' 測れている／'hold' 声が止ま�
 // 女声はC3〜C6、男声はC2〜C5（3オクターブ）。押すと1.5秒ほど鳴る（鳴っている間は、チューナーが鍵盤の音を拾わないように休む）
 let kbOn=null, tone=null, muteUntil=0;
 const AMP=[0,1,.46,.26,.12,.05,.03];   // 音程のページと同じ音色
-function drawKb(sung,ng){ const el=$('kb'),W=el.clientWidth-24; if(W<=0)return; const lo=G==='f'?48:36,hi=lo+36, wh=[], H=window.innerWidth<700||window.innerHeight<=520?92:116;
-  for(let m=lo;m<=hi;m++)if(KN[m%12].length===1)wh.push(m); const ww=W/wh.length, bw=ww*.6, bh=H*.62; let g='',b='';
+// 鍵盤の形（音の動きの線も、これと同じ位置に出す）
+function geo(W){ const lo=G==='f'?48:36,hi=lo+36,wh=[]; for(let m=lo;m<=hi;m++)if(KN[m%12].length===1)wh.push(m);
+  const ww=W/wh.length,bw=ww*.6,cx={}; wh.forEach((m,i)=>{ cx[m]=(i+.5)*ww; if(m+1<=hi&&KN[(m+1)%12].length>1)cx[m+1]=(i+1)*ww; });
+  const X=v=>{ const a=Math.floor(v),f=v-a; if(a<lo)return cx[lo]-(lo-v)*ww/2; if(a>=hi)return cx[hi]+(v-hi)*ww/2; return cx[a]+(cx[a+1]-cx[a])*f; };
+  return{lo,hi,wh,ww,bw,cx,X}; }
+function drawKb(sung,ng){ const el=$('kb'),W=el.clientWidth; if(W<=0)return; const k=geo(W),{lo,hi,wh,ww,bw}=k, H=window.innerWidth<700||window.innerHeight<=520?92:116, bh=H*.62; let g='',b='';
   const fill=(m,blk)=>m===kbOn?'#3cc8f4':m===sung?(ng?(blk?'#d93d17':'#fbd3c7'):(blk?'#0090cf':'#b0e3f7')):blk?'#1d1d1d':'#fff';
-  wh.forEach((m,i)=>{ g+=`<rect data-m="${m}" x="${(i*ww+.5).toFixed(1)}" y=".5" width="${(ww-1).toFixed(1)}" height="${H-1}" rx="3" fill="${fill(m,0)}" stroke="#87969e" stroke-width="1"/>`;
+  // 白鍵：上は四角、下の角は丸い。黒鍵：下の角だけ丸い
+  const key=(x,w,h,r,top)=>`M${x.toFixed(1)} ${top}H${(x+w).toFixed(1)}V${(h-r).toFixed(1)}Q${(x+w).toFixed(1)} ${h} ${(x+w-r).toFixed(1)} ${h}H${(x+r).toFixed(1)}Q${x.toFixed(1)} ${h} ${x.toFixed(1)} ${(h-r).toFixed(1)}Z`;
+  wh.forEach((m,i)=>{ g+=`<path data-m="${m}" d="${key(i*ww+.5,ww-1,H-.5,3,.5)}" fill="${fill(m,0)}" stroke="#87969e" stroke-width="1"/>`;
     if(m%12===0)g+=`<text x="${(i*ww+ww/2).toFixed(1)}" y="${H-9}" style="font-size:${Math.min(10.5,ww*.55).toFixed(1)}px">C${m/12-1}</text>`;
-    if(m+1<=hi&&KN[(m+1)%12].length>1)b+=`<rect data-m="${m+1}" x="${((i+1)*ww-bw/2).toFixed(1)}" y=".5" width="${bw.toFixed(1)}" height="${bh}" rx="2" fill="${fill(m+1,1)}"/>`; });
+    if(m+1<=hi&&KN[(m+1)%12].length>1)b+=`<path data-m="${m+1}" d="${key((i+1)*ww-bw/2,bw,bh,2,0)}" fill="${fill(m+1,1)}"/>`; });
   el.innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${g}${b}</svg>`; }
 function getAC(){ if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)(); if(ac.state!=='running')ac.resume().catch(()=>{}); return ac; }
 function stopTone(){ if(tone){ try{ tone.g.gain.cancelScheduledValues(ac.currentTime); tone.g.gain.setTargetAtTime(0,ac.currentTime,.03); tone.o.stop(ac.currentTime+.2); }catch(e){} } tone=null; kbOn=null; muteUntil=ac?ac.currentTime+.15:0; memo=''; }
@@ -310,31 +326,60 @@ function playKey(m){ getAC(); const same=kbOn===m; stopTone(); if(same){ redraw(
   tone={o,g}; kbOn=m; muteUntil=t+1.6; memo='';
   o.onended=()=>{ if(tone&&tone.o===o){ tone=null; kbOn=null; memo=''; redraw(); } }; redraw(); }
 function redraw(){ memo=''; if(stream&&last!==null&&ac&&ac.currentTime-tLast<.3)show(last,'on'); else if(last!==null)show(last,'hold'); else show(null,'idle'); }
-$('kb').addEventListener('pointerdown',e=>{ const r=e.target.closest('rect[data-m]'); if(!r)return; e.preventDefault(); playKey(+r.dataset.m); });
+$('kb').addEventListener('pointerdown',e=>{ const r=e.target.closest('[data-m]'); if(!r)return; e.preventDefault(); playKey(+r.dataset.m); });
 
-// ===================== 音の動きのグラフ =====================
-let LEN=5, hist=[], mid=null;   // hist：[時刻, 音の高さ(無い時はnull)]
+// ===================== 表示の切り替え：音の動き／響き =====================
+let VIEW='g';
+$('vsel').onclick=e=>{ const b=e.target.closest('button'); if(!b||b.dataset.v===VIEW)return; VIEW=b.dataset.v; [...$('vsel').children].forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b);});
+  const s=VIEW==='s'; $('gr').hidden=s; $('sp').hidden=!s; $('sfM').hidden=!s; $('sfV').hidden=!s; $('sfC').hidden=!s; $('grS').hidden=s; drawGraph(ac?ac.currentTime:0); drawSF(); };
+
+// ===================== 音の動き：鍵盤の真上に、歌った高さの線が上へ流れていく（下が今、上が過去） =====================
+let LEN=5, hist=[];   // hist：[時刻, 音の高さ(無い時はnull)]
 const cv=$('gr'), cx=cv.getContext('2d');
-function drawGraph(now){
-  const dpr=Math.min(2,window.devicePixelRatio||1), w=cv.clientWidth, h=cv.clientHeight; if(!w||!h)return;
-  if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){ cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr); }
+function fitCv(c){ const dpr=Math.min(2,window.devicePixelRatio||1), w=c.clientWidth, h=c.clientHeight; if(!w||!h)return null;
+  if(c.width!==Math.round(w*dpr)||c.height!==Math.round(h*dpr)){ c.width=Math.round(w*dpr); c.height=Math.round(h*dpr); } return{dpr,w,h}; }
+function drawGraph(now){ if(VIEW!=='g')return; const z=fitCv(cv); if(!z)return; const{dpr,w,h}=z, k=geo(w);
   cx.setTransform(dpr,0,0,dpr,0,0); cx.clearRect(0,0,w,h);
-  // 見える高さの範囲：最近の音を真ん中に、上下5半音ずつ。ゆっくり追いかける（急に跳ばない）
-  const rec=hist.filter(p=>p[1]!==null&&now-p[0]<1.2).map(p=>p[1]).sort((a,b)=>a-b);
-  const want=rec.length?rec[rec.length>>1]:(mid===null?(G==='f'?69:57):mid);
-  mid=mid===null||Math.abs(want-mid)>8?want:mid+(want-mid)*.08;
-  const S=5, L=34, T=8, B=h-8, Y=v=>T+(mid+S-v)/(2*S)*(B-T), X=t=>L+(1-(now-t)/LEN)*(w-L-4);
-  cx.font='500 11px "Acc","Noto Sans",sans-serif'; cx.textAlign='right'; cx.textBaseline='middle';
-  const cur=rec.length?Math.round(want):null;
-  for(let n=Math.ceil(mid-S);n<=mid+S;n++){ const y=Math.round(Y(n))+.5, nat=KN[((n%12)+12)%12].length===1, on=n===cur;
-    if(on){ cx.fillStyle='#d3f2fd'; cx.fillRect(L,Y(n+GOOD/100),w-L,Y(n-GOOD/100)-Y(n+GOOD/100)); }
-    cx.strokeStyle=on?'#00a0e3':nat?'#c9d4d9':'#e6ecef'; cx.lineWidth=1; cx.beginPath(); cx.moveTo(L,y); cx.lineTo(w,y); cx.stroke();
-    cx.fillStyle=on?'#222':nat?'#5d6a71':'#a3b0b6'; cx.fillText(KN[((n%12)+12)%12],L-6,y); }
-  cx.save(); cx.beginPath(); cx.rect(L,0,w-L,h); cx.clip();   // 名前の列にははみ出さない
+  // 白鍵の境目の細い線（Cの所だけ少し濃く）
+  k.wh.forEach((m,i)=>{ const x=Math.round(i*k.ww)+.5; cx.strokeStyle=m%12===0?'#d3dde2':'#eef2f4'; cx.lineWidth=1; cx.beginPath(); cx.moveTo(x,0); cx.lineTo(x,h); cx.stroke(); });
+  // いま歌っている音の列を、薄い水色に
+  const lastV=[...hist].reverse().find(p=>p[1]!==null&&now-p[0]<.3);
+  if(lastV){ const n=Math.round(lastV[1]); if(n>=k.lo&&n<=k.hi){ const blk=KN[n%12].length>1, kw=blk?k.bw:k.ww; cx.fillStyle='#e3f4fb'; cx.fillRect(k.cx[n]-kw/2,0,kw,h);
+    cx.strokeStyle='#8fd6f4'; cx.beginPath(); cx.moveTo(Math.round(k.cx[n])+.5,0); cx.lineTo(Math.round(k.cx[n])+.5,h); cx.stroke(); } }
   cx.strokeStyle='#0090cf'; cx.lineWidth=2.2; cx.lineJoin='round'; cx.lineCap='round'; cx.beginPath(); let pen=false;
-  for(const [t,v] of hist){ if(v===null){pen=false;continue;} const x=X(t),y=Y(v); if(pen)cx.lineTo(x,y); else cx.moveTo(x,y); pen=true; }
-  cx.stroke(); cx.restore();
+  for(const [t,v] of hist){ if(v===null){pen=false;continue;} const x=k.X(v), y=h-(now-t)/LEN*h; if(pen)cx.lineTo(x,y); else cx.moveTo(x,y); pen=true; }
+  cx.stroke();
 }
+
+// ===================== 響き：縦が周波数、横が時間（右が今）。色が濃いほど強い =====================
+// 数字＝「2800〜3600Hzで一番強い倍音」と「2000Hzより下で一番強い音」の差(dB)。0に近いほど、3000Hz前後がよく響いている
+let fa=null, fd=null, sfv=null, sfT=0, spc=null, spx=null, spT=null, spAcc=0, ref=-30;
+const SF=[2800,3600], FLO=80, FHI=6000, cvs=$('sp'), sx=cvs.getContext('2d');
+const fy=(f,h)=>h*(1-Math.log(f/FLO)/Math.log(FHI/FLO));   // 周波数→縦の位置（音の高さと同じく、倍ごとに同じ間かく）
+const PAL=(()=>{ const st=[[0,[255,255,255]],[.35,[214,240,251]],[.6,[110,204,243]],[.8,[0,144,207]],[1,[0,58,92]]], p=new Uint8ClampedArray(256*3);
+  for(let i=0;i<256;i++){ const v=i/255; let j=0; while(j<st.length-2&&v>st[j+1][0])j++; const [a,ca]=st[j],[b,cb]=st[j+1],f=(v-a)/(b-a); for(let c=0;c<3;c++)p[i*3+c]=ca[c]+(cb[c]-ca[c])*f; } return p; })();
+function measureSF(now){ const bw=ac.sampleRate/fa.fftSize; let lo=-200,hi=-200;
+  for(let k=Math.round(80/bw);k<Math.round(2000/bw);k++)if(fd[k]>lo)lo=fd[k];
+  for(let k=Math.round(SF[0]/bw);k<=Math.round(SF[1]/bw);k++)if(fd[k]>hi)hi=fd[k];
+  const v=hi-lo, dt=Math.max(.001,now-sfT); sfT=now; sfv=sfv===null?v:sfv+(v-sfv)*(1-Math.exp(-dt/.3)); }
+// 毎回、右はしに新しい1列を描き足して、古い分は左へ送る（見ていない時も記録は続ける）
+const SPW=600, SPH=360;   // 記録する絵の大きさ（画面の大きさとは別。切り替えても記録が消えない）
+function pushSpec(now){ const W=SPW, H=SPH;
+  if(!spc||spc.width!==W||spc.height!==H){ spc=document.createElement('canvas'); spc.width=W; spc.height=H; spx=spc.getContext('2d'); spx.fillStyle='#fff'; spx.fillRect(0,0,W,H); spT=now; }
+  spAcc+=(now-spT)/LEN*W; spT=now; const d=Math.floor(spAcc); if(d<1)return; spAcc-=d;
+  spx.drawImage(spc,-d,0); const im=spx.createImageData(d,H), bw=ac.sampleRate/fa.fftSize;
+  let mx=-200; for(let k=Math.round(FLO/bw);k<FHI/bw;k++)if(fd[k]>mx)mx=fd[k]; ref=Math.max(mx,ref-.03,-72);   // 一番強い所を基準に、55dBの幅で色をぬる（声が無い時は、ほぼ白のまま）
+  for(let y=0;y<H;y++){ const f=FLO*Math.pow(FHI/FLO,1-(y+.5)/H), k=f/bw, k0=Math.floor(k), a=fd[k0]??-200, b=fd[k0+1]??-200, v=a+(b-a)*(k-k0);
+    const i=Math.round(Math.max(0,Math.min(1,(v-ref+55)/55))**1.3*255)*3; for(let x=0;x<d;x++){ const o=(y*d+x)*4; im.data[o]=PAL[i]; im.data[o+1]=PAL[i+1]; im.data[o+2]=PAL[i+2]; im.data[o+3]=255; } }
+  spx.putImageData(im,W-d,0); }
+function drawSF(){ if(VIEW!=='s')return; const z=fitCv(cvs); if(!z)return; const{dpr,w,h}=z;
+  sx.setTransform(1,0,0,1,0,0); sx.fillStyle='#fff'; sx.fillRect(0,0,cvs.width,cvs.height); if(spc){ sx.imageSmoothingEnabled=true; sx.drawImage(spc,0,0,cvs.width,cvs.height); }
+  sx.setTransform(dpr,0,0,dpr,0,0);
+  // 3000Hz前後の帯（上下の細い水色の線）
+  sx.strokeStyle='#22bdf0'; sx.lineWidth=1.2; for(const f of SF){ const y=Math.round(fy(f,h))+.5; sx.beginPath(); sx.moveTo(0,y); sx.lineTo(w,y); sx.stroke(); }
+  sx.font='500 10.5px "Acc","Noto Sans",sans-serif'; sx.textAlign='right'; sx.textBaseline='middle';
+  for(const [f,t] of [[100,'100Hz'],[200,'200'],[500,'500'],[1000,'1000'],[2000,'2000'],[5000,'5000']]){ const y=fy(f,h); sx.fillStyle='rgba(255,255,255,.8)'; sx.fillRect(w-40,y-7,40,14); sx.fillStyle='#5d6a71'; sx.fillText(t,w-3,y); }
+  if(sfv!==null){ $('sfV').innerHTML=(sfv<0?'−':'+')+Math.abs(sfv).toFixed(0)+'<small>dB</small>'; $('sfI').style.width=Math.max(0,Math.min(1,(sfv+45)/40))*100+'%'; } }
 
 // ===================== マイクと、測る仕組み =====================
 let ac=null, stream=null, an=null, lp=[], hp=null, buf=null, dbuf=null, tr=null, raf=0, OPT={tau:.12,gate:.003};
@@ -352,15 +397,20 @@ async function start(){
   hp=ac.createBiquadFilter(); hp.type='highpass';
   lp=[ac.createBiquadFilter(),ac.createBiquadFilter()]; lp.forEach(b=>b.type='lowpass');
   an=ac.createAnalyser(); an.fftSize=2048; buf=new Float32Array(an.fftSize); dbuf=new Float32Array(1100);
+  fa=ac.createAnalyser(); fa.fftSize=8192; fa.smoothingTimeConstant=.5; fd=new Float32Array(fa.frequencyBinCount); src.connect(fa); sfv=null;   // 響きを見る係（雑音を削る前の音）
   src.connect(hp); hp.connect(lp[0]); lp[0].connect(lp[1]); lp[1].connect(an);
-  setRange(); hist=[]; setMic(true); loop();
+  muteUntil=0; tLast=-9; spc=null; setRange(); hist=[]; setMic(true);
+  stream.getTracks().forEach(t=>t.onended=()=>{ if(stream)stop(); });   // ほかのアプリがマイクを取った時
+  ac.onstatechange=()=>{ if(ac&&ac.state!=='running'&&ac.state!=='closed')ac.resume().catch(()=>{}); };
+  loop();
 }
-function stop(){ cancelAnimationFrame(raf); raf=0; if(stream)stream.getTracks().forEach(t=>t.stop()); stream=null; an=null; hp=null; lp=[]; tone=null; kbOn=null; if(ac){ try{ac.close();}catch(e){} } ac=null; setMic(false); redraw(); }
+function stop(){ cancelAnimationFrame(raf); raf=0; muteUntil=0; if(stream)stream.getTracks().forEach(t=>t.stop()); stream=null; an=null; hp=null; lp=[]; tone=null; kbOn=null; if(ac){ try{ac.close();}catch(e){} } ac=null; setMic(false); redraw(); }
 function fail(msg){ $('errP').textContent=msg; $('err').hidden=false; }
 function setMic(on){ const b=$('mic'); b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); $('micT').textContent=on?'止める':'マイクON'; }
 let tLast=-9;
 function loop(){
   raf=requestAnimationFrame(loop); if(!an)return;
+  if(ac.state!=='running'){ ac.resume().catch(()=>{}); return; }   // 一時停止されていたら、起こす
   an.getFloatTimeDomainData(buf); const now=ac.currentTime, rg=RANGE[G];
   const r=now<muteUntil?null:yin(buf,ac.sampleRate,rg[0],rg[1],dbuf), s=tr.push(r,now);   // 鍵盤が鳴っている間は測らない
   let e=0; for(let i=0;i<buf.length;i++)e+=buf[i]*buf[i]; e=Math.sqrt(e/buf.length);
@@ -368,16 +418,19 @@ function loop(){
   $('lv').firstChild.style.height=(lv(e)*100)+'%'; $('lv').firstChild.classList.toggle('lo',e<OPT.gate); $('lv').lastChild.style.bottom=(lv(OPT.gate)*100)+'%';
   hist.push([now,s.on&&s.raw!==null?s.raw:null]); while(hist.length&&now-hist[0][0]>LEN+.2)hist.shift();
   if(s.on){ last=s.m; tLast=now; show(s.m,'on'); } else if(last!==null&&now-tLast<60) show(last,'hold'); else show(null,'idle');
+  fa.getFloatFrequencyData(fd); pushSpec(now); if(s.on&&r)measureSF(now); drawSF();
   drawGraph(now);
 }
 $('mic').onclick=()=>stream?stop():start();
-$('sex').onclick=e=>{ const b=e.target.closest('button'); if(!b||b.dataset.g===G)return; G=b.dataset.g; [...$('sex').children].forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b);}); last=null; hist=[]; mid=null; setRange(); memo=''; show(null,'idle'); drawGraph(ac?ac.currentTime:0); };
+$('sex').onclick=e=>{ const b=e.target.closest('button'); if(!b||b.dataset.g===G)return; G=b.dataset.g; [...$('sex').children].forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b);}); last=null; hist=[]; setRange(); memo=''; show(null,'idle'); drawGraph(ac?ac.currentTime:0); };
 document.querySelectorAll('.opt .seg').forEach(s=>s.onclick=e=>{ const b=e.target.closest('button'); if(!b)return; [...s.children].forEach(x=>x.classList.toggle('on',x===b)); const k=s.dataset.k,v=+b.dataset.v;
-  if(k==='len'){ LEN=v; $('grS').textContent='過去'+v+'秒'; } else if(k==='good'){ GOOD=v; memo=''; redraw(); } else { OPT[k]=v; if(tr)tr.o[k]=v; } });
+  if(k==='len'){ LEN=v; $('grS').textContent='過去'+v+'秒'; } else if(k==='good'){ GOOD=v; memo=''; redraw(); } else if(k==='glow'){ GLOW=v; memo=''; redraw(); } else { OPT[k]=v; if(tr)tr.o[k]=v; } });
 // ほかのアプリやページに移ったら、マイクを止める（iPhone・iPadのマイク使用中の印を消すため）
-document.addEventListener('visibilitychange',()=>{ if(document.hidden&&ac)stop(); });
-window.addEventListener('pagehide',()=>{ if(ac)stop(); });
-new ResizeObserver(()=>{ redraw(); drawGraph(ac?ac.currentTime:0); }).observe(document.body);
+let again=false;   // 戻ってきた時に、自動でマイクを入れ直すか
+document.addEventListener('visibilitychange',()=>{ if(document.hidden){ if(stream){ again=true; stop(); } } else if(again){ again=false; start(); } });
+window.addEventListener('pagehide',()=>{ if(stream)stop(); });
+document.addEventListener('pointerdown',()=>{ if(ac&&ac.state!=='running'&&ac.state!=='closed')ac.resume().catch(()=>{}); },true);
+new ResizeObserver(()=>{ redraw(); drawGraph(ac?ac.currentTime:0); drawSF(); }).observe(document.body);
 show(null,'idle'); drawGraph(0);
 </script>
 </body>
