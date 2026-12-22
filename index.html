@@ -121,7 +121,7 @@ html body nav.pages.pages{grid-template-columns:1.4fr repeat(5,1fr) 1.2fr 1.15fr
   .pages{width:100%;max-width:1180px;margin:0 auto;padding:6px 16px 10px;display:grid;grid-template-columns:repeat(7,1fr);background:#fff;position:sticky;top:0;z-index:20}
   .pages>*{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;height:42px;font-size:15px;font-weight:700;line-height:1.2;white-space:nowrap;text-decoration:none;border-bottom:1px solid #ddd}
   .pages a{color:#666}.pages a[aria-current]{color:#111}
-  .pages a[aria-current]::after{content:"";position:absolute;left:10%;right:10%;bottom:-1px;height:4px;border-radius:4px;background:#00a0e3}
+  .pages a[aria-current]::after{content:"";position:absolute;left:10%;right:10%;bottom:-1px;height:4px;border-radius:4px;background:#22bdf0}
   .pages a:focus-visible,.toc a:focus-visible,.me a:focus-visible{outline:3px solid #00a0e3;outline-offset:-3px}
   body{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
   .wrap{flex:1;width:100%;max-width:1180px;margin:0 auto;padding:0 16px;display:flex;flex-direction:column}
@@ -183,6 +183,35 @@ html body nav.pages.pages{grid-template-columns:1.4fr repeat(5,1fr) 1.2fr 1.15fr
   /* 注意書きと一番下の文字の間のゆとり */
   .home{padding-bottom:64px}
   @media(orientation:landscape) and (max-height:520px){.home{padding-bottom:40px}}
+
+  @media(min-width:1181px) and (orientation:portrait){.pages,.wrap,footer,html body footer{max-width:1600px}}
+  /* 題名の「の」だけ少し小さく */
+  h1 b i{font-style:normal;font-size:.8em}
+  /* iPad・パソコン：下に送らなくても全部見えるように、注意書きを左右2列にして、すき間を画面の高さに合わせる */
+  @media(min-width:700px) and (min-height:521px){
+    .home{display:grid;grid-template-columns:auto auto;justify-content:center;gap:0 clamp(22px,4vw,56px);margin-top:clamp(18px,4.4vh,60px);margin-top:clamp(18px,4.4svh,60px);padding-bottom:clamp(4px,2.4svh,40px);line-height:1.8}
+    .home{font-size:min(12px,1.4vw)}.home .ln{width:0;min-width:100%}.home .nt{margin-top:0}.home p:first-child{white-space:nowrap}
+    .low{margin-top:clamp(16px,3.4vh,48px);margin-top:clamp(16px,3.4svh,48px)}
+    .pages{padding-bottom:0}
+  }
+  @media(min-width:700px) and (min-height:521px) and (orientation:portrait){
+    .home{grid-template-columns:auto max-content;column-gap:clamp(16px,2.6vw,56px)}
+    main{gap:clamp(20px,3svh,44px);padding-top:8px}
+    .mark{width:clamp(58px,5.6svh,72px)}.lat{margin-top:clamp(12px,1.7svh,22px)}h1{margin-top:clamp(16px,2.3svh,30px)}.msg{margin-top:clamp(8px,1.5svh,20px)}
+    .toc a{min-height:clamp(42px,4.3svh,54px);padding-top:4px;padding-bottom:4px}
+  }
+  @media(min-width:700px) and (min-height:521px) and (orientation:landscape){
+    main{padding-top:10px}
+    .toc a{min-height:clamp(40px,5.4svh,54px);padding-top:4px;padding-bottom:4px}
+  }
+
+  @media(min-width:700px) and (orientation:portrait) and (max-height:1240px) and (min-height:521px){
+    main{gap:clamp(14px,2.4svh,30px)}.home{margin-top:28px;padding-bottom:0}.low{margin-top:18px}.mark{width:54px}.lat{margin-top:10px}h1{margin-top:14px}h1 b{font-size:54px}.msg{margin-top:8px;line-height:1.85}
+    .toc a{min-height:clamp(40px,3.9svh,48px)}
+  }
+
+  /* 上のタブの文字：開いているページだけ黒く太く、ほかは細めの灰色（8ページとも同じ内容） */
+  html body .pages>a{font-weight:500;color:#707070}html body .pages>a[aria-current]{font-weight:700;color:#111}
 </style>
 </head>
 <body>
@@ -192,7 +221,7 @@ html body nav.pages.pages{grid-template-columns:1.4fr repeat(5,1fr) 1.2fr 1.15fr
 <div class="ttl">
   <svg class="mark" viewBox="277 72.6 47.2 47.4" role="img" aria-label="ハートとト音記号"><path fill="#ed1c24" d="M303.96 104.98C305.26 102.48 301.68 98.91 298.49 97.14C298.08 100.62 297.66 104.22 297.31 107.14C300.74 107.78 303.03 106.78 303.96 104.98 M323.64 85.2C323.68 84.27 323.75 82.42 323.01 80.23C322.7 79.31 322.26 78.02 321.13 76.69C320.91 76.43 319.94 75.32 318.28 74.42C317.92 74.23 316.79 73.64 315.2 73.34C313.71 73.05 312.46 73.12 311.58 73.23C312.6 74.5 313.9 79.16 312 82.82C309.79 87.09 304.39 88.05 301.27 88.46C300.81 88.52 300.2 88.54 299.5 88.55C299.33 90.02 299.13 91.77 298.91 93.64C302.94 95.28 307.77 98.8 307.98 103.62C308.03 104.59 307.78 105.44 307.28 106.17C308.62 105.2 310.01 104.16 311.71 102.77C312.39 102.21 313.28 101.48 314.42 100.45C316.61 98.47 317.99 96.96 318.41 96.49C319.06 95.77 319.65 95.1 320.37 94.12C320.92 93.37 321.45 92.63 322 91.57C322.21 91.15 322.93 89.68 323.35 87.58C323.58 86.4 323.63 85.48 323.64 85.2 M290.61 97.31C289.9 98.66 291.48 101.44 292.94 102.75C292.94 102.75 287.71 99.23 288.33 95.97C288.9 92.94 293.66 92.06 297.62 93.2C297.83 91.52 298.02 89.93 298.2 88.55C294.11 88.52 288.08 88.32 285.11 90.37C281.22 93.05 281.45 99.75 292.1 105.24C293.48 105.95 294.75 106.45 295.91 106.79C296.3 103.84 296.77 100.11 297.21 96.52C294.28 95.28 291.56 95.47 290.61 97.31 M309.29 76.73C306.23 75.16 302.87 76.82 301.17 80.09C300.55 81.28 300.18 83.2 300.06 83.89C303.11 83.77 305.98 83.51 307.65 82.73C310.77 81.27 313 78.65 309.29 76.73 M280.54 90.79C281.26 86.06 287.57 84.46 292.39 84.14C294.15 84.02 296.24 84 298.34 83.94C297.78 83.1 296.98 82.08 295.89 81.06C295.21 80.43 293.93 79.27 291.91 78.36C290.86 77.89 289.09 77.12 286.7 77.18C285.8 77.21 283.98 77.28 282.06 78.42C280.38 79.42 279.49 80.73 279.11 81.3C277.85 83.21 277.61 85.05 277.51 85.91C277.45 86.4 277.45 87.27 277.48 88.35C277.52 89.39 277.82 90.37 278.19 91.35C278.82 93.06 279.82 94.55 280.92 95.98C281.29 96.46 281.69 96.94 282.09 97.41C280.76 95.08 280.23 92.77 280.54 90.79 M296.24 115.23C296.79 114.78 297.45 114.12 298.26 113.47C299.64 112.35 300.57 111.61 301.06 111.23C302.3 110.24 303.42 109.29 304.41 108.43C302.5 109.29 299.96 109.47 297.11 108.74C297.05 109.26 297.01 109.79 296.96 110.31C296.94 110.52 296.92 110.74 296.89 110.95C296.89 111.06 296.88 111.17 296.87 111.27C296.85 111.48 296.83 111.68 296.81 111.88C296.8 112.1 296.79 112.31 296.76 112.52C296.75 112.61 296.74 112.7 296.73 112.78C296.69 113.2 296.62 113.61 296.55 114.02C296.51 114.21 296.48 114.4 296.43 114.58 M292.21 106.97C290.3 105.97 288.62 104.84 287.17 103.65C287.19 103.67 287.21 103.69 287.23 103.71C287.8 104.4 288.34 105.13 288.83 105.89C289.54 106.99 290.27 108.09 290.85 109.26C291.26 110.08 291.81 111.34 292.12 113.07C292.3 114.15 292.34 115.13 292.3 115.98C292.25 116.4 292.18 116.68 292.09 116.88C291.7 117.69 290.84 118.44 289.75 118.62C289.67 118.64 288.44 118.83 287.35 118.06C286.86 117.71 286.58 117.29 286.42 117.05C286 116.4 285.83 115.77 285.77 115.39C285.77 115.39 285.9 115.61 286.04 115.69C286.42 115.94 286.83 116.07 287.24 116.1C287.94 116.15 289.18 115.8 289.81 114.69C290.52 113.44 290.12 111.73 289.02 110.95C287.93 110.16 286.62 110.64 286.43 110.7C285.24 111.16 284.77 112.23 284.66 112.47C284.23 113.42 284.37 114.28 284.47 114.9C284.51 115.14 284.69 116.18 285.45 117.26C285.7 117.61 286.16 118.24 286.94 118.72C288.06 119.41 289.54 119.57 290.8 119.14C292.59 118.53 293.47 116.89 294.22 115.5C294.55 114.89 294.76 114.33 294.82 114.16C294.96 113.8 295.2 113.11 295.45 111.53C295.58 110.76 295.71 109.75 295.79 108.55C295.8 108.53 295.8 108.51 295.8 108.48C294.64 108.11 293.43 107.61 292.21 106.97 "/></svg>
   <p class="lat" lang="en">Fuchu-Nishi High School Chorus Club : Since <span>1975</span></p>
-  <h1><small>都立府中西高校 合唱部</small><b>歌の強化書</b></h1>
+  <h1><small>都立府中西高校 合唱部</small><b>歌<i>の</i>強化書</b></h1>
   <p class="msg"><span>合唱とは、</span><span>ひとりひとりの個性がぶつかり合う芸術である</span><br><span>集団芸術を極めるために、</span><span>まずは個人技を極めていくこと</span></p>
 </div>
 <div>
@@ -211,11 +240,14 @@ html body nav.pages.pages{grid-template-columns:1.4fr repeat(5,1fr) 1.2fr 1.15fr
 </div>
 </main>
 <div class="home">
+ <div>
   <p>ホーム画面に【強化書】のアイコンを置く方法</p>
   <p><span>・iPhone</span><span>Safariで開く → 右下の「…」→「共有」<i>→「その他」</i><i>→「ホーム画面に追加」</i></span></p>
   <p><span>・iPad</span><span>Safariで開く → 上の<svg viewBox="0 0 12 14" role="img" aria-label="共有ボタン"><path d="M4 5H1.5v8h9V5H8M6 9V1M3.6 3.2L6 1l2.4 2.2"/></svg><i>→「その他」</i><i>→「ホーム画面に追加」</i></span></p>
   <p><span>・Android</span><span>Chromeで開く → 右上の「︙」<i>→「ホーム画面に追加」</i></span></p>
   <p class="ln">※ 作ったアイコンを<i>電波がつながる場所で</i><i>一度開いておけば</i><i>圏外になっても使えます。</i></p>
+ </div>
+ <div>
   <p class="nt">注意</p>
   <ul>
     <li>・歌専用の解説書です。医学など歌以外の目的には使えません。</li>
@@ -224,6 +256,7 @@ html body nav.pages.pages{grid-template-columns:1.4fr repeat(5,1fr) 1.2fr 1.15fr
     <li>・図や文章は簡略化＆デフォルメしているので御注意ください。</li>
     <li>・図や文章等の無断転載は御遠慮ください。<i>泣いてしまいます。</i></li>
   </ul>
+ </div>
 </div>
 <footer>都立府中西高校合唱部 歌の強化書 web版　© 2026 発声塾 - 藤井 達也</footer>
 </div>
@@ -437,7 +470,7 @@ document.addEventListener('click',e=>{ const a=e.target.closest('a[data-page]');
   .pages>*{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;height:42px;font-size:15px;font-weight:700;line-height:1.2;white-space:nowrap;text-decoration:none;border-bottom:1px solid #ddd}
   .pages a{color:#666}
   .pages a[aria-current]{color:#111}
-  .pages a[aria-current]::after{content:"";position:absolute;left:10%;right:10%;bottom:-1px;height:4px;border-radius:4px;background:#00a0e3}
+  .pages a[aria-current]::after{content:"";position:absolute;left:10%;right:10%;bottom:-1px;height:4px;border-radius:4px;background:#22bdf0}
   .pages span{color:#757575}
   .pages small{font-size:10px;font-weight:500}
   .pages a:focus-visible{outline:3px solid #00a0e3;outline-offset:-3px}
@@ -465,6 +498,43 @@ document.addEventListener('click',e=>{ const a=e.target.closest('a[data-page]');
   /* 一番下の文字は、どの画面でも1行に収める（全ページ同じ） */
   footer,html body footer{white-space:nowrap;font-size:min(12px,calc((100vw - 32px)/31))}
 
+
+  .howto{border-radius:12px}
+  .idle b{display:none;font-weight:700}
+  /* ===== iPad・パソコン：押すと開く帯が閉じている時は、下に送らなくても全部見える（2026-12-23） ===== */
+  @media(min-width:700px) and (min-height:521px){.folds{grid-template-columns:1fr 1fr}footer,html body footer{padding-top:22px;padding-bottom:12px}}
+  /* iPad縦 */
+  @media(min-width:700px) and (max-aspect-ratio:5/4) and (min-height:521px){
+    :root{--rh:clamp(26px,2.45svh,38px);--ch:clamp(42px,4.1svh,64px)}
+    .howto ul{font-size:16px}
+    #fig{height:max(440px,min(calc(100svh - 192px - 14*var(--rh)),calc((100vw - 330px)/.8015)))}
+    .chip{min-height:var(--ch)}.vh{height:var(--ch)}
+    .info{padding:clamp(10px,1.2svh,18px) clamp(14px,1.8vw,22px);font-size:clamp(15.5px,1.95vw,20px);line-height:1.7;justify-content:flex-start}
+    .info .tri{flex:1 1 0;margin-top:clamp(8px,1.1svh,16px);max-height:none;grid-template-rows:repeat(5,minmax(20px,1fr))}
+    .info .tri b,.info .tri .hd>*{font-size:clamp(12.5px,1.35vw,15px)}.info .tri span{font-size:clamp(13px,1.45vw,16px)}
+    .idle{grid-template-columns:1fr;gap:0}
+    .idle button{font-size:clamp(14px,1.6vw,17px);line-height:1.45;border-radius:0;gap:clamp(12px,1.5vw,18px)}.idle button+button{border-top:1px solid #dbe4e8}
+    .idle b{display:block;font-size:clamp(15.5px,1.75vw,19px)}
+  }
+  @media(min-width:700px) and (max-width:930px) and (max-aspect-ratio:5/4) and (min-height:521px){.idle b{display:inline-block;min-width:4.6em;font-size:1em}.idle button{font-size:15px;gap:10px}}
+  @media(min-width:1181px) and (max-aspect-ratio:5/4){.hero,.pages,footer,html body footer{max-width:1600px}}
+  /* iPad横・パソコン：全部を画面の高さに合わせて大きくする */
+  @media(min-width:1000px) and (min-aspect-ratio:5/4) and (min-height:521px){
+    :root{--rh:clamp(20px,calc((76svh - 282px)/14),52px);--ch:clamp(32px,4.5svh,62px)}
+    main{grid-template-areas:"fig tbl" "fig ctrls" "fig band" "fig info" "fig vows" "how how";grid-template-rows:auto auto auto minmax(0,1fr) auto;row-gap:8px}
+    #fig{height:clamp(500px,calc(100svh - 178px),1300px)}
+    .chip{min-height:0;height:var(--ch)}.vh{height:var(--ch)}.vg5{grid-template-columns:auto repeat(5,minmax(0,clamp(76px,6.4vw,110px)))}
+    .ctrls{grid-template-columns:repeat(6,minmax(0,1fr))}.band:not(td){min-height:clamp(34px,4.4svh,42px);height:42px}
+    .info,.info:not(#x){height:auto;min-height:0;padding:clamp(4px,1svh,14px) 16px;font-size:clamp(14px,1.55svh,20px);line-height:1.55;justify-content:space-between}
+    .tri .r{font-size:clamp(12.5px,1.3svh,16px)}.tri .hd{font-size:clamp(11px,1.15svh,14px)}.tri .r>*{padding:clamp(0px,.35svh,5px) 0}
+    .idle button{font-size:clamp(14px,1.55svh,17px)}.idle b{display:inline-block;min-width:4.7em}
+    .k{font-size:clamp(17px,calc(var(--rh)*.6),26px)}.k.s{font-size:clamp(14px,calc(var(--rh)*.48),20px)}.card h2{font-size:clamp(15px,calc(var(--rh)*.48),20px)}
+    .folds{grid-template-columns:1fr 1fr}
+  }
+  @media(min-width:1000px) and (min-aspect-ratio:5/4) and (min-height:521px) and (max-height:830px){:root{--rh:clamp(20px,calc((76svh - 256px)/14),52px)}.band:not(td){height:34px}.card h2{line-height:1.2;padding-top:0;padding-bottom:0}.card .n{width:19px;height:19px;font-size:12px}.card .gh td{line-height:0}.chip .nm{font-size:10.5px;line-height:1.2}.chip .st{font-size:12.5px;line-height:1.25}.tri{margin-top:3px}.info,.info:not(#x){line-height:1.4;font-size:14px;padding-top:4px;padding-bottom:4px}.tri .r{line-height:1.25}.folds summary{min-height:40px}}
+
+  /* 上のタブの文字：開いているページだけ黒く太く、ほかは細めの灰色（8ページとも同じ内容） */
+  html body .pages>a{font-weight:500;color:#707070}html body .pages>a[aria-current]{font-weight:700;color:#111}
 </style>
 
 </head>
@@ -902,7 +972,7 @@ document.addEventListener('click',e=>{ const a=e.target.closest('a[data-page]');
 <div class="info" id="info"></div>
 <div class="tblsec" id="cards"></div>
 <div class="folds"><details class="howto"><summary>解説の補足</summary><ul><li>上あごの<b class="cn" style="color:var(--c5)">5</b>は<b>軟口蓋</b>で、先っぽが「のどちんこ」です。ここは動きます。上がると、鼻への道を通せんぼして、声と息は口だけから出ます。下がると、鼻への道が開通して、鼻腔にも声が響きます。鼻腔共鳴を使うために、とても重要な場所です。</li><li>「ん」は、次に来る音に合わせて、作る場所が変わります。どれも口の中をふさいで、声を鼻だけから出します。<div class="nn"><div><b>さ<u>ん</u>ぽ</b><i class="ipa">[m]</i><span><b class="cn" style="color:var(--c1)">1</b>くちびるを閉じる</span></div><div><b>パ<u>ン</u>ダ</b><i class="ipa">[n]</i><span><b class="cn" style="color:var(--c2)">2</b>舌先を、上の歯ぐきに付ける</span></div><div><b>り<u>ん</u>ご</b><i class="ipa">[ŋ]</i><span><b class="cn" style="color:var(--c5)">5</b>舌の奥を、軟口蓋に付ける</span></div></div></li><li>母音の時は、どの音でも同じです。声帯はふるえ、軟口蓋は下がり、声は口と鼻の両方から出ます。</li><li>鼻音（ま行・な行・<span class="bd">か</span>行・にゃ行）は、口の中を完全にふさいだまま軟口蓋を下げて、声を鼻からだけ出す音です。母音で鼻に抜けすぎる「開鼻声」とは別ものです。</li><li><span class="bd">か</span>行は「鼻濁音」といいます。が行をやわらかく歌う時に使います。</li><li>「ざ行」「つ」「ち」「じ」は、舌がくっつくのがごく一瞬なので、図では「さ行」や「し」と同じ形で見せています。</li><li>「破裂しない」は、くっつききらずに、狭いすき間から息を流し続ける発音です。例：「きた」の「き」。</li></ul></details><details class="howto"><summary>使い方</summary><ul>
-      <li>表の文字をタップすると、図の中の「音を作る場所」が光って、くり返し動きます。もう一度タップすると止まります。</li>
+      <li>表の文字をタップすると、図の中の「音を作る場所」が光って、繰り返し動きます。もう一度タップすると止まります。</li>
       <li>母音の「い え あ お う」をタップすると、その母音の舌の形が図に出ます。図の口蓋垂・喉頭蓋・舌骨・声帯をタップすると名前が出ます。</li>
       <li>図も言葉も簡略化＆デフォルメしています。正確な情報は専門書を読むかネットで調べるか耳鼻咽喉科のドクターに聞いてください。</li>
     </ul></details></div>
@@ -912,7 +982,7 @@ document.addEventListener('click',e=>{ const a=e.target.closest('a[data-page]');
 
 
 <script>
-const VG_C0={'い':[140.5,500.5],'え':[176.5,513],'あ':[212.8,526.6],'お':[243,513],'う':[258,500]};   // 図の中の「いえあおう」の文字のまん中
+const VG_C0={'い':[140.5,500.5],'え':[176.5,513],'あ':[212.8,526.6],'お':[243,513],'う':[258,500]};   // 図の中の「いえあおう」の文字の真ん中
 const V = ['い','え','あ','お','う'];
 const CATS = [
   {id:1, name:'両唇音', ruby:'りょうしんおん', desc:'上下のくちびるで作る音', rows:[
@@ -924,11 +994,11 @@ const CATS = [
     ['ɾ',['り','れ','ら','ろ','る']]]},
   {id:3, name:'硬口蓋音', ruby:'こうこうがいおん', desc:'舌の前の方を、上あごの硬いところに近づけて作る音', rows:[
     ['ɕ',['し','','しゃ','しょ','しゅ']],['dʑ',['じ・ぢ','','じゃ','じょ','じゅ']],['tɕ',['ち','','ちゃ','ちょ','ちゅ']],['ɲ',['','','にゃ','にょ','にゅ'],1]]},
-  {id:4, name:'口蓋音', ruby:'こうがいおん', desc:'舌のまん中あたりを、上あごのまん中あたりに近づけて作る音', rows:[
+  {id:4, name:'口蓋音', ruby:'こうがいおん', desc:'舌の真ん中あたりを、上あごの真ん中あたりに近づけて作る音', rows:[
     ['j',['','','や','よ','ゆ']],['ç',['ひ','','ひゃ','ひょ','ひゅ']]]},
   {id:5, name:'軟口蓋音', ruby:'なんこうがいおん', desc:'舌の奥を、上あごの奥のやわらかいところ（軟口蓋）に当てて作る音', rows:[
     ['k',['き','け','か','こ','く']],['g',['ぎ','げ','が','ご','ぐ']],['ŋ',['き゚','け゚','か゚','こ゚','く゚'],1]]},
-  {id:6, name:'声門音', ruby:'せいもんおん', desc:'声帯のすき間を息が通るときに出る音', rows:[
+  {id:6, name:'声門音', ruby:'せいもんおん', desc:'声帯のすき間を息が通る時に出る音', rows:[
     ['h',['','へ','は','ほ','']]]},
 ];
 const COL = {1:'var(--c1)',2:'var(--c2)',3:'var(--c3)',4:'var(--c4)',5:'var(--c5)',6:'var(--c6)'};
@@ -952,9 +1022,9 @@ const NOTE={
  "dʑ": "舌の前の方③を、上あごの硬いところ③にほんの一瞬だけくっつけて、すぐに離します。動きは「ち」と同じです。違いは声帯で、ふるわせながら息をこすらせます。",
  "tɕ": "舌の前の方③を、上あごの硬いところ③にほんの一瞬だけくっつけて、すぐに離します。そのまま狭いすき間から、息をこすらせます。「し」との違いは、この一瞬です。",
  "ɲ": "舌の前の方③を、上あご③に広くくっつけて、口の中をふさぎます。軟口蓋は下がったままなので、声は鼻だけから出ます。舌先②で作る「な行」より、少し奥です。",
- "j": "舌のまん中④を、上あごのまん中④に近づけます。近づけるだけで、くっつけたり、息をこすらせたりはしません。声を止めずに、そのまま母音へつなげます。",
- "ç": "舌のまん中④を、上あごのまん中④に近づけます。くっつけずに狭いすき間を作って、息をこすらせます。「し」よりも少し奥で作る、息だけの音です。",
- "k": "舌の奥⑤を軟口蓋⑤にくっつけて、息をせき止めます。息がたまったところで、パッと離して破裂させます。舌のまん中④は、くっつきません。息だけの音です。",
+ "j": "舌の真ん中④を、上あごの真ん中④に近づけます。近づけるだけで、くっつけたり、息をこすらせたりはしません。声を止めずに、そのまま母音へつなげます。",
+ "ç": "舌の真ん中④を、上あごの真ん中④に近づけます。くっつけずに狭いすき間を作って、息をこすらせます。「し」よりも少し奥で作る、息だけの音です。",
+ "k": "舌の奥⑤を軟口蓋⑤にくっつけて、息をせき止めます。息がたまったところで、パッと離して破裂させます。舌の真ん中④は、くっつきません。息だけの音です。",
  "g": "舌の奥⑤を軟口蓋⑤にくっつけてから、パッと離して破裂させます。舌の動きは「か行」と同じです。違いは声帯で、ふるわせながら出すと「が行」になります。",
  "ŋ": "舌の奥⑤を軟口蓋⑤にくっつけて、口の中をふさぎます。声は鼻だけから出ます。この音は「鼻濁音」といって、「が行」をやわらかく歌う時に使います。",
  "h": "口の中は、どこもふさぎません。声帯⑥を開いたまま、そのすき間に息を通して音を作ります。口の形は次の母音と同じなので、そのまま母音につながります。"
@@ -965,11 +1035,11 @@ const NOTE_SOFT={
  "b": "上下のくちびる①を近づけますが、最後まで閉じきりません。狭いすき間から、声と息を流し続けます。言葉の途中の「ば行」は、この形になることがあります。"
 };
 const VNOTE={
- "い": "舌先は、下の前歯の裏に置いたままです。舌の前の方が、上あごに向かって一番高く盛り上がります。口の中は、前の方がせまく、奥の方が広くなります。",
+ "い": "舌先は、下の前歯の裏に置いたままです。舌の前の方が、上あごに向かって一番高く盛り上がります。口の中は、前の方が狭く、奥の方が広くなります。",
  "え": "舌先は、下の前歯の裏に置いたままです。舌の前の方が持ち上がりますが、「い」よりも低い位置です。その分、上あごとの間は「い」よりも広くなります。",
  "あ": "舌全体が下がって、平らになります。5つの母音の中で、舌が上あごから一番遠く離れて、口の中も一番広くなります。上あごと舌の距離を、しっかり離しましょう。",
  "お": "舌の奥の方が少し持ち上がりますが、「う」よりも低い位置です。舌の前の方は、低いままです。くちびるは動かしません。舌の位置で「お」を作ります。",
- "う": "舌の奥⑤が、軟口蓋⑤に向かって高く持ち上がります。口の中は、奥の方がせまくなります。くちびるは動かしません。舌の位置だけで「う」を作ります。"
+ "う": "舌の奥⑤が、軟口蓋⑤に向かって高く持ち上がります。口の中は、奥の方が狭くなります。くちびるは動かしません。舌の位置だけで「う」を作ります。"
 };
 const fig = document.getElementById('fig');
 const info = document.getElementById('info');
@@ -1040,7 +1110,7 @@ function stateTags(ipa){
 }
 const badge=s=>s.replace(/[①-⑥]/g,x=>{ const n=x.charCodeAt(0)-0x245F; return `<b class="cn" style="color:${COL[n]}">${n}</b>`; });
 // 何も選んでいない時の枠：音を作る場所の一覧（押すと、その分類の代表の音が動く）
-const PLACE={1:'上下のくちびる',2:'舌先と、上の歯ぐき',3:'舌の前の方と、上あご',4:'舌のまん中と、上あご',5:'舌の奥と、軟口蓋',6:'声帯のすき間'};
+const PLACE={1:'上下のくちびる',2:'舌先と、上の歯ぐき',3:'舌の前の方と、上あご',4:'舌の真ん中と、上あご',5:'舌の奥と、軟口蓋',6:'声帯のすき間'};
 const onTable = e=>{
   const k = e.target.closest('.k'), hd = e.target.closest('h2,.gh .n'), vh = e.target.closest('.vh');
   if(k){
@@ -1058,7 +1128,7 @@ const onTable = e=>{
     plosive = true;   // 見出しの代表音は、いつも「破裂する」で
     lightCat(id); lightVowel('あ'); startGesture(REP[id],'あ');
     info.innerHTML = `<div class="ihead"><span class="big" style="color:${COL[id]}">${id}</span><b class="iname">${c.name}</b></div>
-      ${id===5?'<p>舌の奥を、軟口蓋に当てて作る音です。軟口蓋は、上がると鼻への道を通せんぼして、下がると開通させます。鼻腔共鳴で、とても重要な役割をしています。</p>':`<p>${c.desc}です。</p><p class="hint">代表の音「${REP_KANA[id]}」の動きをくり返しています。</p>`}${stateTags(REP[id])}`;
+      ${id===5?'<p>舌の奥を、軟口蓋に当てて作る音です。軟口蓋は、上がると鼻への道を通せんぼして、下がると開通させます。鼻腔共鳴で、とても重要な役割をしています。</p>':`<p>${c.desc}です。</p><p class="hint">代表の音「${REP_KANA[id]}」の動きを繰り返しています。</p>`}${stateTags(REP[id])}`;
   } else if(vh){
     const v = vh.dataset.v, already = vh.classList.contains('on');
     clearSel(); stopGesture(); if(already){ reset(); return; }
@@ -1085,7 +1155,7 @@ function showConsInfo(ipa, c, label){
     showConsInfo(gest.ipa, c, k.innerHTML);
   }
 }));
-const INFO0 = '<div class="idle">'+CATS.map(c=>`<button data-go="${c.id}">${numBadge(c.id)}<span>${PLACE[c.id]}</span></button>`).join('')+'</div>';
+const INFO0 = '<div class="idle">'+CATS.map(c=>`<button data-go="${c.id}">${numBadge(c.id)}<span><b>${c.name}</b>${PLACE[c.id]}</span></button>`).join('')+'</div>';
 info.addEventListener('click',e=>{ const g=e.target.closest('[data-go]'); if(g) document.querySelector(`.card[data-c="${g.dataset.go}"] h2`).click(); });
 // 説明の1行目（選んだものの名前）は、帯の中に出す。何も選んでいない時は、グレーの帯に案内の文
 function putBand(){
@@ -1629,7 +1699,7 @@ function resample(pts,step){
   return out;
 }
 function relax(pts,it,a,h=1){ for(let r=0;r<it;r++) for(let i=h;i<pts.length-1;i++){ pts[i]=[pts[i][0]+a*((pts[i-1][0]+pts[i+1][0])/2-pts[i][0]), pts[i][1]+a*((pts[i-1][1]+pts[i+1][1])/2-pts[i][1])]; } return pts; }
-let TRUNK=[[304,764],[300,746],[295,728],[290,710],[287,695],[288,682],[293,668],[300,652],[308,636],[316,620],[322,604],[326,588],[328,574]];   // 気管のまん中から、声帯のすき間を通って、のどへ   // 声帯のすき間を通り、曲がる向きがずっと同じ（S字にならない）1本のカーブ   // 分かれ目は低めにして、口への線がゆるやかに曲がれるようにする
+let TRUNK=[[304,764],[300,746],[295,728],[290,710],[287,695],[288,682],[293,668],[300,652],[308,636],[316,620],[322,604],[326,588],[328,574]];   // 気管の真ん中から、声帯のすき間を通って、のどへ   // 声帯のすき間を通り、曲がる向きがずっと同じ（S字にならない）1本のカーブ   // 分かれ目は低めにして、口への線がゆるやかに曲がれるようにする
 const NOSE=[[333,508],[332,474],[331,446],[325,414],[304,392],[255,379],[185,375],[130,378],[95,388],[76,402],[58,428],[44,448],[34,458]];
 // 上あごの点と、向かい合う舌の点の組み合わせ（最初に決めておくので、動いても線が跳ねない）
 const FLOW_PAIRS=(()=>{ const out=[];
@@ -1681,7 +1751,7 @@ function drawFlows(){
   // 点線の模様が、のどの線から枝へ途切れずにつながるようにする
   flowPh=fT.getTotalLength()%7.5;
   // 口の中：上あごと舌のすき間の真ん中を通る
-  // 向かい合う舌の点は、今の舌の形の中で一番近い点を、決めておいた点の近くから探す（舌が奥へ引っこんでも、すき間のまん中を通る）
+  // 向かい合う舌の点は、今の舌の形の中で一番近い点を、決めておいた点の近くから探す（舌が奥へ引っこんでも、すき間の真ん中を通る）
   const mid=FLOW_PAIRS.map(([i,k0])=>{ const P=palNow[i]; let best=1e9,bk=k0;
     for(let k=Math.max(0,k0-40);k<=Math.min(NS-1,k0+40);k++){ if(TS[k]<0||TS[k]>LEN_T+12) continue; const [rx,ry]=rootShift(TX0[k],TY0[k]); const d=Math.hypot(CX[k]+rx-P[0],CY[k]+ry-P[1]); if(d<best){best=d;bk=k;} }
     const [rx,ry]=rootShift(TX0[bk],TY0[bk]); const q=.5-.05*state['う']; return [P[0]*q+(CX[bk]+rx)*(1-q),P[1]*q+(CY[bk]+ry)*(1-q)]; });   // 「う」は、ほんの少し舌寄りを通す
@@ -1801,7 +1871,7 @@ function render(now){
   drawFlows(); drawVF(now); drawNames(); syncButtons();
 }
 
-// ===== くり返し再生 =====
+// ===== 繰り返し再生 =====
 let gest=null;
 function clearArt(){ ['lips','c2','c3','c4','c5','sep','wide'].forEach(k=>target[k]=0); }
 function startGesture(ipa, v){
@@ -1870,7 +1940,7 @@ btnVelum.onclick = ()=>{
   if(gest){ clearSel(); stopGesture(); target.fold=0; }
   setVelum(!velumUp);
   info.innerHTML = velumUp
-    ? '<div class="ihead"><span class="big">⬆︎</span><b class="iname">軟口蓋が上がっている</b></div><p>口蓋がほぼ水平になるまで上がり、咽頭後壁にくっついて鼻腔への道を通せんぼします。母音をこの状態で歌うと、せまい空間だけで響かせることになります。</p>'
+    ? '<div class="ihead"><span class="big">⬆︎</span><b class="iname">軟口蓋が上がっている</b></div><p>口蓋がほぼ水平になるまで上がり、咽頭後壁にくっついて鼻腔への道を通せんぼします。母音をこの状態で歌うと、狭い空間だけで響かせることになります。</p>'
     : '<div class="ihead"><span class="big">⬇︎</span><b class="iname">軟口蓋が下がっている</b></div><p>鼻腔への道が開いて、鼻腔の響きも使えます。母音を歌う時は、この状態を保ちましょう。</p>';
 };
 // 喉頭蓋：起き上がる ⇄ 倒れがち。「フタ（飲み込む時）」は説明欄のボタンから見る
@@ -1887,13 +1957,13 @@ function applyThroat(){
 }
 function endLid(){ if(epiLid){ epiLid=false; applyThroat(); } }
 const EPI_TXT={
-  up:'<div class="ihead"><span class="big" style="color:#b8325f">｜</span><b class="iname">喉頭蓋が起き上がる</b></div><p>のどの入り口が大きく開いて、声がまっすぐ通ります。</p>',
-  down:'<div class="ihead"><span class="big" style="color:#b8325f">／</span><b class="iname">喉頭蓋が倒れがち</b><button class="mini" id="lidBtn">飲み込む時はどうなる?? ▶</button></div><p>のどの入り口がせまくなり、息苦しくなったり、声が暗くなったりこもったりします。気を付けよう！</p>',
+  up:'<div class="ihead"><span class="big" style="color:#b8325f">｜</span><b class="iname">喉頭蓋が起き上がる</b></div><p>喉の入り口が大きく開いて、声がまっすぐ通ります。</p>',
+  down:'<div class="ihead"><span class="big" style="color:#b8325f">／</span><b class="iname">喉頭蓋が倒れがち</b><button class="mini" id="lidBtn">飲み込む時はどうなる?? ▶</button></div><p>喉の入り口が狭くなり、息苦しくなったり、声が暗くなったりこもったりします。気を付けよう!!</p>',
   lid:'<div class="ihead"><span class="big" style="color:#b8325f">―</span><b class="iname">物を飲み込む時</b><button class="mini" id="lidBtn">◀ もどる</button></div><p>喉頭が持ち上がり、喉頭蓋が倒れて完全にフタをします。食べ物が気管に入らないようにするためです。</p>'};
 const LAR_TXT={
-  off:'<div class="ihead"><span class="big" style="color:#16736f">↕</span><b class="iname">ふつうの位置</b></div><p>喉仏が上がると、声帯から上の空間がせまくなります。</p>',
-  ok:'<div class="ihead"><span class="big" style="color:#16736f">↕</span><b class="iname">喉の共鳴空間を広げる</b><span class="seg" id="larSeg"><button data-w="0" class="on" style="--sc:#16736f">○ 正しい</button><button data-w="1" style="--sc:#d93d17">× 間違い</button></span></div><p>喉仏（声帯の位置）が下がると、声帯から上の空間が縦に広がります。喉頭蓋はまっすぐ起き上がったまま、のどの入り口も広く開いています。</p>',
-  ng:'<div class="ihead"><span class="big" style="color:#d93d17">×</span><b class="iname">間違った下げ方</b><span class="seg" id="larSeg"><button data-w="0" style="--sc:#16736f">○ 正しい</button><button data-w="1" class="on" style="--sc:#d93d17">× 間違い</button></span></div><p>喉仏を舌の付け根で押し下げてしまった形です。舌の付け根が奥へ寄り、その下の喉頭蓋も押されて倒れがちになります。のどの入り口がせまくなって、こもった暗い声になります。下げればいいわけではなく、下げ方が大事です。</p>'};
+  off:'<div class="ihead"><span class="big" style="color:#16736f">↕</span><b class="iname">ふつうの位置</b></div><p>喉仏が上がると、声帯から上の空間が狭くなります。</p>',
+  ok:'<div class="ihead"><span class="big" style="color:#16736f">↕</span><b class="iname">喉の共鳴空間を広げる</b><span class="seg" id="larSeg"><button data-w="0" class="on" style="--sc:#16736f">○ 正しい</button><button data-w="1" style="--sc:#d93d17">× 間違い</button></span></div><p>喉仏（声帯の位置）が下がると、声帯から上の空間が縦に広がります。喉頭蓋はまっすぐ起き上がったまま、喉の入り口も広く開いています。</p>',
+  ng:'<div class="ihead"><span class="big" style="color:#d93d17">×</span><b class="iname">間違った下げ方</b><span class="seg" id="larSeg"><button data-w="0" style="--sc:#16736f">○ 正しい</button><button data-w="1" class="on" style="--sc:#d93d17">× 間違い</button></span></div><p>喉仏を舌の付け根で押し下げてしまった形です。舌の付け根が奥へ寄り、その下の喉頭蓋も押されて倒れがちになります。喉の入り口が狭くなって、こもった暗い声になります。下げればいいわけではなく、下げ方が大事です。</p>'};
 btnEpi.onclick=()=>{
   if(epiLid){ epiLid=false; epiDown=false; larWrong=false; }
   else if(epiFallen()){ epiDown=false; larWrong=false; }
@@ -1919,8 +1989,8 @@ function toggleFold(){
   target.fold = target.fold>0.5 ? 0 : 1; kick();
   const closed = target.fold>0.5;
   info.innerHTML = closed
-    ? '<div class="ihead"><span class="big" style="color:var(--c6)">6</span><b class="iname">発声時（声を出しているとき）</b></div><p>声帯が閉じて、息で細かくふるえて声になります。本物は1秒に数百回ふるえるので、図ではゆっくり見せています。</p>'
-    : '<div class="ihead"><span class="big" style="color:var(--c6)">6</span><b class="iname">安静時（息をしているとき）</b></div><p>声帯が開いて、息がそのまま通ります。</p>';
+    ? '<div class="ihead"><span class="big" style="color:var(--c6)">6</span><b class="iname">発声時（声を出している時）</b></div><p>声帯が閉じて、息で細かくふるえて声になります。本物は1秒に数百回ふるえるので、図ではゆっくり見せています。</p>'
+    : '<div class="ihead"><span class="big" style="color:var(--c6)">6</span><b class="iname">安静時（息をしている時）</b></div><p>声帯が開いて、息がそのまま通ります。</p>';
 }
 btnFold.onclick = toggleFold;
 document.getElementById('vfPanel').addEventListener('click', toggleFold);
@@ -1963,7 +2033,7 @@ document.querySelector('.pages').addEventListener('click',e=>{ const a=e.target.
   .pages>*{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;height:42px;font-size:15px;font-weight:700;line-height:1.2;white-space:nowrap;text-decoration:none;border-bottom:1px solid #ddd}
   .pages a{color:#666}
   .pages a[aria-current]{color:#111}
-  .pages a[aria-current]::after{content:"";position:absolute;left:10%;right:10%;bottom:-1px;height:4px;border-radius:4px;background:#00a0e3}
+  .pages a[aria-current]::after{content:"";position:absolute;left:10%;right:10%;bottom:-1px;height:4px;border-radius:4px;background:#22bdf0}
   .pages span{color:#757575}
   .pages small{font-size:10px;font-weight:500}
   .pages a:focus-visible{outline:3px solid #00a0e3;outline-offset:-3px}
@@ -1975,7 +2045,7 @@ document.querySelector('.pages').addEventListener('click',e=>{ const a=e.target.
 
 
   .steps{position:sticky;top:0;z-index:10;background:#fff;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:8px 0}
-  .steps button{min-height:46px;border:0;background:#f1f1f1;border-radius:0;cursor:pointer;padding:4px;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:5px;line-height:1.25;white-space:nowrap}
+  .steps button{min-height:46px;border:0;background:#ececec;border-radius:0;cursor:pointer;padding:4px;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:5px;line-height:1.25;white-space:nowrap}
   @media(max-width:420px){.steps button{font-size:12.5px;padding:4px 2px}.steps i{width:20px;height:20px;font-size:12px}}
   .steps i{font-style:normal;display:inline-grid;place-items:center;width:24px;height:24px;flex:none;border-radius:50%;background:#8c8c8c;color:#fff;font-family:"Noto Sans",sans-serif;font-size:14px}
   .steps button.on{background:#b0e3f7}.steps button.on i{background:#0084bd}
@@ -1987,21 +2057,21 @@ document.querySelector('.pages').addEventListener('click',e=>{ const a=e.target.
   .side{display:grid;gap:10px;align-content:center}
   .choice{display:grid;gap:6px}
   .choice button{min-height:44px;border:1.5px solid #bbb;background:#fff;border-radius:12px;cursor:pointer;padding:4px 6px;font-size:13.5px;font-weight:700;line-height:1.3}
-  .choice button.ok.on{background:var(--ok);border-color:#12a9dc;color:#222}
-  .choice button.ng.on{background:var(--ng);border-color:var(--ng);color:#fff}
+  .choice button.ok.on{background:linear-gradient(#66d5f8,#2bbaee);border-color:#12a9dc;color:#222}
+  .choice button.ng.on{background:linear-gradient(#e8573a,#d2360f);border-color:var(--ng);color:#fff}
   .info h2{margin:0;font-size:17px;font-weight:700;background:#d3f2fd;border-left:10px solid #22bdf0;padding:7px 12px;line-height:1.4}
   .info.bad h2{background:#fbd5e6;border-color:#f0465f}
   .info p{margin:8px 4px 0;font-size:15px;line-height:1.75}
   .flow4{list-style:none;margin:0;padding:0;display:grid;gap:5px}
-  .flow4 li{position:relative;padding:6px 12px 6px 34px;background:#f1f1f1;color:#777;font-size:14.5px;font-weight:700;transition:background .2s,color .2s}
+  .flow4 li{position:relative;padding:6px 12px 6px 34px;background:#ececec;color:#777;font-size:14.5px;font-weight:700;transition:background .2s,color .2s}
   .flow4 li::before{content:"⇩";position:absolute;left:11px;color:#0084bd;font-weight:700}
   .flow4 li:first-child::before{content:"●";font-size:11px;top:9px}
-  .flow4 li.on{background:#a9e6fb;color:#222}
+  .flow4 li.on{background:#b0e3f7;color:#222}
   .pitch{border:1.5px solid #ddd;border-radius:12px;padding:8px 12px}
   .pitch .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px}
   .pitch .num{display:inline-block;width:2.1em;text-align:right;font-family:"Noto Sans",sans-serif;font-weight:700;font-size:19px;font-variant-numeric:tabular-nums}
   .pitch .row button{border:1.5px solid #bbb;background:#fff;border-radius:999px;min-height:36px;padding:2px 12px;font-size:12.5px;font-weight:700;cursor:pointer}
-  .pitch .row button.on{border-color:#2f7fbf;background:#e8f1f9;color:#1f6299}
+  .pitch .row button.on{border-color:#22a9dc;background:#d3f2fd;color:#222}
   .pitch .sp{margin-left:auto;display:flex;gap:6px}
   .pitch input{width:100%;height:36px;margin:0;accent-color:var(--c6);cursor:pointer}
   .pitch .ends{display:flex;justify-content:space-between;font-size:12px;color:var(--sub);margin-top:-4px}
@@ -2070,7 +2140,7 @@ document.querySelector('.pages').addEventListener('click',e=>{ const a=e.target.
     .minis{max-width:min(460px,52vh)}.info p{font-size:16px;min-height:3.5em}.info h2{font-size:19px}
   }
   /* 横に長い画面：図2枚の右にボタンと説明 */
-  @media(min-width:700px) and (min-aspect-ratio:3/2){
+  @media(min-width:700px) and (min-aspect-ratio:5/4){
     body[data-step="2"] .stage{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"fig lx pitch" "fig lx choice" "fig lx info";row-gap:12px;align-content:center}
     body[data-step="2"] #c3{grid-template-columns:1fr 1fr}
     body[data-step="2"] .choice button{font-size:14.5px}
@@ -2147,10 +2217,10 @@ document.querySelector('.pages').addEventListener('click',e=>{ const a=e.target.
     body[data-step] .choice button{font-size:13.5px;padding:4px 0}
     body[data-step="2"] .stage{--w:min(50% - 8px,max(270px,(100vh - 560px)*1.03))}
   }
-  @media(min-width:700px) and (orientation:landscape) and (max-aspect-ratio:3/2) and (min-height:521px){
+  @media(min-width:700px) and (orientation:landscape) and (max-aspect-ratio:5/4) and (min-height:521px){
     body[data-step="2"] .stage{grid-template-columns:minmax(0,1fr) var(--w) var(--w) minmax(0,1fr);column-gap:22px;grid-template-areas:". fig lx ." "pitch pitch pitch pitch" "choice choice info info"}
   }
-  @media(min-width:700px) and (min-aspect-ratio:3/2) and (min-height:521px){
+  @media(min-width:700px) and (min-aspect-ratio:5/4) and (min-height:521px){
     body[data-step="2"] .stage{--fw:calc((min(100vw,1600px) - 60px)/3);row-gap:12px;grid-template-rows:auto auto 1fr;padding-top:max(0px,(100vh - 760px)*.4)}
     body[data-step="2"] .choice button{font-size:clamp(11.5px,1.08vw,15px);padding:4px 2px}
     body[data-step="2"] .bars{align-self:start;transform:none;margin:calc(var(--fw)*.96 - var(--bh)*var(--fw)) 0 0}
@@ -2209,8 +2279,8 @@ document.querySelector('.pages').addEventListener('click',e=>{ const a=e.target.
     body[data-step] .info dl,body[data-step] .info p{font-size:16px}
     body[data-step] .info[style*="--fs"] dl{font-size:var(--fs)}
   }
-  @media(min-width:700px) and (min-aspect-ratio:3/2) and (max-width:1300px) and (min-height:521px){body[data-step] #c3 button{font-size:clamp(11.5px,1.08vw,15px)}}
-  @media(min-width:700px) and (orientation:landscape) and (max-aspect-ratio:3/2) and (min-height:521px){body[data-step] #c3 button{font-size:14px}}
+  @media(min-width:700px) and (min-aspect-ratio:5/4) and (max-width:1300px) and (min-height:521px){body[data-step] #c3 button{font-size:clamp(11.5px,1.08vw,15px)}}
+  @media(min-width:700px) and (orientation:landscape) and (max-aspect-ratio:5/4) and (min-height:521px){body[data-step] #c3 button{font-size:14px}}
 
   /* ===== 線の色・ボタンの形・悪い例の帯・つまみの色を、音程・表現ページにそろえる（発声・高音で同じ内容） ===== */
   .choice button,.pitch,.pitch .row button{border-width:1px;border-color:#a3b3bb}
@@ -2242,6 +2312,12 @@ document.querySelector('.pages').addEventListener('click',e=>{ const a=e.target.
   footer,html body footer{white-space:nowrap;font-size:min(12px,calc((100vw - 32px)/31))}
   /* 短いページでも、一番下の文字を画面の一番下に置く（スマホ縦で途中に浮いていた） */
   body{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}.pages,.wrap{width:100%}.wrap{flex:1;display:flex;flex-direction:column}footer,html body footer{margin-top:auto}
+
+  /* マウスを乗せた時の色（全ページ同じ。選んでいるものは変えない。発声・高音で同じ内容） */
+  @media(hover:hover){.choice button:not(.on):hover,.pitch .row button:not(.on):enabled:hover{background:#e3f4fb}}
+
+  /* 上のタブの文字：開いているページだけ黒く太く、ほかは細めの灰色（8ページとも同じ内容） */
+  html body .pages>a{font-weight:500;color:#707070}html body .pages>a[aria-current]{font-weight:700;color:#111}
 </style>
 </head>
 <body data-step="1">
@@ -2708,7 +2784,7 @@ document.querySelector('.pages').addEventListener('click',e=>{ const a=e.target.
     <text x="330" y="464" font-size="13" fill="#555">気管</text>
 
   </g>
-  <g id="lxWord" font-weight="700" font-size="22" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round"><text id="w1" x="10" y="384" fill="#d3202a">縮む！</text><text id="w2" text-anchor="middle" fill="#0084bd">伸びる！</text></g>
+  <g id="lxWord" font-weight="700" font-size="22" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round"><text id="w1" x="10" y="384" fill="#d3202a">縮む!!</text><text id="w2" text-anchor="middle" fill="#0084bd">伸びる!!</text></g>
 </svg>
 </div>
 <div class="side">
@@ -2724,7 +2800,7 @@ document.querySelector('.pages').addEventListener('click',e=>{ const a=e.target.
     <figure><svg viewBox="0 0 150 150"><g id="mTop"></g></svg><figcaption>上から見た声帯<b id="mT1"></b></figcaption></figure>
     <figure><svg viewBox="0 0 150 150"><g id="mCut"></g></svg><figcaption>声帯の断面<b id="mT2"></b></figcaption></figure>
   </div>
-  <div class="bars" data-s="2"><div>声帯の伸び<i><span id="b1" style="background:#3cc8f4"></span></i></div><div>息の圧力<i><span id="b2" style="background:#2f7fbf"></span></i></div><div>喉の広さ<i><span id="b3" style="background:#1f8f8a"></span></i></div></div>
+  <div class="bars" data-s="2"><div>声帯の伸び<i><span id="b1" style="background:#3cc8f4"></span></i></div><div>息の圧力<i><span id="b2" style="background:#3cc8f4"></span></i></div><div>喉の広さ<i><span id="b3" style="background:#1f8f8a"></span></i></div></div>
   <div class="info" id="txt" aria-live="polite" data-s="2"></div>
 </div>
 </main>
@@ -3654,7 +3730,7 @@ const NAMES=['ラ','シ♭','シ','ド','ド♯','レ','ミ♭','ミ','ファ','
 let ac=null,osc,gn,on=false;
 function sound(v){ on=v; $('snd').classList.toggle('on',v); $('snd').textContent=v?'音を止める':'音を鳴らす';
  if(v&&!ac){ ac=new (window.AudioContext||window.webkitAudioContext)(); osc=ac.createOscillator(); const N=14,re=new Float32Array(N),im=new Float32Array(N); for(let i=1;i<N;i++) im[i]=1/Math.pow(i,1.8); osc.setPeriodicWave(ac.createPeriodicWave(re,im)); gn=ac.createGain(); gn.gain.value=0; osc.connect(gn); gn.connect(ac.destination); osc.start(); }
- if(ac){ if(v) ac.resume(); gn.gain.setTargetAtTime(v?.12:0,ac.currentTime,.05); } }
+ if(ac){ if(v) ac.resume(); gn.gain.setTargetAtTime(v?.34:0,ac.currentTime,.05); } }
 let ph=0,last=performance.now();
 function tick(now){
  requestAnimationFrame(tick); const dt=Math.min(60,now-last)/1000; last=now;
@@ -3668,13 +3744,14 @@ function tick(now){
  drawLarynx(cur,now,vib);
  if(step===1) drawMinis(cur,vib);
  const h=Math.round(hz), se=Math.round(12*Math.log2(hz/442)); if($('hz').textContent!=h){ $('hz').textContent=h; $('nn').textContent=NAMES[se%12]; }
- if(on&&ac) osc.frequency.setTargetAtTime(hz,ac.currentTime,.02);
+ if(on&&ac){ osc.frequency.setTargetAtTime(hz,ac.currentTime,.02); gn.gain.setTargetAtTime(.34*Math.sqrt(442/hz),ac.currentTime,.05); }   // 高くなるほど耳に大きく聴こえるので、少しずつ小さくする
  if(step===2){ $('b1').style.width=100*(.15+.85*cur.st)+'%'; $('b2').style.width=100*cur.pr+'%'; $('b3').style.width=100*(.2+.8*(state.lar+1.3)/2.65)*(1-.3*cur.sq)+'%'; }
  wv.style.display=step===2?'':'none'; nv.style.display=wv.style.display; if(step===2){ drawNose(now); drawWave(now); }
  if(step===2){ const y=686+larDy(300,688,state.lar), of=[.65,.685,(y-46)/842,(y-15)/842]; stp.forEach((e,i)=>e.setAttribute('offset',of[i].toFixed(4)));
   const bad=state.lar<.5||state.epi>.2, weak=step===2&&(m3==='stuck'||m3==='thin'&&p>.4), c=weak?'#a9bcc8':bad?'#f0465f':'#35c9f7'; stp.forEach(e=>e.setAttribute('stop-color',c)); spT.setAttribute('fill',bad?'#d3202a':weak?'#555':'#0084bd');
   const dy=larDy(300,688,state.lar); SPK.forEach(q=>{const k=bad||weak?0:(1-rage())*Math.max(0,Math.sin(now/420+q.i*1.9)); q.e.setAttribute('transform',`translate(${q.x},${f1(q.y+dy*ss(540,688,q.y))}) scale(${(q.z*k).toFixed(2)})`);});
   $('b1').style.background=m3==='stuck'&&p>.35?'#a9bcc8':(m3==='shout'||m3==='squeeze')&&p>.35?'#f0465f':'#3cc8f4';
+  $('b2').style.background=m3==='stuck'&&p>.35?'#a9bcc8':m3==='shout'&&p>.35?'#f0465f':'#3cc8f4';
   $('b3').style.background=weak?'#a9bcc8':bad?'#f0465f':'#3cc8f4';
   drawEpi(); const ad=$('gAir').getAttribute('d'); if(sp._d!==ad){sp._d=ad;sp.setAttribute('d',ad);} }
 }
@@ -3741,7 +3818,7 @@ document.querySelector('.pages').addEventListener('click',e=>{ const a=e.target.
   .pages>*{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;height:42px;font-size:15px;font-weight:700;line-height:1.2;white-space:nowrap;text-decoration:none;border-bottom:1px solid #ddd}
   .pages a{color:#666}
   .pages a[aria-current]{color:#111}
-  .pages a[aria-current]::after{content:"";position:absolute;left:10%;right:10%;bottom:-1px;height:4px;border-radius:4px;background:#00a0e3}
+  .pages a[aria-current]::after{content:"";position:absolute;left:10%;right:10%;bottom:-1px;height:4px;border-radius:4px;background:#22bdf0}
   .pages span{color:#757575}
   .pages small{font-size:10px;font-weight:500}
   .pages a:focus-visible{outline:3px solid #00a0e3;outline-offset:-3px}
@@ -3753,7 +3830,7 @@ document.querySelector('.pages').addEventListener('click',e=>{ const a=e.target.
 
 
   .steps{position:sticky;top:0;z-index:10;background:#fff;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:8px 0}
-  .steps button{min-height:46px;border:0;background:#f1f1f1;border-radius:0;cursor:pointer;padding:4px;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:5px;line-height:1.25;white-space:nowrap}
+  .steps button{min-height:46px;border:0;background:#ececec;border-radius:0;cursor:pointer;padding:4px;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:5px;line-height:1.25;white-space:nowrap}
   @media(max-width:420px){.steps button{font-size:12.5px;padding:4px 2px}.steps i{width:20px;height:20px;font-size:12px}}
   .steps i{font-style:normal;display:inline-grid;place-items:center;width:24px;height:24px;flex:none;border-radius:50%;background:#8c8c8c;color:#fff;font-family:"Noto Sans",sans-serif;font-size:14px}
   .steps button.on{background:#b0e3f7}.steps button.on i{background:#0084bd}
@@ -3765,21 +3842,21 @@ document.querySelector('.pages').addEventListener('click',e=>{ const a=e.target.
   .side{display:grid;gap:10px;align-content:center}
   .choice{display:grid;gap:6px}
   .choice button{min-height:44px;border:1.5px solid #bbb;background:#fff;border-radius:12px;cursor:pointer;padding:4px 6px;font-size:13.5px;font-weight:700;line-height:1.3}
-  .choice button.ok.on{background:var(--ok);border-color:#12a9dc;color:#222}
-  .choice button.ng.on{background:var(--ng);border-color:var(--ng);color:#fff}
+  .choice button.ok.on{background:linear-gradient(#66d5f8,#2bbaee);border-color:#12a9dc;color:#222}
+  .choice button.ng.on{background:linear-gradient(#e8573a,#d2360f);border-color:var(--ng);color:#fff}
   .info h2{margin:0;font-size:17px;font-weight:700;background:#d3f2fd;border-left:10px solid #22bdf0;padding:7px 12px;line-height:1.4}
   .info.bad h2{background:#fbd5e6;border-color:#f0465f}
   .info p{margin:8px 4px 0;font-size:15px;line-height:1.75}
   .flow4{list-style:none;margin:0;padding:0;display:grid;gap:5px}
-  .flow4 li{position:relative;padding:6px 12px 6px 34px;background:#f1f1f1;color:#777;font-size:14.5px;font-weight:700;transition:background .2s,color .2s}
+  .flow4 li{position:relative;padding:6px 12px 6px 34px;background:#ececec;color:#777;font-size:14.5px;font-weight:700;transition:background .2s,color .2s}
   .flow4 li::before{content:"⇩";position:absolute;left:11px;color:#0084bd;font-weight:700}
   .flow4 li:first-child::before{content:"●";font-size:11px;top:9px}
-  .flow4 li.on{background:#a9e6fb;color:#222}
+  .flow4 li.on{background:#b0e3f7;color:#222}
   .pitch{border:1.5px solid #ddd;border-radius:12px;padding:8px 12px}
   .pitch .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px}
   .pitch .num{display:inline-block;width:2.1em;text-align:right;font-family:"Noto Sans",sans-serif;font-weight:700;font-size:19px;font-variant-numeric:tabular-nums}
   .pitch .row button{border:1.5px solid #bbb;background:#fff;border-radius:999px;min-height:36px;padding:2px 12px;font-size:12.5px;font-weight:700;cursor:pointer}
-  .pitch .row button.on{border-color:#2f7fbf;background:#e8f1f9;color:#1f6299}
+  .pitch .row button.on{border-color:#22a9dc;background:#d3f2fd;color:#222}
   .pitch .sp{margin-left:auto;display:flex;gap:6px}
   .pitch input{width:100%;height:36px;margin:0;accent-color:var(--c6);cursor:pointer}
   .pitch .ends{display:flex;justify-content:space-between;font-size:12px;color:var(--sub);margin-top:-4px}
@@ -3848,7 +3925,7 @@ document.querySelector('.pages').addEventListener('click',e=>{ const a=e.target.
     .minis{max-width:min(460px,52vh)}.info p{font-size:16px;min-height:3.5em}.info h2{font-size:19px}
   }
   /* 横に長い画面：図2枚の右にボタンと説明 */
-  @media(min-width:700px) and (min-aspect-ratio:3/2){
+  @media(min-width:700px) and (min-aspect-ratio:5/4){
     body[data-step="2"] .stage{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"fig lx pitch" "fig lx choice" "fig lx info";row-gap:12px;align-content:center}
     body[data-step="2"] #c3{grid-template-columns:1fr 1fr}
     body[data-step="2"] .choice button{font-size:14.5px}
@@ -3925,16 +4002,16 @@ document.querySelector('.pages').addEventListener('click',e=>{ const a=e.target.
   .info dt{font-weight:700;color:#0084bd;white-space:nowrap}.info.bad dt{color:#d3202a}.info dt:last-of-type,.info.bad dt:last-of-type{color:#0084bd}
   .info dd{margin:0}
   @media(min-width:700px) and (orientation:portrait){.info dl{font-size:19px}.info h2{padding:7px 16px}body[data-step="2"] .pitch{padding:10px 20px}body[data-step="2"] .pitch input{height:40px}body[data-step="2"] .choice button{min-height:54px}}
-  @media(min-width:700px) and (min-aspect-ratio:3/2) and (min-height:521px){.info dl{font-size:17px}}
+  @media(min-width:700px) and (min-aspect-ratio:5/4) and (min-height:521px){.info dl{font-size:17px}}
   .info[style*="--fs"] dl{font-size:var(--fs)}
   @media(min-width:700px) and (orientation:landscape){body[data-step="2"] .stage{--w:min(50% - 8px,max(270px,(100vh - 560px)*1.03))}}
-  @media(min-width:700px) and (orientation:landscape) and (max-aspect-ratio:3/2) and (min-height:521px){body[data-step="2"] .stage{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px}body[data-step="2"] .stage{grid-template-columns:minmax(0,1fr) var(--w) var(--w) minmax(0,1fr);grid-template-areas:". fig lx ." "pitch pitch pitch pitch" "choice choice info info"}}
+  @media(min-width:700px) and (orientation:landscape) and (max-aspect-ratio:5/4) and (min-height:521px){body[data-step="2"] .stage{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px}body[data-step="2"] .stage{grid-template-columns:minmax(0,1fr) var(--w) var(--w) minmax(0,1fr);grid-template-areas:". fig lx ." "pitch pitch pitch pitch" "choice choice info info"}}
   @media(orientation:landscape) and (max-height:520px){body[data-step="2"] .choice button{font-size:10.8px;padding:4px 0;letter-spacing:-.06em}}
   #pit:disabled{opacity:.35;cursor:default}#auto:disabled{opacity:.35;cursor:default}
   .pitch .row>span:first-child{min-height:3.1em}
   @media(max-width:420px){.choice button{font-size:12.5px;padding:4px 2px}}
   @media(min-width:700px) and (orientation:landscape){body[data-step="1"] #lx{aspect-ratio:494/480}}
-  @media(min-width:700px) and (min-aspect-ratio:3/2){body[data-step="2"] .choice button{font-size:clamp(11.5px,1.08vw,15px);padding:4px 2px}}
+  @media(min-width:700px) and (min-aspect-ratio:5/4){body[data-step="2"] .choice button{font-size:clamp(11.5px,1.08vw,15px);padding:4px 2px}}
   /* ===== 発声・高音ページ共通の組み方（片方だけ変えない） ===== */
   body[data-step] #c3{grid-template-columns:repeat(3,minmax(0,1fr))!important}
   .choice button{white-space:nowrap}
@@ -3955,10 +4032,10 @@ document.querySelector('.pages').addEventListener('click',e=>{ const a=e.target.
     body[data-step] .choice button{font-size:13.5px;padding:4px 0}
     body[data-step="2"] .stage{--w:min(50% - 8px,max(270px,(100vh - 560px)*1.03))}
   }
-  @media(min-width:700px) and (orientation:landscape) and (max-aspect-ratio:3/2) and (min-height:521px){
+  @media(min-width:700px) and (orientation:landscape) and (max-aspect-ratio:5/4) and (min-height:521px){
     body[data-step="2"] .stage{grid-template-columns:minmax(0,1fr) var(--w) var(--w) minmax(0,1fr);column-gap:22px;grid-template-areas:". fig lx ." "pitch pitch pitch pitch" "choice choice info info"}
   }
-  @media(min-width:700px) and (min-aspect-ratio:3/2) and (min-height:521px){
+  @media(min-width:700px) and (min-aspect-ratio:5/4) and (min-height:521px){
     body[data-step="2"] .stage{--fw:calc((min(100vw,1600px) - 60px)/3);row-gap:12px;grid-template-rows:auto auto 1fr;padding-top:max(0px,(100vh - 760px)*.4)}
     body[data-step="2"] .choice button{font-size:clamp(11.5px,1.08vw,15px);padding:4px 2px}
     body[data-step="2"] .bars{align-self:start;transform:none;margin:calc(var(--fw)*.96 - var(--bh)*var(--fw)) 0 0}
@@ -4017,8 +4094,8 @@ document.querySelector('.pages').addEventListener('click',e=>{ const a=e.target.
     body[data-step] .info dl,body[data-step] .info p{font-size:16px}
     body[data-step] .info[style*="--fs"] dl{font-size:var(--fs)}
   }
-  @media(min-width:700px) and (min-aspect-ratio:3/2) and (max-width:1300px) and (min-height:521px){body[data-step] #c3 button{font-size:clamp(11.5px,1.08vw,15px)}}
-  @media(min-width:700px) and (orientation:landscape) and (max-aspect-ratio:3/2) and (min-height:521px){body[data-step] #c3 button{font-size:14px}}
+  @media(min-width:700px) and (min-aspect-ratio:5/4) and (max-width:1300px) and (min-height:521px){body[data-step] #c3 button{font-size:clamp(11.5px,1.08vw,15px)}}
+  @media(min-width:700px) and (orientation:landscape) and (max-aspect-ratio:5/4) and (min-height:521px){body[data-step] #c3 button{font-size:14px}}
 
   /* ===== 線の色・ボタンの形・悪い例の帯・つまみの色を、音程・表現ページにそろえる（発声・高音で同じ内容） ===== */
   .choice button,.pitch,.pitch .row button{border-width:1px;border-color:#a3b3bb}
@@ -4050,6 +4127,12 @@ document.querySelector('.pages').addEventListener('click',e=>{ const a=e.target.
   footer,html body footer{white-space:nowrap;font-size:min(12px,calc((100vw - 32px)/31))}
   /* 短いページでも、一番下の文字を画面の一番下に置く（スマホ縦で途中に浮いていた） */
   body{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}.pages,.wrap{width:100%}.wrap{flex:1;display:flex;flex-direction:column}footer,html body footer{margin-top:auto}
+
+  /* マウスを乗せた時の色（全ページ同じ。選んでいるものは変えない。発声・高音で同じ内容） */
+  @media(hover:hover){.choice button:not(.on):hover,.pitch .row button:not(.on):enabled:hover{background:#e3f4fb}}
+
+  /* 上のタブの文字：開いているページだけ黒く太く、ほかは細めの灰色（8ページとも同じ内容） */
+  html body .pages>a{font-weight:500;color:#707070}html body .pages>a[aria-current]{font-weight:700;color:#111}
 </style>
 </head>
 <body class="b4" data-step="1">
@@ -4494,7 +4577,7 @@ document.querySelector('.pages').addEventListener('click',e=>{ const a=e.target.
     <text x="422" y="354" font-size="7.8" fill="#555">ひれつなんこつ</text><text x="422" y="372" font-size="17" fill="#222">披裂軟骨</text><path id="ldA" stroke="#777"/>
     <text x="8" y="382" font-size="7.8" fill="#555">ひれつきん</text><text x="8" y="400" font-size="17" fill="#d3202a">披裂筋</text><path id="ldM" fill="none" stroke="#d3202a"/>
   </g>
-  <g id="lxWord" font-weight="700" font-size="22" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round"><text id="w1" x="6" y="430" fill="#d3202a">縮む！</text><text id="w2" x="247" y="64" text-anchor="middle" fill="#0084bd">閉じる！</text></g>
+  <g id="lxWord" font-weight="700" font-size="22" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round"><text id="w1" x="6" y="430" fill="#d3202a">縮む!!</text><text id="w2" x="247" y="64" text-anchor="middle" fill="#0084bd">閉じる!!</text></g>
 </svg>
 </div>
 <div class="side">
@@ -5469,7 +5552,7 @@ document.querySelector('.pages').addEventListener('click',e=>{ const a=e.target.
 <style>
   @font-face{font-family:"Acc";src:url(data:font/woff2;base64,d09GMgABAAAAAAKIAA8AAAAABQQAAAI0AAJeuAAAAAAAAAAAAAAAAAAAAAAAAAAAGhYbIByBFh+BdgZWADwRDAqBaIFVATYCJAMMCwgABCAFBgcgG+ADUVRoWoKPlfXbRuIB2l/8n5m5u49EMtFec1R1o7+YZJtbpmiu6BAccmynH/7nr3n47KLtf750OY9FUpRm6PCBLdWHkTSKUpxuk42uSBCGmHj1vF11LwFFAUEQBUFAYVVVF/r2HzBCQRn8/z+gZhxzQtn4e6yVZrQdxiUilyMMnYKru1L7eahpUaNG0hds3XUkIwKpHalO7gESPIdISJkk4QeSt2DxX1UZdBg+7rhPLfCtIboWVeADxG1kU8i9gEgEx8UwB+uN5LwMxYmrZMd1ZoxjHDiPMx6zy+4hduTvw+gKoKHCCoOAkBUPR+TItcmdJVTXH0uvzIqliUXyKRXMYsyAngCGzOo3Q8/6C+svzpf9r2w4V2Bh+AIBEJFQVhJUzzSEfE0Q+43//wftNyfeHLekElVQ/IwEEsgjQx9MAWSAKBYr1ChbX6RcvsirIi/Gvl5Qfv3a+EU6HbaO2pdOxNHlnBgh4eiXLVw+TYFrRNg6OhX2kaqwW52e5sxrF7n2plm/W+nij0c/j2VUvTBgdG25l2lH0+nnp7UqWvTEiQKrNVz5pnnflqu61DpYn5uuXNt+d1rTu1Gf5n1K1dg/rk/jPr22dDmUx9T6uKnD/i09ayS3zNfYObDG3LU19q0AAuKkm8UKLf1pcomuvxasURB8+teTTrrl7y//GVB8bKH3KCiCQIGF/1Wj+H8l7q+hIbH7eyl7YFa671r6xFUBKY3QxBxFBQBQUAbyEvD/a+M4) format("woff2");unicode-range:U+266D,U+266F;font-weight:100 900;size-adjust:106%}
   [hidden]{display:none!important}
-  :root{--bd:1px solid #87969e;--ink:#222;--sub:#5d6a71;--tabH:128px;color-scheme:light only}
+  :root{--bd:1px solid #a3b3bb;--ink:#222;--sub:#5d6a71;--tabH:128px;color-scheme:light only}
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;background:#fff;color:var(--ink);font-family:"Acc","Zen Kaku Gothic New",system-ui,sans-serif;-webkit-text-size-adjust:100%}
   button{font:inherit;color:var(--ink);cursor:pointer}
@@ -5478,7 +5561,7 @@ document.querySelector('.pages').addEventListener('click',e=>{ const a=e.target.
   .pages{width:100%;max-width:1180px;margin:0 auto;padding:6px 16px 10px;display:grid;grid-template-columns:repeat(7,1fr);background:#fff;position:sticky;top:0;z-index:20}
   .pages>*{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;height:42px;font-size:15px;font-weight:700;line-height:1.2;white-space:nowrap;text-decoration:none;border-bottom:1px solid #ddd}
   .pages a{color:#666}.pages a[aria-current]{color:#111}
-  .pages a[aria-current]::after{content:"";position:absolute;left:10%;right:10%;bottom:-1px;height:4px;border-radius:4px;background:#00a0e3}
+  .pages a[aria-current]::after{content:"";position:absolute;left:10%;right:10%;bottom:-1px;height:4px;border-radius:4px;background:#22bdf0}
   .pages span{color:#757575}.pages small{font-size:10px;font-weight:500}
   .pages a:focus-visible{outline:3px solid #00a0e3;outline-offset:-3px}
   .vhide{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -5515,7 +5598,7 @@ document.querySelector('.pages').addEventListener('click',e=>{ const a=e.target.
 
   .chs{display:grid;gap:6px}.c5{grid-template-columns:repeat(5,minmax(0,1fr))}.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
   .ch{min-height:46px;border:1px solid #a3b3bb;background:#fff;border-radius:12px;padding:4px 6px;font-size:15px;font-weight:700;line-height:1.35}
-  .ch.on{background:#3cc8f4;border-color:#12a9dc}.ch.bad.on{background:#d93d17;border-color:#d93d17;color:#fff}
+  .ch.on{background:linear-gradient(#66d5f8,#2bbaee);border-color:#12a9dc}.ch.bad.on{background:linear-gradient(#e8573a,#d2360f);border-color:#d93d17;color:#fff}
   /* 例のボタン＝再生ボタン。押すと4つ同時に鳴り、もう一度押すと止まる */
   .ch.pp{display:grid;grid-template-columns:24px minmax(0,1fr) 24px;align-items:center;gap:4px;padding:4px 10px}.ch.pp svg{width:24px;height:24px}.ch.pp span{text-align:center}
   .ch.pp .rg{fill:none;stroke:#0090cf;stroke-width:1.6}.ch.pp .ic{fill:#0090cf}.ch.pp .sq{display:none}.ch.pp.play .tr{display:none}.ch.pp.play .sq{display:inline}
@@ -5523,7 +5606,7 @@ document.querySelector('.pages').addEventListener('click',e=>{ const a=e.target.
 
   /* 折りたたみ（和音ページと同じ形） */
   .folds{display:grid;gap:10px;margin-top:4px}
-  details{border-radius:14px;background:#fff;border:1px solid #a9d3e5;overflow:hidden}
+  details{border-radius:12px;background:#fff;border:1px solid #a9d3e5;overflow:hidden}
   summary{display:flex;align-items:center;min-height:44px;cursor:pointer;font-size:15px;font-weight:700;line-height:1.4;list-style:none;background:#d3f2fd;padding-right:14px}
   summary::-webkit-details-marker{display:none}
   summary::before{content:"";align-self:stretch;flex:none;width:46px;margin-right:14px;background:#a9e0f7 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%23005f8a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 2l5 5-5 5'/%3E%3C/svg%3E") no-repeat center}
@@ -5547,7 +5630,7 @@ document.querySelector('.pages').addEventListener('click',e=>{ const a=e.target.
   .c3{grid-template-columns:repeat(3,minmax(0,1fr))}.c2{grid-template-columns:1fr 1fr}
 
   /* 鳴らすボタン。押すと鳴り続け、もう一度押すと止まる */
-  .pl{display:flex;align-items:center;gap:12px;min-height:64px;border:1px solid #87969e;background:#fff;border-radius:14px;padding:6px 14px;text-align:left;font-size:16.5px;font-weight:700;line-height:1.35}
+  .pl{display:flex;align-items:center;gap:12px;min-height:64px;border:1px solid #a3b3bb;background:#fff;border-radius:12px;padding:6px 14px;text-align:left;font-size:16.5px;font-weight:700;line-height:1.35}
   .pl small{display:block;font-size:12.5px;font-weight:500;color:var(--sub);font-family:"Acc","Noto Sans","Zen Kaku Gothic New",sans-serif}
   .pl svg{flex:none;width:34px;height:34px}.pl .rg{fill:none;stroke:#0090cf;stroke-width:1.6}.pl .ic{fill:#0090cf}.pl .sq{display:none}
   .pl.ng .rg{stroke:#d93d17}.pl.ng .ic{fill:#d93d17}
@@ -5560,10 +5643,10 @@ document.querySelector('.pages').addEventListener('click',e=>{ const a=e.target.
   .rul{display:block;width:100%;touch-action:pan-y;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;outline:none}
   .rul svg{display:block;overflow:visible}.rul text{font-family:"Acc","Noto Sans",sans-serif;fill:#222;text-anchor:middle}
   .rul:focus-visible,.pl:focus-visible,.ch:focus-visible,.rp:focus-visible,select:focus-visible,summary:focus-visible,.pt:focus-visible,.vol button:focus-visible{outline:3px solid #0084bd;outline-offset:2px}.rul:focus-visible{border-radius:10px}
-  @media(hover:hover){.pl:not(.on):hover,.ch:not(.on):hover,.rp:not(.on):hover .rg{background:#f3fbfe}}
+  @media(hover:hover){.pl:not(.on):hover,.ch:not(.on):hover,.rp:not(.on):hover .rg{background:#e3f4fb}}
 
   /* 合わせた音の形 */
-  .shape{border:1px solid #a3b3bb;border-radius:14px;padding:12px 16px 12px}
+  .shape{border:1px solid #a3b3bb;border-radius:12px;padding:12px 16px 12px}
   .shape .h{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:26px}.shape .h span{font-size:13px;color:#4c5a61;white-space:nowrap}.shape .h b{font-family:"Noto Sans",sans-serif;font-size:19px;font-weight:600;color:#222;margin:0 3px 0 8px}
   .shape svg{display:block;width:100%;height:112px;margin:8px 0}
   .shape.tap{cursor:pointer;user-select:none;-webkit-user-select:none}.shape.tap:focus-visible{outline:3px solid #0084bd;outline-offset:2px}.shape .h+svg{margin-top:6px}
@@ -5572,7 +5655,7 @@ document.querySelector('.pages').addEventListener('click',e=>{ const a=e.target.
   .shape #vw,.shape #vw2{height:var(--vh,132px);margin:6px 0 14px;overflow:visible}.shape #vw text,.shape #vw2 text{font-size:12.5px;font-weight:700;fill:#222}.shape #vw2 .hz,.shape #vw .hz{font-size:11px;font-weight:500;fill:#5d6a71;font-family:"Noto Sans",sans-serif}
   .say{display:grid;gap:8px;align-content:start}.say .tx{min-height:3.6em}
   .band.ng{background:#feeee8;border-left-color:#d93d17}
-  .score{border:1px solid #a3b3bb;border-radius:14px;padding:6px 10px 4px}.score svg{display:block;width:100%;overflow:visible}.score text{font-family:"Acc","Noto Sans","Zen Kaku Gothic New",sans-serif;text-anchor:middle;fill:#222}
+  .score{border:1px solid #a3b3bb;border-radius:12px;padding:6px 10px 4px}.score svg{display:block;width:100%;overflow:visible}.score text{font-family:"Acc","Noto Sans","Zen Kaku Gothic New",sans-serif;text-anchor:middle;fill:#222}
 
   .t2{grid-template-columns:104px minmax(0,1fr) auto;gap:8px}
   /* 1つずつ鳴らす丸いボタン */
@@ -5582,7 +5665,7 @@ document.querySelector('.pages').addEventListener('click',e=>{ const a=e.target.
   .row.ref{min-height:96px}.row.ref .rul{cursor:default}
   .band.just{background:#fdf0c4;border-left-color:#e0a91c}
   /* 和音：4つのパート */
-  .mix{border:1px solid #a3b3bb;border-radius:14px;padding:4px 14px}
+  .mix{border:1px solid #a3b3bb;border-radius:12px;padding:4px 14px}
   .row{display:grid;grid-template-columns:40px 74px minmax(0,1fr);gap:14px;align-items:center;min-height:62px}#mix .row{min-height:84px}.row+.row{border-top:1px solid #dbe4e8}
   .pt{width:40px;height:40px;padding:0;border-radius:50%;border:1.8px solid var(--l);background:#fff;font-family:"Acc","Noto Sans",sans-serif;font-size:15px;font-weight:500;line-height:1}
   .pt.off{border:1.5px dashed #a3b3bb;color:#8a979e;background:#f4f6f7}
@@ -5590,25 +5673,25 @@ document.querySelector('.pages').addEventListener('click',e=>{ const a=e.target.
   .row.mute .rul,.row.mute p{opacity:.35}
 
   /* 音程の心得 */
-  .rule{display:flex;align-items:center;justify-content:center;gap:16px;padding:20px 18px;border:1.8px solid #00a0e3;border-radius:14px;font-size:20px;font-weight:700;line-height:1.75}
+  .rule{display:flex;align-items:center;justify-content:center;gap:16px;padding:20px 18px;border:1.8px solid #00a0e3;border-radius:12px;font-size:20px;font-weight:700;line-height:1.75}
   .rule svg{flex:none;width:30px;height:24px;fill:#fff;stroke:#00a0e3;stroke-width:1.4;stroke-linejoin:round}.rule>p{white-space:nowrap}.rule>p:last-child{white-space:normal}.rule span{display:block}
   .rule b{white-space:nowrap;background:linear-gradient(transparent 62%,#b0e3f7 62%)}
 
   /* コラム */
-  .clm{border:1px solid #a9d3e5;border-radius:14px;padding:16px 20px 18px;margin-top:8px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:10px 32px;align-items:center}
+  .clm{border:1px solid #a9d3e5;border-radius:12px;padding:16px 20px 18px;margin-top:8px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:10px 32px;align-items:center}
   .clm h2{grid-column:1/-1;margin:0;font-size:17px;line-height:1.5}.clm .tx2+.tx2{margin-top:8px}.clm .tx2{font-size:15px}@media(max-width:699px){.clm .tx2{font-size:14.5px}}   /* ほかの説明の文と同じ大きさ */
   .cmp p{font-size:12.5px;font-weight:700;line-height:1.5}.cmp svg{display:block;width:100%;height:56px;margin:2px 0 8px}
   /* コラムの中で、ぴったりと3人ズレをその場で鳴らす（もう一度押すと止まる） */
   .cp{display:inline-flex;align-items:center;gap:7px;min-height:36px;margin:0 0 2px;padding:3px 16px 3px 6px;border:1px solid #a3b3bb;border-radius:999px;background:#fff;font-size:14px;font-weight:700}.cmp .cp svg{width:24px;height:24px;margin:0}
   .cp .rg{fill:none;stroke:#0090cf;stroke-width:1.6}.cp .ic{fill:#0090cf}.cp .sq{display:none}.cp.ng .rg{stroke:#d93d17}.cp.ng .ic{fill:#d93d17}
-  .cp.on{background:#3cc8f4;border-color:#12a9dc}.cp.on .rg{stroke:#222}.cp.on .ic{fill:#222}.cp.ng.on{background:#d93d17;border-color:#d93d17;color:#fff}.cp.ng.on .rg{stroke:#fff}.cp.ng.on .ic{fill:#fff}.cp.on .tr{display:none}.cp.on .sq{display:inline}
-  @media(hover:hover){.cp:not(.on):hover{background:#f3fbfe}}.cp:focus-visible{outline:3px solid #0084bd;outline-offset:2px}
+  .cp.on{background:linear-gradient(#66d5f8,#2bbaee);border-color:#12a9dc}.cp.on .rg{stroke:#222}.cp.on .ic{fill:#222}.cp.ng.on{background:linear-gradient(#e8573a,#d2360f);border-color:#d93d17;color:#fff}.cp.ng.on .rg{stroke:#fff}.cp.ng.on .ic{fill:#fff}.cp.on .tr{display:none}.cp.on .sq{display:inline}
+  @media(hover:hover){.cp:not(.on):hover{background:#e3f4fb}}.cp:focus-visible{outline:3px solid #0084bd;outline-offset:2px}
 
   /* 純正律の数値：目立たせない */
   .quiet{margin-top:12px;border:0;border-radius:0;color:var(--sub);font-size:12.5px;line-height:1.7}
   .quiet summary{display:inline-flex;min-height:40px;padding:0 14px;background:none;font-size:12.5px;font-weight:500;color:var(--sub)}
   .quiet summary::before,.quiet[open] summary::before{width:14px;margin-right:8px;background-color:transparent;filter:grayscale(1);opacity:.7}
-  .quiet>div{border:1px solid #c3d0d7;border-radius:14px;padding:12px 20px}
+  .quiet>div{border:1px solid #c3d0d7;border-radius:12px;padding:12px 20px}
   .quiet table{border-collapse:collapse;margin-top:8px;width:auto;min-width:min(100%,520px);font-family:"Acc","Noto Sans","Zen Kaku Gothic New",sans-serif}
   .quiet th,.quiet td{text-align:left;padding:4px 8px 4px 0;font-weight:400;white-space:nowrap}.quiet th{font-weight:600;color:var(--ink)}.quiet tr+tr{border-top:1px solid #e3eaed}
 
@@ -5665,8 +5748,8 @@ document.querySelector('.pages').addEventListener('click',e=>{ const a=e.target.
   #mix .row,#mix1 .row{min-height:0;height:84px}#mix .row:first-child,#mix1 .row:first-child{height:98px}   /* 単音と和音で、物差しの行の高さをそろえる */
   .bur{--a:1;animation:bur .16s linear infinite}@keyframes bur{0%{transform:translate(0,0)}25%{transform:translate(calc(var(--a)*-1.8px),calc(var(--a)*1px))}50%{transform:translate(calc(var(--a)*1.6px),calc(var(--a)*-.8px))}75%{transform:translate(calc(var(--a)*-1px),calc(var(--a)*-1.2px))}100%{transform:translate(0,0)}}@media(prefers-reduced-motion:reduce){.bur{animation:none}}
   .t1{display:flex;align-items:center;gap:10px}.t1 select{width:130px;flex:none}.t1>div:last-child{margin-left:auto}
-  .seg{display:flex;flex:none;height:40px;border:var(--bd);border-radius:999px;overflow:hidden}.seg button{border:0;background:#fff;white-space:nowrap;padding:0 16px;font-size:15px;font-weight:700;line-height:1}.seg button+button{border-left:var(--bd)}.seg button.on{background:#3cc8f4}
-  .seg button:focus-visible{outline:3px solid #0084bd;outline-offset:-3px}@media(hover:hover){.seg button:not(.on):hover{background:#f3fbfe}}
+  .seg{display:flex;flex:none;height:40px;border:var(--bd);border-radius:999px;overflow:hidden}.seg button{border:0;background:#fff;white-space:nowrap;padding:0 16px;font-size:15px;font-weight:700;line-height:1}.seg button+button{border-left:var(--bd)}.seg button.on{background:linear-gradient(#66d5f8,#2bbaee)}
+  .seg button:focus-visible{outline:3px solid #0084bd;outline-offset:-3px}@media(hover:hover){.seg button:not(.on):hover{background:#e3f4fb}}
   @media(min-width:700px) and (orientation:portrait){#mix .row,#mix1 .row{grid-template-columns:44px 62px 90px minmax(0,1fr)}}
   @media(max-width:699px){.t1 select{width:76px}.t1 .vol input{width:52px}.ms,.pt.ms{width:52px;height:67px}#mix .row,#mix1 .row{grid-template-columns:32px 52px 50px minmax(0,1fr);gap:6px}#mix .row p,#mix1 .row p{font-size:12px}.seg{height:40px}.seg button{padding:0 11px;font-size:13.5px}}
   @media(orientation:landscape) and (max-height:520px){.t1 select{width:76px}.t1 .vol input{width:52px}.ms,.pt.ms{width:52px;height:67px}#mix .row,#mix1 .row{grid-template-columns:34px 52px 54px minmax(0,1fr);gap:8px}.seg{height:36px}.seg button{padding:0 11px;font-size:14px}}
@@ -5699,6 +5782,15 @@ document.querySelector('.pages').addEventListener('click',e=>{ const a=e.target.
 
   /* 一番下の文字は、どの画面でも1行に収める（全ページ同じ） */
   footer,html body footer{white-space:nowrap;font-size:min(12px,calc((100vw - 32px)/31))}
+
+  .rule b{font-weight:700}
+
+  /* iPad縦：波の図を少し低くして、下に送らなくても見えるように */
+  @media(min-width:700px) and (orientation:portrait) and (max-height:1300px) and (min-height:521px){.shape svg{height:clamp(68px,calc((100svh - 984px)/2),150px)}.shape{padding:8px 16px}.view{gap:12px}.duo{gap:14px}.col{gap:12px}}
+  @media(min-width:700px) and (min-height:521px) and (orientation:portrait){#v4 li,#v4 .clm p{font-size:16px}}
+
+  /* 上のタブの文字：開いているページだけ黒く太く、ほかは細めの灰色（8ページとも同じ内容） */
+  html body .pages>a{font-weight:500;color:#707070}html body .pages>a[aria-current]{font-weight:700;color:#111}
 </style>
 </head>
 <body data-step="1">
@@ -5712,7 +5804,7 @@ document.querySelector('.pages').addEventListener('click',e=>{ const a=e.target.
 <section class="view" id="v1">
   <div class="duo">
     <div class="col">
-      <div class="tool t1"><div class="seg" id="sex" role="group" aria-label="声の高さ"><button data-g="f" class="on" aria-pressed="true">女声</button><button data-g="m" aria-pressed="false">男声</button><button data-g="x" aria-pressed="false">混声</button></div><select id="nt" aria-label="音の名前"></select><div id="volA"><div class="vol" id="vol"><button id="mute"  aria-label="音を消す・出す"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z" fill="currentColor" stroke="none" /><path class="w1" d="M15 9.2a4 4 0 0 1 0 5.6"/><path class="w2" d="M17.6 6.4a8 8 0 0 1 0 11.2"/><path class="x" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg></button><input id="vol-slider" type="range" min="0" max="100" value="70"  aria-label="音量"></div></div></div>
+      <div class="tool t1"><div class="seg" id="sex" role="group" aria-label="声の高さ"><button data-g="f" class="on" aria-pressed="true">女声</button><button data-g="m" aria-pressed="false">男声</button><button data-g="x" aria-pressed="false">混声</button></div><select id="nt" aria-label="音の名前"></select><div id="volA"><div class="vol" id="vol"><button id="mute"  aria-label="音を消す・出す"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z" fill="currentColor" stroke="none" /><path class="w1" d="M15 9.2a4 4 0 0 1 0 5.6"/><path class="w2" d="M17.6 6.4a8 8 0 0 1 0 11.2"/><path class="x" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg></button><input id="vol-slider" type="range" min="0" max="100" value="80"  aria-label="音量"></div></div></div>
       <div class="chs c3" id="pre"></div>
       <div class="mix" id="mix1"></div>
     </div>
@@ -5752,7 +5844,7 @@ document.querySelector('.pages').addEventListener('click',e=>{ const a=e.target.
     <li><i>3</i><span>美しい音を美しいと思える感覚。汚い音を汚いと思える感覚。これらの感覚を育てることが大切。</span></li>
     <li><i>4</i><span>音程感覚を身につけるためには［コールユーブンゲン］で特訓したり、チューナーを使って特訓するのが手っ取り早い。</span></li>
     <li><i>5</i><span>同じ音（0cent）、半音（100cent）、全音（200cent）、これらの変化を正確に歌えるように身体と耳を鍛える。</span></li>
-    <li><i>6</i><span>周りを聞いて周りに合わせることは大切だが、周りが合っているとは限らないので要注意。正しい音程は自分で作る！</span></li>
+    <li><i>6</i><span>周りを聞いて周りに合わせることは大切だが、周りが合っているとは限らないので要注意。正しい音程は自分で作る!!</span></li>
   </ol>
   <section class="clm"><h2>音程が揃うと音量が増えるッ!!</h2>
     <div><p class="tx2">ぴったりと3人ズレを聴き比べてみよう。4つの音の大きさは同じなのに、<b>ぴったりの方が大きく響く</b>。</p>
@@ -5806,28 +5898,33 @@ const nbp=p=>{ const lo=(p+11)%12, hi=(p+1)%12, f=(q,down)=>WHT.includes(q)?[FLT
 
 // ===================== 音を出す =====================
 // 音は「鳴らしっぱなしの音」をいくつか用意して、音量だけを開け閉めする。①の4つは同じ瞬間に始めるので、うなりの位置まで計算できる
-let ac=null,out=null,wav=null,kick=false,vol=.7,mute=false, duo=null,quad=null;
+let ac=null,out=null,bus=null,wav=null,kick=false,vol=.8,mute=false, duo=null,quad=null;
 const AMP=[0,1,.46,.26,.12,.05,.03];   // 倍音の強さ。少し入れないと、和音のズレが分かりにくい
+// 音の大きい所だけを、やわらかく丸める（これより大きいと音が割れる）。0.8までは、元の音のまま何も変えない
+const softCurve=()=>{ const n=4097,c=new Float32Array(n),k=.8,top=.98; for(let i=0;i<n;i++){ const x=(i/(n-1)*2-1)*2,a=Math.abs(x); c[i]=Math.sign(x)*(a<=k?a:k+(top-k)*Math.tanh((a-k)/(top-k))); } return c; };
+function softOut(ac,to){ const a=ac.createGain(),s=ac.createWaveShaper(); a.gain.value=.5; s.curve=softCurve(); s.oversample='4x'; a.connect(s); s.connect(to); return a; }   // 入口。2まで受けられる
+const PH=[0,0.000,5.492,0.895,4.913,5.724,6.218];   // 倍音の始まる位置。音色は変わらず、波の山だけが低くなって、その分だけ大きく鳴らせる
+const waveOf=ac=>ac.createPeriodicWave(new Float32Array(AMP.map((a,i)=>a*Math.sin(PH[i]))),new Float32Array(AMP.map((a,i)=>a*Math.cos(PH[i]))));
 function getAC(){
   if(ac&&(kick||ac.state==='closed'||ac.state==='interrupted')){ try{ac.onstatechange=null;ac.close();}catch(e){} ac=null; duo=quad=null; }
   kick=false;
   if(!ac){ ac=new(window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'});
     ac.onstatechange=()=>{ if(ac&&(ac.state==='interrupted'||ac.state==='closed')){kick=true;stopAll();} };
-    out=ac.createGain(); out.gain.value=mute?0:vol; out.connect(ac.destination);
-    wav=ac.createPeriodicWave(new Float32Array(AMP.length),new Float32Array(AMP)); }
+    out=ac.createGain(); out.gain.value=mute?0:vol; out.connect(ac.destination); bus=softOut(ac,out);
+    wav=waveOf(ac); }
   if(ac.state!=='running') ac.resume().catch(()=>{});
   return ac;
 }
-function voice(f,t){ const o=ac.createOscillator(),g=ac.createGain(); o.setPeriodicWave(wav); o.frequency.value=f; o.frequency.setValueAtTime(f,t); g.gain.value=0; o.connect(g); g.connect(out); o.start(t); return{o,g}; }
+function voice(f,t){ const o=ac.createOscillator(),g=ac.createGain(); o.setPeriodicWave(wav); o.frequency.value=f; o.frequency.setValueAtTime(f,t); g.gain.value=0; o.connect(g); g.connect(bus); o.start(t); return{o,g}; }
 const open_=(v,l)=>v.g.gain.setTargetAtTime(l,ac.currentTime+.01,l?.03:.025);
-const loud=m=>Math.pow(.97,Math.max(0,m-60));
+const loud=m=>Math.pow(.97,Math.max(0,m-60)), bass=m=>Math.pow(10,(60-m)*.24/20);   // bass：和音は、低い音ほど聴こえにくいので、低い音を大きく、高い音を小さくする
 function stopAll(){ on1=[false,false,false,false]; play2=null; if(typeof on2!=='undefined'){ on2=[false,false,false,false]; mt=[false,false,false,false]; } if(ac){ if(duo)duo.v.forEach(v=>open_(v,0)); if(quad)quad.forEach(v=>open_(v,0)); } if(ready)paint(); }
 
 // ===================== 音量（①と②で共通） =====================
 const volEl=$('vol'), sl=$('vol-slider');
 function setVol(){ if(ac)out.gain.setTargetAtTime(mute?0:vol,ac.currentTime,.02); const p=mute?0:Math.round(vol*100); sl.value=p; volEl.classList.toggle('off',!p); volEl.classList.toggle('low',p<50); $('mute').setAttribute('aria-pressed',mute); }
 sl.oninput=()=>{ vol=sl.value/100; mute=false; setVol(); };
-$('mute').onclick=()=>{ mute=!mute; if(!mute&&!vol)vol=.7; setVol(); };
+$('mute').onclick=()=>{ mute=!mute; if(!mute&&!vol)vol=.8; setVol(); };
 
 // ===================== 物差し =====================
 // 引っぱる・押す・矢印キーで動く。上下に画面を送る時は、うっかり動かないようにしてある。左右は半音（100cent）まで
@@ -5882,8 +5979,9 @@ function tune(ch){ if(!duo)return; const t=ac.currentTime+.02,T=.35, a=duo.v[0].
     // 同じ高さの音がほかにある時は、波の山をそろえる（そろえないと、打ち消し合って小さい音になることがある）
     const j=[0,1,2,3].find(j=>j!==i&&ct[j]===ct[i]&&bR(j)===bR(i)&&!ch.slice(k).includes(j)); if(j===undefined)return;
     const e=phase(j,t+T)-(p+TAU*D*T), d=Math.atan2(Math.sin(e),Math.cos(e))/(TAU*T); o.setValueAtTime(f1(i)+d,t); o.setValueAtTime(f1(i),t+T); seg[i]=[[t,D+d],[t+T,D]]; }); }
-function sound1(ch=[1,2,3]){ const n=on1.filter(x=>x).length; if(n){ getAC(); if(!duo){ const t=ac.currentTime+.03; duo={v:ct.map((_,i)=>voice(f1(i),t))}; ph0=[0,0,0,0]; seg=ct.map((_,i)=>[[t,dif(i)]]); } else tune(ch); }
-  if(duo)duo.v.forEach((v,i)=>open_(v,on1[i]?.46/Math.sqrt(n)*loud(bR(i)):0)); paint1(); loop(); }
+let was1=false;   // さっきまで鳴っていたか
+function sound1(ch=[1,2,3]){ const n=on1.filter(x=>x).length; if(n&&!was1&&duo){ duo.v.forEach(v=>{ try{ v.g.gain.setTargetAtTime(0,ac.currentTime,.01); v.o.stop(ac.currentTime+.1); }catch(e){} }); duo=null; } was1=n>0; if(n){ getAC(); if(!duo){ const t=ac.currentTime+.03; duo={v:ct.map((_,i)=>voice(f1(i),t))}; ph0=[0,0,0,0]; seg=ct.map((_,i)=>[[t,dif(i)]]); } else tune(ch); }
+  if(duo)duo.v.forEach((v,i)=>open_(v,on1[i]?.68*Math.pow(n,-.75)*loud(bR(i)):0)); paint1(); loop(); }
 $('mix1').innerHTML=['正しい音','2人目','3人目','4人目'].map((t,i)=>`<div class="row${i?'':' ref'}"><button class="rp" aria-label="${t}を鳴らす">${ICON}</button><div class="ms"></div><p>${t}<small></small></p><div class="rul"></div></div>`).join('');
 const rows1=[...$('mix1').children], drawRef=refRuler(rows1[0].querySelector('.rul')), set1=[];
 rows1.forEach((r,i)=>{ r.querySelector('.rp').onclick=()=>{ on1[i]=!on1[i]; sound1([]); }; if(i)set1[i]=ruler(r.querySelector('.rul'),(i+1)+'人目のズレ',v=>{ if(ct[i]===v)return; ct[i]=v; pq=-1; tune([i]); paint1(); }); });
@@ -6003,7 +6101,7 @@ let src2=-1;
 $('prs').onclick=e=>{ const b=e.target.closest('button'); if(!b)return; const i=+b.dataset.i; if(src2===i&&play2){ on2=[false,false,false,false]; sync2(); src2=-1; sound2(); return; } src2=i; pr=i; off=PRS[i].v(); on2=[true,true,true,true]; sync2(); sound2(); };   // 例のボタン＝再生ボタン。もう一度押すと止まる
 function sound2(){ const F=i=>hz(midi(i),play2==='ng'?(just()?jv(i):off[i]):0);
   if(play2){ getAC(); if(!quad){ const t=ac.currentTime+.03; quad=PART.map((_,i)=>voice(F(i),t)); } else quad.forEach((v,i)=>v.o.frequency.setTargetAtTime(F(i),ac.currentTime+.01,.008)); }
-  if(quad)quad.forEach((v,i)=>open_(v,play2&&!mt[i]?.24*loud(midi(i)):0)); paint2(); loop2(); }
+  if(quad)quad.forEach((v,i)=>open_(v,play2&&!mt[i]?.27*[2.2,1.6,1.2,1][mt.filter(x=>!x).length-1]*bass(midi(i)):0)); paint2(); loop2(); }
 function paint2(){ const C=CH[chI],N=C[3],J=just(),bad=!J&&off.some(v=>Math.abs(v)>GOOD),name=chName(); 
   if(!play2)src2=-1; const ng=off.filter(v=>v).length, q=off, half=ng&&off.every(v=>v===0||Math.abs(v)===100), nw=half?detect(N.map((n,i)=>midi(i)+off[i]/100)):null;
   // 丸の中の名前と役割。半音動いて別の和音になった時は、新しい和音の名前に変わる
@@ -6051,7 +6149,7 @@ tap($('sh2'),()=>{ on2=on2.map(()=>!play2); if(!play2)src2=pr; sync2(); sound2()
 
 // ===================== ③ 原因と解決方法（文章は冊子の7ページのまま） =====================
 const CZ=[['音程が乱れる原因はコレである可能性が高いです。音程に対する価値観を発達させていこう。','176px',[['音が取れてない','音を取りましょう。'],['ズレに気づいてない','ズレに気づきましょう。'],['ぼんやり歌ってる','集中して歌いましょう。'],['声が出てない','ちゃんと声を出しましょう。'],['他パートにつられる','最初のうちは他のパートは聞かなくてイイです。'],['緊張、萎縮、不安、心配、弱気、動揺、自信が無い、考えすぎ、慎重になりすぎ、ビビってる','がんばれ。',1]]],
- ['発声技術の問題によっても音程は乱れます。正しい発声フォームだと音程修正しやすいです。','176px',[['小さい音','俗に言う［お腹の支え］が必要。特にデクレッシェンドする時は下がりやすいです。'],['大きい音','呼気が供給過多にならないように注意。熱くなりすぎると冷静さを失って乱れがち。'],['高い音域','ゆとりある高音を出せるように輪状甲状筋を鍛える。喉が閉まらないように要注意。'],['苦手な音域','換声点（表声と裏声の切り替え地点）あたりの安定した身体の使い方を身につける。'],['旋律による違い','同じ音の連続、上行系、下降系、跳躍、色んなパターンの音程のつかまえ方を学ぶ。'],['フレーズの始まり','息の吐き始めは色々と不安定になりがち。合唱の場合はしゃくり上げるの禁止です。'],['フレーズの終わり','息の吐き終わりは色々と不安定になりがち。最後の音まで丁寧に歌うことを心がける。'],['揺れ、震え、痙攣','ロングトーンが安定するように呼気圧を保つ。合唱でも正しいヴィブラートなら可。'],['暗い、重い、こもる','音程が合っていたとしても、何となく低い印象を与えちゃうことがあるので要注意。'],['硬い、固い、堅い','細かい微調整ができるように声門閉鎖の力加減を適切にする。表層筋の脱力も大切。'],['唇、舌、アゴの動き','発音を担当する口、音程を担当する喉、これらを完全分業で取り扱えるようにする。']]],
+ ['発声技術の問題によっても音程は乱れます。正しい発声フォームだと音程修正しやすいです。','176px',[['小さい音','俗に言う［お腹の支え］が必要。特にデクレッシェンドする時は下がりやすいです。'],['大きい音','呼気が供給過多にならないように注意。熱くなりすぎると冷静さを失って乱れがち。'],['高い音域','ゆとりある高音を出せるように輪状甲状筋を鍛える。喉が閉まらないように要注意。'],['苦手な音域','換声点（表声と裏声の切り替え地点）あたりの安定した身体の使い方を身につける。'],['旋律による違い','同じ音の連続、上行系、下降系、跳躍、色んなパターンの音程のつかまえ方を学ぶ。'],['フレーズの始まり','息の吐き始めは色々と不安定になりがち。合唱の場合はしゃくり上げるの禁止です。'],['フレーズの終わり','息の吐き終わりは色々と不安定になりがち。最後の音まで丁寧に歌うことを心がける。'],['揺れ、震え、痙攣','ロングトーンが安定するように呼気圧を保つ。合唱でも正しいヴィブラートなら可。'],['暗い、重い、こもる','音程が合っていたとしても、何となく低い印象を与えちゃうことがあるので要注意。'],['硬い、固い、堅い','細かい微調整ができるように声門閉鎖の力加減を適切にする。表層筋の脱力も大切。'],['くちびる、舌、アゴの動き','発音を担当する口、音程を担当する喉、これらを完全分業で取り扱えるようにする。']]],
  ['言葉や発音の影響によっても音程は乱れます。正しい音程＆美しい音程を目指しましょう。','84px',[['あ母音','全員例外なく下がりやすい。口の中の緊張感が緩みすぎると発音も音程も緩み始めるので注意。'],['い母音','鳴らしにくいから下がりやすい。一般的には舌の先の方を意識すると良いとされるが人による。'],['う母音','鳴らしにくいから下がりやすい。一般的には舌の奥の方を意識すると良いとされるが人による。'],['え母音','中途半端な口の形だから下がりやすい。高音が一番出しやすい母音だが、そうでない人も多い。'],['お母音','だらしなくなりがちだから下がりやすい。どの母音も安定した発声と音程で歌えるようにする。'],['有声子音','m、n、r、y、w、などの声帯が振動する系の子音は、子音にも音程がついてるので気をつける。'],['無声子音','t、p、b、d、などの破裂音系の直後は音程つかまえにくいし鼻腔共鳴を響かせにくいので注意。'],['','k、g、などの喉の共鳴空間の形に影響が出やすい子音は、音程も発声も乱れやすいので注意。'],['','軟口蓋を上げて発音する系の子音の時は、子音発音後に軟口蓋を下げてから母音を発すること。']]]];
 const AR='<svg viewBox="0 0 20 16" aria-hidden="true"><path d="M1.5 5h9V1.5L18.5 8l-8 6.5V11h-9z"/></svg>'; let czI=0;
 // 原因①②③を、1つのページに続けて並べる（切り替えずに、上から順に読める）
@@ -6096,7 +6194,7 @@ document.querySelector('.pages').addEventListener('click',e=>{ const a=e.target.
   /* ♯と♭だけの小さな文字データ（どの機種でも同じ形・同じ幅で出す） */
   @font-face{font-family:"Acc";src:url(data:font/woff2;base64,d09GMgABAAAAAAKIAA8AAAAABQQAAAI0AAJeuAAAAAAAAAAAAAAAAAAAAAAAAAAAGhYbIByBFh+BdgZWADwRDAqBaIFVATYCJAMMCwgABCAFBgcgG+ADUVRoWoKPlfXbRuIB2l/8n5m5u49EMtFec1R1o7+YZJtbpmiu6BAccmynH/7nr3n47KLtf750OY9FUpRm6PCBLdWHkTSKUpxuk42uSBCGmHj1vF11LwFFAUEQBUFAYVVVF/r2HzBCQRn8/z+gZhxzQtn4e6yVZrQdxiUilyMMnYKru1L7eahpUaNG0hds3XUkIwKpHalO7gESPIdISJkk4QeSt2DxX1UZdBg+7rhPLfCtIboWVeADxG1kU8i9gEgEx8UwB+uN5LwMxYmrZMd1ZoxjHDiPMx6zy+4hduTvw+gKoKHCCoOAkBUPR+TItcmdJVTXH0uvzIqliUXyKRXMYsyAngCGzOo3Q8/6C+svzpf9r2w4V2Bh+AIBEJFQVhJUzzSEfE0Q+43//wftNyfeHLekElVQ/IwEEsgjQx9MAWSAKBYr1ChbX6RcvsirIi/Gvl5Qfv3a+EU6HbaO2pdOxNHlnBgh4eiXLVw+TYFrRNg6OhX2kaqwW52e5sxrF7n2plm/W+nij0c/j2VUvTBgdG25l2lH0+nnp7UqWvTEiQKrNVz5pnnflqu61DpYn5uuXNt+d1rTu1Gf5n1K1dg/rk/jPr22dDmUx9T6uKnD/i09ayS3zNfYObDG3LU19q0AAuKkm8UKLf1pcomuvxasURB8+teTTrrl7y//GVB8bKH3KCiCQIGF/1Wj+H8l7q+hIbH7eyl7YFa671r6xFUBKY3QxBxFBQBQUAbyEvD/a+M4) format("woff2");unicode-range:U+266D,U+266F;font-weight:100 900;size-adjust:106%}
   [hidden]{display:none!important}
-  :root{--bd:1px solid #87969e;--cf:"Acc",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans",sans-serif;--ink:#222;--sub:#666;--tabH:72px;color-scheme:light only}
+  :root{--bd:1px solid #a3b3bb;--cf:"Acc",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans",sans-serif;--ink:#222;--sub:#666;--tabH:72px;color-scheme:light only}
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;background:#fff;color:var(--ink);font-family:"Acc","Zen Kaku Gothic New",system-ui,sans-serif;-webkit-text-size-adjust:100%}
   button,select{font:inherit;color:var(--ink)}
@@ -6105,7 +6203,7 @@ document.querySelector('.pages').addEventListener('click',e=>{ const a=e.target.
   .pages>*{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;height:42px;font-size:15px;font-weight:700;line-height:1.2;white-space:nowrap;text-decoration:none;border-bottom:1px solid #ddd}
   .pages a{color:#666}
   .pages a[aria-current]{color:#111}
-  .pages a[aria-current]::after{content:"";position:absolute;left:10%;right:10%;bottom:-1px;height:4px;border-radius:4px;background:#00a0e3}
+  .pages a[aria-current]::after{content:"";position:absolute;left:10%;right:10%;bottom:-1px;height:4px;border-radius:4px;background:#22bdf0}
   .pages span{color:#757575}
   .pages small{font-size:10px;font-weight:500}
   .pages a:focus-visible{outline:3px solid #00a0e3;outline-offset:-3px}
@@ -6139,7 +6237,7 @@ document.querySelector('.pages').addEventListener('click',e=>{ const a=e.target.
   .res{grid-area:res;display:grid;gap:8px;align-content:start}
   .none{margin:0;font-size:13px;color:#666;text-align:center}
   #results-area{display:grid;gap:10px}#results-area:empty{display:none}
-  .card{display:grid;grid-template-columns:minmax(0,1fr) 34px;align-items:center;gap:8px 12px;width:100%;text-align:left;border:var(--bd);border-radius:14px;background:#fff;padding:12px 16px 12px 18px;cursor:pointer;font-family:var(--cf);transition:transform .12s,background .12s}
+  .card{display:grid;grid-template-columns:minmax(0,1fr) 34px;align-items:center;gap:8px 12px;width:100%;text-align:left;border:var(--bd);border-radius:12px;background:#fff;padding:12px 16px 12px 18px;cursor:pointer;font-family:var(--cf);transition:transform .12s,background .12s}
   .card .nm{font-weight:600;font-size:22px;line-height:1.2;letter-spacing:.01em}
   .nm{min-width:0;max-width:100%}.nm span{display:inline-block;white-space:nowrap}
   .card .nm i,.ext i{font-style:normal;font-weight:300;color:#9ab;padding:0 .3em}
@@ -6151,8 +6249,8 @@ document.querySelector('.pages').addEventListener('click',e=>{ const a=e.target.
   .t small{font-size:10.5px;line-height:1.2;color:#5d6a71}
   .t.r b{border:1.8px solid #e8202a}.t.M b{border:1.8px solid #00a0e3}.t.m b{border:1.8px solid #222}.t.p b{border:1.8px solid #7cc832}.t.x b{background:#dfe9ee;border-color:transparent}
   .card svg{grid-column:2;grid-row:1/3;width:34px;height:34px}
-  .card:active{transform:scale(.985);background:#e3f5fd}
-  @media(hover:hover){.card:hover{background:#f3fbfe}.ext:hover{background:#e3f5fd}}
+  .card:active{transform:scale(.985);background:#e3f4fb}
+  @media(hover:hover){.card:hover{background:#e3f4fb}.ext:hover{background:#e3f4fb}}
   .q{margin:8px 0 0;font-size:12.5px;font-weight:500;color:#4c5a61}
   .q::before{content:"";display:inline-block;width:16px;height:4px;border-radius:4px;background:#22b8ef;margin-right:7px;vertical-align:.2em}
   .exts{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
@@ -6162,7 +6260,7 @@ document.querySelector('.pages').addEventListener('click',e=>{ const a=e.target.
 
   /* 使い方（発音ページと同じ形） */
   .how{grid-area:how}
-  .how details{border-radius:14px;background:#fff;border:1px solid #a9d3e5;overflow:hidden}
+  .how details{border-radius:12px;background:#fff;border:1px solid #a9d3e5;overflow:hidden}
   .how summary{display:flex;align-items:center;min-height:44px;cursor:pointer;font-size:15px;font-weight:700;list-style:none;background:#d3f2fd;padding-right:14px}
   .how summary::-webkit-details-marker{display:none}
   .how summary::before{content:"";align-self:stretch;flex:none;width:46px;margin-right:14px;background:#a9e0f7 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%23005f8a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 2l5 5-5 5'/%3E%3C/svg%3E") no-repeat center}
@@ -6251,6 +6349,13 @@ document.querySelector('.pages').addEventListener('click',e=>{ const a=e.target.
 
   /* 一番下の文字は、どの画面でも1行に収める（全ページ同じ） */
   footer,html body footer{white-space:nowrap;font-size:min(12px,calc((100vw - 32px)/31))}
+
+  @media(hover:hover){summary:hover{background:#bfe8f8}}
+  @media(min-width:700px) and (min-height:521px){.how ol,.how ul,.how h3{font-size:15px}}
+  @media(min-width:700px) and (min-height:521px) and (orientation:portrait){.how ol,.how ul{font-size:16px}}
+
+  /* 上のタブの文字：開いているページだけ黒く太く、ほかは細めの灰色（8ページとも同じ内容） */
+  html body .pages>a{font-weight:500;color:#707070}html body .pages>a[aria-current]{font-weight:700;color:#111}
 </style>
 </head>
 <body>
@@ -6266,7 +6371,7 @@ document.querySelector('.pages').addEventListener('click',e=>{ const a=e.target.
 <div class="right">
 <div class="tool">
   <select id="key-select" aria-label="Key"></select>
-  <div class="vol" id="vol"><button id="mute" onclick="toggleMute()" aria-label="音を消す・出す"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z" fill="currentColor" stroke="none" /><path class="w1" d="M15 9.2a4 4 0 0 1 0 5.6"/><path class="w2" d="M17.6 6.4a8 8 0 0 1 0 11.2"/><path class="x" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg></button><input id="vol-slider" type="range" min="0" max="100" value="70" oninput="setVolume(this.value)" aria-label="音量"></div>
+  <div class="vol" id="vol"><button id="mute" onclick="toggleMute()" aria-label="音を消す・出す"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z" fill="currentColor" stroke="none" /><path class="w1" d="M15 9.2a4 4 0 0 1 0 5.6"/><path class="w2" d="M17.6 6.4a8 8 0 0 1 0 11.2"/><path class="x" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg></button><input id="vol-slider" type="range" min="0" max="100" value="80" oninput="setVolume(this.value)" aria-label="音量"></div>
 </div>
 <section class="res" aria-live="polite">
   <p class="none" id="none" hidden>この組み合わせにコードネームはありません</p>
@@ -6451,6 +6556,9 @@ CHORDS.forEach(ch=>{
 });
 
 // ===================== AUDIO =====================
+// 音の大きい所だけを、やわらかく丸める（これより大きいと音が割れる）。0.8までは、元の音のまま何も変えない
+const softCurve=()=>{ const n=4097,c=new Float32Array(n),k=.8,top=.98; for(let i=0;i<n;i++){ const x=(i/(n-1)*2-1)*2,a=Math.abs(x); c[i]=Math.sign(x)*(a<=k?a:k+(top-k)*Math.tanh((a-k)/(top-k))); } return c; };
+function softOut(ac,to){ const a=ac.createGain(),s=ac.createWaveShaper(); a.gain.value=.5; s.curve=softCurve(); s.oversample='4x'; a.connect(s); s.connect(to); return a; }   // 入口。2まで受けられる
 let actx=null;
 let mixGain=null;
 let limiter=null;
@@ -6466,11 +6574,9 @@ function _buildAC(){
       _acNeedsKick=true;
     }
   };
-  mixGain=actx.createGain();
-  mixGain.gain.value=1.0;
   limiter=actx.createGain();
   limiter.gain.value=_isMuted?0:_volValue;
-  mixGain.connect(limiter);
+  mixGain=softOut(actx,limiter);
   limiter.connect(actx.destination);
   _updateLatency();
 }
@@ -6513,7 +6619,7 @@ function getAC(){
   }
   return actx;
 }
-function voiceLevel(nVoices){return Math.min(0.50,0.50/Math.sqrt(Math.max(1,nVoices)));}
+function voiceLevel(nVoices){return [.60,.48,.35,.29,.24,.21][Math.max(1,nVoices)-1]||1.25/nVoices;}   // 重なる数ごとの大きさ。音色は変えない
 
 // 等ラウドネス補正: 高音ほど耳に大きく聞こえるのを補正する
 // MIDI 60(C4)=基準・上限, それより高いほどゲインを下げる
@@ -6526,7 +6632,7 @@ function loudnessComp(midiNote){
 }
 
 // ---- クリックノイズ対策の設計方針 ----
-// mixGain は固定値(1.0)のまま一切触らない。
+// mixGain は固定値のまま一切触らない。
 // サスティン／ホールド／リリースは全て各ボイスの vGain だけで制御する。
 // これにより mixGain のスケジュール競合が完全になくなる。
 //
@@ -6589,9 +6695,9 @@ function stopAll(imm){[...activeNodes.keys()].forEach(n=>stopNote(n,imm));}
 
 
 // ===================== VOLUME CONTROL =====================
-let _volValue=0.70; // 0.0〜1.0 (初期値70%)
+let _volValue=0.80; // 0.0〜1.0 (初期値80%)
 let _isMuted=false;
-let _volBeforeMute=0.70;
+let _volBeforeMute=0.80;
 
 function _applyVolume(){
   if(!limiter)return;
@@ -6608,7 +6714,7 @@ function setVolume(pct){
 function toggleMute(){
   if(_isMuted){
     _isMuted=false;
-    _volValue=_volBeforeMute||0.70;
+    _volValue=_volBeforeMute||0.80;
     document.getElementById('vol-slider').value=Math.round(_volValue*100);
   } else {
     _volBeforeMute=_volValue;
@@ -6912,7 +7018,7 @@ document.querySelector('.pages').addEventListener('click',e=>{ const a=e.target.
 <!--書体+-->
 <style>
   [hidden]{display:none!important}
-  :root{--bd:1px solid #87969e;--ink:#222;--sub:#5d6a71;--tabH:128px;color-scheme:light only}
+  :root{--bd:1px solid #a3b3bb;--ink:#222;--sub:#5d6a71;--tabH:128px;color-scheme:light only}
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;background:#fff;color:var(--ink);font-family:"Zen Kaku Gothic New",system-ui,sans-serif;-webkit-text-size-adjust:100%}
   button{font:inherit;color:var(--ink);cursor:pointer}
@@ -6923,7 +7029,7 @@ document.querySelector('.pages').addEventListener('click',e=>{ const a=e.target.
   .tabs-fixed{position:sticky;top:0;z-index:20;background:#fff;width:100%}
   .pages>*{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;height:42px;font-size:15px;font-weight:700;line-height:1.2;white-space:nowrap;text-decoration:none;border-bottom:1px solid #ddd}
   .pages a{color:#666}.pages a[aria-current]{color:#111}
-  .pages a[aria-current]::after{content:"";position:absolute;left:10%;right:10%;bottom:-1px;height:4px;border-radius:4px;background:#00a0e3}
+  .pages a[aria-current]::after{content:"";position:absolute;left:10%;right:10%;bottom:-1px;height:4px;border-radius:4px;background:#22bdf0}
   .pages span{color:#757575}.pages small{font-size:10px;font-weight:500}
   .pages a:focus-visible{outline:3px solid #00a0e3;outline-offset:-3px}
   .vhide{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -6964,7 +7070,7 @@ document.querySelector('.pages').addEventListener('click',e=>{ const a=e.target.
   .em.s{width:30px;height:30px;font-size:14px;border-width:1.8px}
   .em.b{width:54px;height:54px;font-size:25px}
   button.em:focus-visible,.ch:focus-visible,.hb:focus-visible,.rt:focus-visible,.pb:focus-visible,summary:focus-visible,.dw:focus-visible{outline:3px solid #0084bd;outline-offset:2px}
-  @media(hover:hover){button.em:not(.on):hover{background:color-mix(in srgb,var(--p) 15%,#fff)}.ch:not(.on):hover,.pb:hover,.hb:not(.on):hover{background:#f3fbfe}}
+  @media(hover:hover){button.em:not(.on):hover{background:color-mix(in srgb,var(--p) 15%,#fff)}.ch:not(.on):hover,.pb:hover,.hb:not(.on):hover{background:#e3f4fb}}
   .pole{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start}
   .ws{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
   .ws li{border:1px solid var(--l);border-radius:999px;padding:2px 11px;font-size:13.5px;font-weight:500;line-height:1.55;background:color-mix(in srgb,var(--p) 12%,#fff)}
@@ -6972,7 +7078,7 @@ document.querySelector('.pages').addEventListener('click',e=>{ const a=e.target.
   /* 選ぶボタン（発声・高音と同じ） */
   .chs{display:grid;gap:6px}.c5{grid-template-columns:repeat(5,minmax(0,1fr))}.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
   .ch{min-height:46px;border:1px solid #a3b3bb;background:#fff;border-radius:12px;padding:4px 6px;font-size:15px;font-weight:700;line-height:1.35}
-  .ch.on{background:#3cc8f4;border-color:#12a9dc}.ch.bad.on{background:#d93d17;border-color:#d93d17;color:#fff}
+  .ch.on{background:linear-gradient(#66d5f8,#2bbaee);border-color:#12a9dc}.ch.bad.on{background:linear-gradient(#e8573a,#d2360f);border-color:#d93d17;color:#fff}
 
   /* 六角形の図 */
   svg{display:block;width:100%;height:auto}svg text{font-family:"Zen Kaku Gothic New",sans-serif}
@@ -6985,7 +7091,7 @@ document.querySelector('.pages').addEventListener('click',e=>{ const a=e.target.
 
   /* 折りたたみ（和音ページと同じ形） */
   .folds{display:grid;gap:10px;margin-top:4px}
-  details{border-radius:14px;background:#fff;border:1px solid #a9d3e5;overflow:hidden}
+  details{border-radius:12px;background:#fff;border:1px solid #a9d3e5;overflow:hidden}
   summary{display:flex;align-items:center;min-height:44px;cursor:pointer;font-size:15px;font-weight:700;line-height:1.4;list-style:none;background:#d3f2fd;padding-right:14px}
   summary::-webkit-details-marker{display:none}
   summary::before{content:"";align-self:stretch;flex:none;width:46px;margin-right:14px;background:#a9e0f7 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%23005f8a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 2l5 5-5 5'/%3E%3C/svg%3E") no-repeat center}
@@ -7010,7 +7116,7 @@ document.querySelector('.pages').addEventListener('click',e=>{ const a=e.target.
   .pb{min-height:38px;border:1px solid #a3b3bb;background:#fff;border-radius:999px;padding:3px 16px;font-size:14px;font-weight:500;white-space:nowrap}
   .pb.clr{height:48px;color:#4c5a61}
   .ex{display:flex;flex-wrap:wrap;gap:7px;align-items:center;font-size:14px}.ex>span{color:var(--sub);margin-right:3px}
-  .drop{position:absolute;top:calc(100% + 7px);left:0;z-index:15;display:grid;grid-template-columns:repeat(2,auto);gap:2px;width:max-content;background:#fff;border:2px solid var(--l);border-radius:14px;padding:6px}
+  .drop{position:absolute;top:calc(100% + 7px);left:0;z-index:15;display:grid;grid-template-columns:repeat(2,auto);gap:2px;width:max-content;background:#fff;border:2px solid var(--l);border-radius:12px;padding:6px}
   .dw{border:0;background:none;text-align:left;font-size:15px;font-weight:500;padding:7px 14px;border-radius:9px;white-space:nowrap;min-height:38px}
   @media(hover:hover){.dw:hover{background:color-mix(in srgb,var(--p) 16%,#fff)}}
   .dw.on{background:color-mix(in srgb,var(--p) 38%,#fff);font-weight:700}
@@ -7023,13 +7129,13 @@ document.querySelector('.pages').addEventListener('click',e=>{ const a=e.target.
   /* 認知ズレの正体 */
   .route{display:grid;grid-template-columns:1fr 1.5fr 1fr 1.5fr 1fr;gap:8px;align-items:center;max-width:900px;width:100%;margin:0 auto}
   .route p{text-align:center;font-size:14.5px;font-weight:500;line-height:1.5}
-  .rt{position:relative;min-height:58px;border:1px solid #a3b3bb;border-right:0;background:#fff;border-radius:14px 0 0 14px;padding:4px 4px 4px 8px;margin-right:18px;font-size:16px;font-weight:700;line-height:1.35}
+  .rt{position:relative;min-height:58px;border:1px solid #a3b3bb;border-right:0;background:#fff;border-radius:12px 0 0 14px;padding:4px 4px 4px 8px;margin-right:18px;font-size:16px;font-weight:700;line-height:1.35}
   .rt small{display:block;font-size:12px;font-weight:500;color:#4c5a61}
   .rt::after{content:"";position:absolute;z-index:1;width:41px;height:41px;right:-20.5px;top:50%;margin-top:-20.5px;transform:rotate(45deg);background:linear-gradient(45deg,transparent 50%,#fff 50%);border-top:1px solid #a3b3bb;border-right:1px solid #a3b3bb}
   .rt.on{background:#b0e3f7;border-color:#22a9dc}.rt.on::after{background:linear-gradient(45deg,transparent 50%,#b0e3f7 50%);border-color:#22a9dc}.rt.on small{color:#222}
   .chap{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
   .red{color:#c8330f}.gry{color:#5b6b75}
-  .box{border:1px solid #a3b3bb;border-radius:14px;padding:14px 18px;display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+  .box{border:1px solid #a3b3bb;border-radius:12px;padding:14px 18px;display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
   .gw{position:relative;max-width:600px;width:100%;margin:0 auto}
   .vl{position:absolute;display:grid;gap:4px;width:max-content;justify-items:center}.vl.l{justify-items:end}.vl.r{justify-items:start}
   .vl b{font-size:14.5px;line-height:20px;font-weight:700}
@@ -7054,7 +7160,7 @@ document.querySelector('.pages').addEventListener('click',e=>{ const a=e.target.
   .wp{border:1px solid #c3d0d7;border-radius:12px;padding:8px 8px 6px}
   .ax{font-size:12px;fill:#5d6a71}.sy{font-size:16px;font-weight:700;fill:#222}.bt{font-size:12px;fill:#5d6a71}.bt.hi{font-size:13.5px;font-weight:700;fill:#c8330f}
   .short{display:none}
-  .big3{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.big3 li{border:1.8px solid #00a0e3;border-radius:14px;padding:9px 14px;font-size:14px;line-height:1.65}.big3 b{display:block;font-size:17px}
+  .big3{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.big3 li{border:1.8px solid #00a0e3;border-radius:12px;padding:9px 14px;font-size:14px;line-height:1.65}.big3 b{display:block;font-size:17px}
 
   @media(min-width:700px) and (orientation:landscape){.pages,.wrap{max-width:1600px}.pages{max-width:1600px}.steps{max-width:1568px}}
   @media(min-width:1100px) and (min-height:521px) and (orientation:landscape){.two.st1{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}}
@@ -7167,9 +7273,9 @@ document.querySelector('.pages').addEventListener('click',e=>{ const a=e.target.
   /* ③ */
   .kinds{display:grid;grid-template-columns:1fr 1fr;gap:6px}
   .kd{display:flex;align-items:baseline;justify-content:center;align-content:center;flex-wrap:wrap;gap:0 12px;min-height:48px;border:1px solid #a3b3bb;border-radius:12px;background:#fff;padding:4px 8px;line-height:1.35}
-  .kd b{font-size:16px;font-weight:700}.kd small{font-size:13px;font-weight:500;color:#4c5a61}.kd.on{background:#b0e3f7;border-color:#22a9dc}.kd.on small{color:#222}
+  .kd b{font-size:16px;font-weight:700}.kd small{font-size:13px;font-weight:500;color:#4c5a61}.kd.on{background:linear-gradient(#66d5f8,#2bbaee);border-color:#12a9dc}.kd.on small{color:#222}
   @media(min-width:700px){.kd{align-items:center}}
-  .flow5{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:5px}.flow5 li{position:relative;padding:7px 14px 7px 38px;background:#f1f1f1;font-size:14.5px;font-weight:700}
+  .flow5{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:5px}.flow5 li{position:relative;padding:7px 14px 7px 38px;background:#ececec;font-size:14.5px;font-weight:700}
   .flow5 li::before{content:"⇩";position:absolute;left:14px;color:#0084bd}.flow5 li:first-child::before{content:"●";font-size:11px;top:10px}.flow5 .z{background:#d3f2fd}.flow5 .end{background:#feeee8}.flow5 .end::before,.flow5 li.end:last-child::before{content:"●";font-size:11px;top:10px;color:#d93d17}
   .view .wl b{display:block;margin:0}
   @media(min-width:1340px){.view .wl{grid-template-columns:1fr 1fr;gap:5px 16px}}
@@ -7208,7 +7314,7 @@ document.querySelector('.pages').addEventListener('click',e=>{ const a=e.target.
   @media(min-width:700px){.tx.ct{text-align:center}.tx.ct span{display:inline-block}}
   @media(min-width:1100px) and (min-height:521px) and (orientation:landscape){#v1 .folds,#v2 .folds,#v3 .folds{grid-template-columns:1fr 1fr;align-items:start}#v1 .folds details[open],#v2 .folds details[open],#v3 .folds details[open]{grid-column:1/-1}}
   @media(min-width:1100px) and (max-height:860px) and (min-height:521px){.duo{gap:14px 20px}.duo .pole{gap:10px}.duo .em.b{width:48px;height:48px;font-size:22px}.duo .ws{gap:6px 4px}.duo .ws li{padding-left:8px;padding-right:8px}#v1,#v2,#v3,.chap{gap:12px}}
-  .ex .pb.on{background:#b0e3f7;border-color:#22a9dc;font-weight:700}
+  .ex .pb.on{background:linear-gradient(#66d5f8,#2bbaee);border-color:#12a9dc;font-weight:700}
   .selrow{display:flex;align-items:center;gap:6px 16px;min-height:38px}.selrow .sub{flex:none}
   .pick{display:grid;gap:14px}
   @media(min-width:1100px) and (orientation:landscape){.pick{display:flex;align-items:center;flex-wrap:wrap;gap:12px 32px}}
@@ -7249,6 +7355,26 @@ document.querySelector('.pages').addEventListener('click',e=>{ const a=e.target.
     summary{padding-top:5px;padding-bottom:5px}summary::before{margin-top:-5px;margin-bottom:-5px}summary small{display:block;margin-left:0;font-size:12px}
     #gapBox .band small{font-size:11.5px}#gapBox .band{gap:0 8px}
   }
+
+  /* マウスを乗せた時の色（全ページ同じ。選んでいるものは変えない） */
+  @media(hover:hover){.kd:not(.on):hover{background:#e3f4fb}summary:hover{background:#bfe8f8}}
+  /* 説明の文字は、どのページも15（iPad縦は16） */
+  @media(min-width:700px) and (min-height:521px){.tx2,.defs p,.dots{font-size:15px}}
+  @media(min-width:700px) and (min-height:521px) and (orientation:portrait){.tx2,.defs p,.dots{font-size:16px}}
+  /* ④の動く絵：うっかりの文字はブルブル震える／「??」はゆらゆら首をかしげる／星はキラキラ光る */
+  @media(prefers-reduced-motion:no-preference){
+    .bur{animation:bur .16s linear infinite}
+    .hat{transform-box:fill-box;transform-origin:50% 90%;animation:hat 1.8s ease-in-out infinite}
+    .twk{transform-box:fill-box;transform-origin:center;animation:twk 1.65s ease-in-out infinite}
+  }
+  @keyframes bur{0%{transform:translate(0,0)}25%{transform:translate(-2px,1.2px)}50%{transform:translate(1.8px,-1.4px)}75%{transform:translate(-1.2px,-1px)}100%{transform:translate(0,0)}}
+  @keyframes hat{0%,100%{transform:rotate(-13deg)}50%{transform:rotate(13deg) translateY(-3px)}}
+  @keyframes twk{0%,100%{transform:scale(1.25);opacity:1}50%{transform:scale(.25) rotate(45deg);opacity:.35}}
+
+  @media(min-width:1000px) and (orientation:landscape) and (max-height:830px) and (min-height:521px){#v1,#v2,#v3,.chap{gap:7px}.steps{padding-bottom:8px}footer,html body footer{padding-top:20px;padding-bottom:8px}}
+
+  /* 上のタブの文字：開いているページだけ黒く太く、ほかは細めの灰色（8ページとも同じ内容） */
+  html body .pages>a{font-weight:500;color:#707070}html body .pages>a[aria-current]{font-weight:700;color:#111}
 </style>
 </head>
 <body data-step="1">
@@ -7266,7 +7392,7 @@ document.querySelector('.pages').addEventListener('click',e=>{ const a=e.target.
   <h2 class="band" id="axBand"></h2>
   <div class="one" id="axBody"></div>
   <div class="folds">
-  <details><summary>6つの要素</summary><div class="in"><p class="tx2">声には感情がそのまま物理現象として現れます。ここでは歌声の要素を6種類に分けて考えていきます。</p><h3>声の性質<small>図の上半分</small></h3><div class="defs"><div><b>言葉</b><small>硬い ⟷ 柔らかい</small><p>子音の話です。子音は舌や唇で息の通り道をせばめたり、ふさいだりして生まれる音です。強く当てて勢いよく離すほど硬く、軽く短く触れるほど柔らかく聴こえます。硬いほど、言葉は強調されて届きます。</p></div><div><b>音色</b><small>明るい ⟷ 暗い</small><p>声の色合いの話です。同じ高さ、同じ音量、同じ言葉で歌っても声は明るくも暗くも聴こえます。どちらも正しい発声のまま作れる、表現の違いです。声が遠くまで届く力は、どちらの場合も保ちます。</p></div><div><b>息</b><small>少ない ⟷ 多い</small><p>声にまざる息の話です。吐く息の量ではありません。声帯がしっかり閉じるほど流れた息は声に変わり、まざる息は少なくなります。同じ音量でも、まざる息が少ないほど張りのある声になります。</p></div></div><h3>時間の流れ<small>図の下半分（左から順に）</small></h3><div class="defs"><div><b>音の始まり</b><small>鋭い ⟷ 穏やか</small><p>一つの音の中の話です。鳴り始めてから音量が最大になるまでの時間が短いほど鋭く、時間をかけるほど穏やかに聴こえます。閉じた声帯に一気に息を通すと鋭く、息と声を同時に少しずつ動かすと穏やかになります。</p></div><div><b>音のつながり</b><small>くっきり ⟷ なめらか</small><p>音と音のあいだの話です。次の高さへ切れ目なく移り、音量も大・中・小の段差ではなく細かい目盛りで移り変わるほど、なめらかに聴こえます。高さや音量に意図して段差をつけるほど、くっきり聴こえます。</p></div><div><b>音の終わり</b><small>鋭い ⟷ 穏やか</small><p>一つの音の中の話です。音量が下がり始めてから消えるまでの時間が短いほど鋭く、時間をかけるほど穏やかに聴こえます。息の流れを急に止めると鋭く、少しずつ減らすと穏やかになります。</p></div></div></div></details>
+  <details><summary>6つの要素</summary><div class="in"><p class="tx2">声には感情がそのまま物理現象として現れます。ここでは歌声の要素を6種類に分けて考えていきます。</p><h3>声の性質<small>図の上半分</small></h3><div class="defs"><div><b>言葉</b><small>硬い ⟷ 柔らかい</small><p>子音の話です。子音は舌やくちびるで息の通り道をせばめたり、ふさいだりして生まれる音です。強く当てて勢いよく離すほど硬く、軽く短く触れるほど柔らかく聴こえます。硬いほど、言葉は強調されて届きます。</p></div><div><b>音色</b><small>明るい ⟷ 暗い</small><p>声の色合いの話です。同じ高さ、同じ音量、同じ言葉で歌っても声は明るくも暗くも聴こえます。どちらも正しい発声のまま作れる、表現の違いです。声が遠くまで届く力は、どちらの場合も保ちます。</p></div><div><b>息</b><small>少ない ⟷ 多い</small><p>声にまざる息の話です。吐く息の量ではありません。声帯がしっかり閉じるほど流れた息は声に変わり、まざる息は少なくなります。同じ音量でも、まざる息が少ないほど張りのある声になります。</p></div></div><h3>時間の流れ<small>図の下半分（左から順に）</small></h3><div class="defs"><div><b>音の始まり</b><small>鋭い ⟷ 穏やか</small><p>一つの音の中の話です。鳴り始めてから音量が最大になるまでの時間が短いほど鋭く、時間をかけるほど穏やかに聴こえます。閉じた声帯に一気に息を通すと鋭く、息と声を同時に少しずつ動かすと穏やかになります。</p></div><div><b>音のつながり</b><small>くっきり ⟷ なめらか</small><p>音と音のあいだの話です。次の高さへ切れ目なく移り、音量も大・中・小の段差ではなく細かい目盛りで移り変わるほど、なめらかに聴こえます。高さや音量に意図して段差をつけるほど、くっきり聴こえます。</p></div><div><b>音の終わり</b><small>鋭い ⟷ 穏やか</small><p>一つの音の中の話です。音量が下がり始めてから消えるまでの時間が短いほど鋭く、時間をかけるほど穏やかに聴こえます。息の流れを急に止めると鋭く、少しずつ減らすと穏やかになります。</p></div></div></div></details>
   <details><summary>図の見方</summary><div class="in"><ul class="dots">
           <li>中央の点線<span class="dash"></span>は「普通」であり「ニュートラル」です。正しい発声フォームで何も足さず、何も引かずに歌った、その人の素の声のことです。まずは全ての要素をここで歌えるようにして、そこから表現の幅を少しずつ広げていきましょう。</li>
           <li>形が大きいほど声のエネルギーが外へ向かっていることを表し、小さいほど内へ向かっていることを表します。</li>
@@ -7493,7 +7619,7 @@ const small=()=>innerWidth<700||innerHeight<=520;
 // ===== 六角形 =====
 // 六角形の半径：画面に余裕があるほど大きくする（104〜200）。L は、左右の言葉のために空けておく幅。文字の大きさは変わらない
 const hexR=(L,inBox)=>{const w=document.querySelector('.stage').clientWidth-(inBox?38:0),p=matchMedia('(orientation:portrait)').matches,h=innerHeight;
-  return Math.round(Math.max(104,Math.min(200,((p?w:(w-24)*(inBox||innerWidth<1100?.5:6/11))/2-L)/.866,p?104+(h-1133)*.36:104+(h-820)*.45)));};
+  return Math.round(Math.max(p?104:92,Math.min(200,((p?w:(w-24)*(inBox||innerWidth<1100?.5:6/11))/2-L)/.866,p?104+(h-1133)*.36:104+(h-820)*.45)));};
 const AT=[1,2,5,4,3,0];   // 上から時計回り：音色・息・音の終わり・音のつながり・音の始まり・言葉
 const xy=(o,r,i)=>{const a=-Math.PI/2+i*Math.PI/3;return[o.x+r*Math.cos(a),o.y+r*Math.sin(a)];};
 const str=p=>p.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ');
@@ -7586,7 +7712,7 @@ function slide(from,to,c){const id=++gapRun,t0=performance.now();if(matchMedia('
   const f=t=>{if(id!==gapRun)return;const k=Math.min(1,(t-t0)/520),e=1-Math.pow(1-Math.max(0,k),3);$('gapNow').innerHTML=nowShape(to.map((v,i)=>from[i]+(v-from[i])*e),c);if(k<1)requestAnimationFrame(f);};
   $('gapNow').innerHTML=nowShape(from,c);requestAnimationFrame(f);}
 function radarGap(base,now,near){
-  const S=small(),R=S?98:Math.max(86,Math.min(hexR(164),(innerHeight-692)/2)),W=Math.round(2*(R*.866+164)),H=2*R+216,o=S?{x:180,y:132,R}:{x:W/2,y:R+108,R};gapO=o;
+  const S=small(),R=S?98:Math.max(82,Math.min(hexR(164),(innerHeight-692)/2)),W=Math.round(2*(R*.866+164)),H=2*R+216,o=S?{x:180,y:132,R}:{x:W/2,y:R+108,R};gapO=o;
   const g=grid(o)+(base?`<g class="gr" style="transform-origin:${o.x}px ${o.y}px">${shape(o,base.vals,base,{f:.32,dot:0})}</g>`:'')+`<g id="gapNow">${base&&anyOn()?nowShape(now,near):''}</g>`;
   if(S){const t=AT.map((d,i)=>{const[x,y]=xy(o,o.R+9,i);return`<text class="vn" text-anchor="${x>o.x+3?'start':x<o.x-3?'end':'middle'}" x="${x}" y="${i===0?y-2:i===3?y+13:y+5}">${PARAM[d]}</text>`;}).join('');
     return`<div class="rd"><svg viewBox="0 0 360 266" role="img" aria-label="声紋の六角形">${g}${t}</svg></div>${base?'<table class="hl"><tr><th></th><td><span class="tag">うっかり乱暴</span></td><td><span class="tag h">うっかり貧弱</span></td></tr>'+PARAM.map((p,d)=>`<tr><th>${p}</th><td>${hb(d,'r')}</td><td>${hb(d,'h')}</td></tr>`).join('')+'</table>':''}`;}
@@ -7740,9 +7866,9 @@ const heart=(x,y,k,f,st='')=>`<path transform="translate(${x} ${y}) scale(${k})"
 function heartFig(ok){const Y=82,L=['歌い手の心','歌声','聴き手の心'].map((t,i)=>syl([68,230,392][i],FH-8,t,15)).join(''),hot=()=>{const p=[],N=72;for(let i=0;i<N;i++){const t=Math.PI*2*i/N,k=(i%2?1.13:.93)*2.75;p.push([68+16*Math.sin(t)**3*k,Y-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))*k]);}return`<path d="${pathFrom(p)}Z" fill="${RED}" stroke="#8f1d05" stroke-width="2" stroke-linejoin="miter"/>`;},ln=(a,n)=>[...Array(n)].map((_,i)=>{const r=Math.PI*2*i/n-Math.PI/2;const L=[17,11,20,13][i%4],q=[0,1,2,3].map(z=>{const d=a+L*z/3,o=z===0||z===3?0:z===1?4.5:-4.5;return[68+d*Math.cos(r)-o*Math.sin(r),Y+d*Math.sin(r)+o*Math.cos(r)];});return`<path d="${pathFrom(q)}" fill="none" stroke="#8f1d05" stroke-width="3" stroke-linejoin="miter"/>`;}).join('');
   const X0=136,X1=324,P=[];
   if(ok){for(let i=0;i<=120;i++){const u=i/120;P.push([X0+(X1-X0)*u,Y-30*Math.sin(Math.PI*u)**.7*Math.sin(Math.PI*2*u*3)]);}
-    return heart(68,Y,1.15,'#e60033')+`<path d="${pathFrom(P)}" fill="none" stroke="${BLU}" stroke-width="5" stroke-linecap="round"/>`+heart(392,Y,1.15,'#e60033')+[[346,44,7],[438,52,9],[432,118,6]].map(([x,y,r])=>`<path d="M${x} ${y-r}Q${x} ${y} ${x+r} ${y}Q${x} ${y} ${x} ${y+r}Q${x} ${y} ${x-r} ${y}Q${x} ${y} ${x} ${y-r}Z" fill="#FFC21A" stroke="#F0A400" stroke-width="1.5"/>`).join('')+L;}
+    return heart(68,Y,1.15,'#e60033')+`<path d="${pathFrom(P)}" fill="none" stroke="${BLU}" stroke-width="5" stroke-linecap="round"/>`+heart(392,Y,1.15,'#e60033')+[[346,44,7],[438,52,9],[432,118,6]].map(([x,y,r],i)=>`<path class="twk" style="animation-delay:${-i*.55}s" d="M${x} ${y-r}Q${x} ${y} ${x+r} ${y}Q${x} ${y} ${x} ${y+r}Q${x} ${y} ${x-r} ${y}Q${x} ${y} ${x} ${y-r}Z" fill="#FFC21A" stroke="#F0A400" stroke-width="1.5"/>`).join('')+L;}
   const j=[0,-20,14,-46,30,-12,52,-38,8,-54,40,-18,24,-50,36,-8,48,-30,10,-16,0];j.forEach((v,i)=>P.push([X0+(X1-X0)*i/20,Y+v]));
-  return ln(56,13)+hot()+`<path d="${pathFrom(P)}" fill="none" stroke="${RED}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>`+heart(392,Y,1.15,'#c9d3d8')+`<path d="M392 ${Y-22}L382 ${Y-6}L400 ${Y+6}L390 ${Y+22}L393 ${Y+36}" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>`+syl(440,54,'??',26,' style="fill:#6d7a81"')+L;}
+  return ln(56,13)+hot()+`<path d="${pathFrom(P)}" fill="none" stroke="${RED}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>`+heart(392,Y,1.15,'#c9d3d8')+`<path d="M392 ${Y-22}L382 ${Y-6}L400 ${Y+6}L390 ${Y+22}L393 ${Y+36}" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>`+'<g class="hat">'+syl(434,54,'??',26,' style="fill:#6d7a81"')+'</g>'+L;}
 $('hrt').innerHTML=fig(0,'心を「込める」が暴走','発声が乱れてしまうからズレて届く',heartFig(0),'')+fig(1,'心を「使う」','正確に歌うからこそ感情が届く',heartFig(1),'');
 function renderOt(){
   $('otBtn').innerHTML=OT.map((o,i)=>`<button class="ch bad${i===otI?' on':''}" data-i="${i}" aria-pressed="${i===otI}">${o.t}</button>`).join('');
@@ -7752,7 +7878,7 @@ function renderOt(){
 function kyoFig(o,ok){const v=ok?o.good:o.bad,mx=v.indexOf(Math.max(...v)),T=o.syl[4][2]-o.syl[0][1],gap=o.bar!=null?26:0,u=(FL-gap)/T,x=t=>FX+(t-o.syl[0][1])*u+(o.bar!=null&&t>=o.bar?gap:0);let g='';
   if(o.bar!=null){const b=x(o.bar)-gap/2;g+=`<line x1="${b}" y1="24" x2="${b}" y2="${FH-32}" stroke="#5d6a71" stroke-width="2.4"/><text class="ax" x="${b-7}" y="34" text-anchor="end">小節の区切り</text>`;}
   o.syl.forEach((q,k)=>{const a=x(q[1])+3,w=u*(q[2]-q[1])-6,h=Math.max(34,(o.mel?92:116)*v[k]),c=o.mel?166-92*o.mel[k]:FC+6,hot=!ok&&k===mx,cy=Math.max(h/2+23,Math.min(FH-8-h/2,c));
-    g+=`<rect x="${a.toFixed(1)}" y="${(cy-h/2).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="${ok?16:hot?6:14}" fill="${ok?BLUF:hot?RED:'#e8edf0'}" stroke="${ok?BLU:hot?RED:'#a3b3bb'}" stroke-width="2"/>`+syl(a+w/2,cy+(13+30*v[k])*.36,q[0],(13+30*v[k]).toFixed(0),hot?' style="fill:#fff"':'');});
+    g+=(hot?'<g class="bur">':'')+`<rect x="${a.toFixed(1)}" y="${(cy-h/2).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="${ok?16:hot?6:14}" fill="${ok?BLUF:hot?RED:'#e8edf0'}" stroke="${ok?BLU:hot?RED:'#a3b3bb'}" stroke-width="2"/>`+syl(a+w/2,cy+(13+30*v[k])*.36,q[0],(13+30*v[k]).toFixed(0),hot?' style="fill:#fff"':'')+(hot?'</g>':'');});
   (o.beats||[]).slice(0,5).forEach(([t,b],k)=>{const hi=b===o.bar;g+=`<text x="${(x(b)+u/2).toFixed(1)}" y="${FH-8}" text-anchor="middle" class="bt${hi?' hi':''}">${t}${hi?'（大）':''}</text>`;});return g;}
 document.querySelectorAll('[data-kyo]').forEach(b=>{const o=KYO[b.dataset.kyo],L=o.mel?'位置：旋律の高さ　大きさ：音量':'大きさ：音量';b.innerHTML=`<div class="pns">${fig(0,o.title,o.bl,kyoFig(o,0),L)}${fig(1,'言葉どおり',o.gl,kyoFig(o,1),L)}</div><p class="note">違いを大きくして描いた模式図です。</p><div class="two top">${o.paras.map((p,n)=>`<div class="hc"><span class="nm">${o.hd[n]}</span><p class="tx">${p}</p></div>`).join('')}</div><div class="toku res fx1" style="--g:#22a9dc;--gp:#22bdf0"><h3>防ぐには</h3><p class="tx">${o.fix}</p></div>`;});
 $('otBtn').addEventListener('click',e=>{const b=e.target.closest('button');if(b){otI=+b.dataset.i;renderOt();}});
@@ -7811,7 +7937,7 @@ document.querySelector('.pages').addEventListener('click',e=>{const a=e.target.c
 <!--書体+-->
 <style>
   [hidden]{display:none!important}
-  :root{--bd:1px solid #87969e;--ink:#222;--sub:#5d6a71;color-scheme:light only}
+  :root{--bd:1px solid #a3b3bb;--ink:#222;--sub:#5d6a71;color-scheme:light only}
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;background:#fff;color:var(--ink);font-family:"Acc","Zen Kaku Gothic New",system-ui,sans-serif;-webkit-text-size-adjust:100%}
   button{font:inherit;color:var(--ink);cursor:pointer}
@@ -7830,14 +7956,14 @@ document.querySelector('.pages').addEventListener('click',e=>{const a=e.target.c
   /* 設定の行：女声・男声と、マイクのボタン */
   .t1{display:flex;align-items:center;gap:10px}
   .seg{display:flex;flex:none;height:40px;border:var(--bd);border-radius:999px;overflow:hidden}.seg button{border:0;background:#fff;white-space:nowrap;padding:0 16px;font-size:15px;font-weight:700;line-height:1}.seg button+button{border-left:var(--bd)}.seg button.on{background:linear-gradient(#66d5f8,#2bbaee)}
-  .seg button:focus-visible{outline:3px solid #0084bd;outline-offset:-3px}@media(hover:hover){.seg button:not(.on):hover{background:#f3fbfe}}
+  .seg button:focus-visible{outline:3px solid #0084bd;outline-offset:-3px}@media(hover:hover){.seg button:not(.on):hover{background:#e3f4fb}}
   .t1 .seg+.seg{margin-left:10px}.mic{margin-left:auto;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px 0 8px;border:1px solid #a3b3bb;border-radius:999px;background:#fff;font-size:15px;font-weight:700;white-space:nowrap}
   .mic svg{width:26px;height:26px;flex:none}.mic .rg{fill:none;stroke:#0090cf;stroke-width:1.5}.mic .ic{fill:none;stroke:#0090cf;stroke-width:1.6;stroke-linecap:round}.mic .sq{display:none;fill:#0090cf}
   .mic.on{background:linear-gradient(#66d5f8,#2bbaee);border-color:#12a9dc}.mic.on .rg{stroke:#222}.mic.on .ic{display:none}.mic.on .sq{display:inline;fill:#222}
-  .mic:focus-visible{outline:3px solid #0084bd;outline-offset:2px}@media(hover:hover){.mic:not(.on):hover{background:#f3fbfe}}
+  .mic:focus-visible{outline:3px solid #0084bd;outline-offset:2px}@media(hover:hover){.mic:not(.on):hover{background:#e3f4fb}}
 
   /* いまの音：小さな楽譜・音の名前・ズレの数字・物差し */
-  .meter{border:1px solid #a3b3bb;border-radius:14px;padding:14px 18px 8px}
+  .meter{border:1px solid #a3b3bb;border-radius:12px;padding:14px 18px 8px}
   /* 楽譜・音名・数字の幅を決めておく（♯や♭が付いても、楽譜の位置が動かない） */
   .now{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;column-gap:22px;font-size:76px;padding:6px 0 10px}
   .now>div:first-child{justify-self:end}.now svg{display:block;width:124px;height:118px;overflow:visible}
@@ -7856,7 +7982,7 @@ document.querySelector('.pages').addEventListener('click',e=>{const a=e.target.c
   .kb{touch-action:manipulation;user-select:none;-webkit-user-select:none}
   .kb svg{display:block;width:100%;cursor:pointer}.kb text{font-family:"Acc","Noto Sans",sans-serif;font-size:10.5px;fill:#5d6a71;text-anchor:middle;pointer-events:none}
   /* 音の動きのグラフ */
-  .shape{border:1px solid #a3b3bb;border-radius:14px;padding:12px 16px 12px}
+  .shape{border:1px solid #a3b3bb;border-radius:12px;padding:12px 16px 12px}
   .shape .h{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:26px}
   #sp{display:block;width:100%;height:var(--gh,260px)}#gr{display:block;width:100%;height:calc(var(--gh,260px) + 44px)}   /* 音の動き＝響きの図＋下の棒、で同じ高さ */
   .lc{flex:1;min-width:0;display:flex;flex-direction:column}
@@ -7879,7 +8005,7 @@ document.querySelector('.pages').addEventListener('click',e=>{const a=e.target.c
   @media(max-width:699px){.tx2{font-size:14.5px}.in{padding:12px 12px 14px}}
   /* 右上の歯車と、メニュー（設定・特徴） */
   .meter{position:relative}.gear{position:absolute;top:8px;right:8px;width:38px;height:38px;padding:7px;border:0;background:none;border-radius:50%;z-index:2}
-  .gear svg{display:block;width:100%;height:100%;fill:none;stroke:#87969e;stroke-width:1.5;stroke-linejoin:round}@media(hover:hover){.gear:hover{background:#f3fbfe}}.gear:focus-visible{outline:3px solid #0084bd;outline-offset:1px}
+  .gear svg{display:block;width:100%;height:100%;fill:none;stroke:#87969e;stroke-width:1.5;stroke-linejoin:round}@media(hover:hover){.gear:hover{background:#e3f4fb}}.gear:focus-visible{outline:3px solid #0084bd;outline-offset:1px}
   .sheet{position:fixed;top:0;left:0;right:0;bottom:0;height:100vh;height:100dvh;z-index:50;background:rgba(30,40,45,.28);display:flex;justify-content:flex-end}
   .shin{position:relative;width:min(460px,100%);height:100%;max-height:100vh;max-height:100dvh;overflow-y:scroll;overscroll-behavior:contain;touch-action:pan-y;background:#fff;padding:58px 16px 24px;display:block;-webkit-overflow-scrolling:touch}.shin>details~details{margin-top:12px}   /* 中身が長い時は、つぶさずに下へ送れるようにする */
   .x{position:absolute;top:10px;right:10px;width:40px;height:40px;padding:10px;border:0;background:none;border-radius:50%}.x svg{display:block;width:100%;height:100%;stroke:#5d6a71;stroke-width:1.8;stroke-linecap:round}
@@ -7914,10 +8040,10 @@ document.querySelector('.pages').addEventListener('click',e=>{const a=e.target.c
   .t1 .vol{margin-left:auto}.t1 .vol+.mic{margin-left:12px}.shape>.vol{justify-content:flex-end;height:30px;margin:-4px 0 6px}.shape>.vol button{width:34px;height:34px;padding:7px}.shape>.vol input{width:110px}
   @media(max-width:819px){.t1 .vol input{width:90px}}
   @media(max-width:359px){.t1{gap:4px}.t1 .seg+.seg{margin-left:2px}.t1 .bt button{min-width:44px;padding:0 7px;font-size:13px}.t1 .mic{padding:0 9px 0 4px;gap:4px;font-size:13px}}
-  .rst{justify-self:center;height:38px;padding:0 20px;margin:14px 0 10px;border:var(--bd);border-radius:999px;background:#fff;font-size:14px;font-weight:700}.rst:disabled{color:#a3b0b6;border-color:#d3dde2;cursor:default}.rst:focus-visible{outline:3px solid #0084bd;outline-offset:2px}@media(hover:hover){.rst:not(:disabled):hover{background:#f3fbfe}}
+  .rst{justify-self:center;height:38px;padding:0 20px;margin:14px 0 10px;border:var(--bd);border-radius:999px;background:#fff;font-size:14px;font-weight:700}.rst:disabled{color:#a3b0b6;border-color:#d3dde2;cursor:default}.rst:focus-visible{outline:3px solid #0084bd;outline-offset:2px}@media(hover:hover){.rst:not(:disabled):hover{background:#e3f4fb}}
   .ver{margin:16px 0 0;text-align:right;font-size:11px;color:#a3b0b6}
   /* 設定の中身 */
-  details{border-radius:14px;background:#fff;border:1px solid #c3d0d7;overflow:hidden}
+  details{border-radius:12px;background:#fff;border:1px solid #c3d0d7;overflow:hidden}
   summary{display:flex;align-items:center;min-height:42px;cursor:pointer;font-size:13.5px;font-weight:500;color:var(--sub);list-style:none;padding:0 16px}
   summary::-webkit-details-marker{display:none}summary::before{content:"▸";margin-right:8px}details[open] summary::before{content:"▾"}
   .opt{padding:4px 16px 16px;display:grid;gap:12px}
@@ -7939,12 +8065,12 @@ document.querySelector('.pages').addEventListener('click',e=>{const a=e.target.c
   .key{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 14px;align-items:center;padding:16px}
   .chip{display:flex;align-items:center;justify-content:center;min-width:64px;height:36px;padding:0 10px;border:var(--bd);border-radius:999px;font-size:14px;line-height:1}.chip.no{border-color:transparent}
   .key p{font-size:14.5px;line-height:1.6}.key b{font-weight:700}
-  .alert{border:1px solid #d93d17;border-radius:14px;overflow:hidden;margin-bottom:12px}.alert .band{font-size:16px}.alert .tx{padding:12px 16px 14px;font-size:14.5px}
+  .alert{border:1px solid #d93d17;border-radius:12px;overflow:hidden;margin-bottom:12px}.alert .band{font-size:16px}.alert .tx{padding:12px 16px 14px;font-size:14.5px}
 
   .pages{width:100%;max-width:1180px;margin:0 auto;padding:6px 16px 10px;display:grid;grid-template-columns:repeat(7,1fr);background:#fff;position:sticky;top:0;z-index:20}
   .pages>*{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;height:42px;font-size:15px;font-weight:700;line-height:1.2;white-space:nowrap;text-decoration:none;border-bottom:1px solid #ddd}
   .pages a{color:#666}.pages a[aria-current]{color:#111}
-  .pages a[aria-current]::after{content:"";position:absolute;left:10%;right:10%;bottom:-1px;height:4px;border-radius:4px;background:#00a0e3}
+  .pages a[aria-current]::after{content:"";position:absolute;left:10%;right:10%;bottom:-1px;height:4px;border-radius:4px;background:#22bdf0}
   .pages span{color:#757575}.pages small{font-size:10px;font-weight:500}
   .pages a:focus-visible{outline:3px solid #00a0e3;outline-offset:-3px}
   @media(min-width:700px) and (orientation:landscape){.pages,.wrap,html body footer{max-width:1600px}}
@@ -7977,6 +8103,12 @@ document.querySelector('.pages').addEventListener('click',e=>{const a=e.target.c
     .bt button{min-width:52px}
     footer{max-width:none;padding:20px 0 12px}footer::before{top:9px}
   }
+
+  @media(hover:hover){summary:hover{background:#bfe8f8}}
+  @media(min-width:700px) and (min-height:521px){main{padding-top:14px}}
+
+  /* 上のタブの文字：開いているページだけ黒く太く、ほかは細めの灰色（8ページとも同じ内容） */
+  html body .pages>a{font-weight:500;color:#707070}html body .pages>a[aria-current]{font-weight:700;color:#111}
 </style>
 </head>
 <body>
@@ -7986,7 +8118,7 @@ document.querySelector('.pages').addEventListener('click',e=>{const a=e.target.c
   <div class="duo">
     <div class="col">
       <div class="tool t1"><div class="seg bt" id="sex" role="group" aria-label="声の種類"><button data-g="f" class="on" aria-pressed="true" aria-label="女声">S/A</button><button data-g="m" aria-pressed="false" aria-label="男声">T/B</button></div><div class="seg sm bt" id="vsel" role="group" aria-label="表示の切り替え"><button data-v="g" class="on" aria-pressed="true" aria-label="音の動き">Pitch</button><button data-v="s" aria-pressed="false" aria-label="響き">Tone</button></div>
-        <div class="vol" id="vol"><button id="mute" aria-label="鍵盤の音を消す・出す"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z" fill="currentColor" stroke="none" /><path class="w1" d="M15 9.2a4 4 0 0 1 0 5.6"/><path class="w2" d="M17.6 6.4a8 8 0 0 1 0 11.2"/><path class="x" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg></button><input id="volS" type="range" min="0" max="100" value="70" aria-label="鍵盤の音量"></div>
+        <div class="vol" id="vol"><button id="mute" aria-label="鍵盤の音を消す・出す"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z" fill="currentColor" stroke="none" /><path class="w1" d="M15 9.2a4 4 0 0 1 0 5.6"/><path class="w2" d="M17.6 6.4a8 8 0 0 1 0 11.2"/><path class="x" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg></button><input id="volS" type="range" min="0" max="100" value="80" aria-label="鍵盤の音量"></div>
         <button class="mic" id="mic" aria-pressed="false" aria-label="マイク"><svg viewBox="0 0 26 26" aria-hidden="true"><circle class="rg" cx="13" cy="13" r="12"/><path class="ic" d="M13 7.2a2.4 2.4 0 0 1 2.4 2.4v3.6a2.4 2.4 0 0 1-4.8 0V9.6A2.4 2.4 0 0 1 13 7.2zM8.8 12.6a4.2 4.2 0 0 0 8.4 0M13 16.8v2.4"/><rect class="sq" x="8.6" y="8.6" width="8.8" height="8.8" rx="1.3"/><path class="bar2" d="M6.500 6.500l13 13"/></svg><span id="micT">Start</span></button></div>
       <div class="meter idle" id="meter"><button class="gear" id="gear" aria-label="メニュー"><svg viewBox="0 0 24 24"><path d="M12 8.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8z"/><path d="M19.4 13.5a7.6 7.6 0 0 0 0-3l2-1.6-2-3.4-2.4 1a7.5 7.5 0 0 0-2.6-1.5L14 2.5h-4l-.4 2.5a7.5 7.5 0 0 0-2.6 1.5l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 0 0 0 3l-2 1.6 2 3.4 2.4-1a7.5 7.5 0 0 0 2.6 1.5l.4 2.5h4l.4-2.5a7.5 7.5 0 0 0 2.6-1.5l2.4 1 2-3.4z"/></svg></button>
         <div class="now"><div id="st"></div><p class="nm" id="nm">—</p><div class="nb"><p class="ct" id="ct">&nbsp;</p><p class="hz" id="hz">&nbsp;</p></div></div>
@@ -8013,7 +8145,7 @@ document.querySelector('.pages').addEventListener('click',e=>{const a=e.target.c
       </div></details>
       <details class="fold"><summary>画面の見方</summary><div class="key"><div class="chip">S/A</div><p>女声（ソプラノ/アルト）専用モード</p><div class="chip">T/B</div><p>男声（テノール/バス）専用モード</p><div class="chip">Pitch</div><p>声の高さ測定モード</p><div class="chip">Tone</div><p>声の周波数（倍音）測定モード</p><div class="chip">Start</div><p>マイクを入れる</p><div class="chip">Stop</div><p>マイクを切る</p><div class="chip no"><svg class="spk" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z" fill="currentColor" stroke="none" /><path class="w1" d="M15 9.2a4 4 0 0 1 0 5.6"/><path class="w2" d="M17.6 6.4a8 8 0 0 1 0 11.2"/><path class="x" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg></div><p>鍵盤の音量</p><div class="chip no"><svg width="20" height="20" fill="none" stroke="#5d6a71" stroke-width="1.3" stroke-linecap="round" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1.200a1.700 1.700 0 0 1 1.700 1.700v3.200a1.700 1.700 0 0 1-3.400 0V2.900A1.700 1.700 0 0 1 7 1.200zM3.600 6a3.400 3.400 0 0 0 6.800 0M7 9.400v2.800"/></svg></div><p>声の大きさ（赤線より上で反応）</p></div></details>
       <details class="fold"><summary>このチューナーについて</summary><div class="in"><h3>歌専用のチューナー</h3><p class="tx2">楽器用のチューナーは、まっすぐ伸びる音を測るために作られています。人の声は楽器に比べるとピッチが揺れやすいので、楽器用のチューナーではうまく測れないことがあります。なので、「歌声」の測定に特化したチューナーを作成しました。</p><h3>S/AとT/B</h3><p class="tx2">S/Aは女声（ソプラノ/アルト）専用、T/Bは男声（テノール/バス）専用のモードです。声を測定する音域をしぼることで、オクターブの測り間違いや誤検知を減らしています。自分の声に合った方を選んでください。</p><ul class="tl"><li>S/A：D3〜D6のあたり</li><li>T/B：C♯2〜B5のあたり</li></ul><p class="tx2">モードを変えると、楽譜の記号と鍵盤の範囲も切り替わります。</p><h3>Pitch：声の高さを測る</h3><p class="tx2">歌った声の高さが鍵盤の上に線で表示されます。しゃくり上げ、ビブラートの幅と速さ、語尾の下がり方、音から音へのつなげ方など、一瞬の表示だけでは気づけない自分の癖を確認してください。</p><h3>Tone：声の周波数（倍音）を測る</h3><p class="tx2">声に含まれる倍音の重なりが色の濃さで見えます。下が低い音、上が高い音で、色が濃いほど強く鳴っています。水色の2本の線の間が、3000Hz前後です。ここの倍音が強く集まった響きを「シンガーズフォルマント」と呼び、オーケストラの中でも声が埋もれずに届く理由の一つとされています。鼻腔共鳴を有効活用した、よく通る声、よく響く声の目安として活用できます。</p><p class="tx2">倍音の見え方は、マイクの種類、口からの距離、部屋の響きで変わります。同じ端末、同じ距離で、昨日の自分と比べてください。</p><h3>倍音ではなく、基音を測る</h3><p class="tx2">声は、一番低い「基音」と、その2倍、3倍、4倍…の高さの「倍音」が重なってできています。歌っている音の高さは、基音の高さです。ところが声によっては、基音より倍音の方が大きくなり、チューナーが1オクターブ上などを表示してしまうことがあります。このチューナーは、波の繰り返しの長さから基音を探すので、母音などが変わっても誤検知しにくくなっています。</p><h3>メーターが暴れない</h3><p class="tx2">声の細かい揺れを全部拾うと、メーターがずっとブルブル震えて、音程が合っているのか判断できません。このチューナーは、声の細かい揺れを平均化して表示しています。その一方、別の音へ移った時は素早く動くようになっています。メーターの動く速さは、設定の「メーターの動き」で変えられます。</p><h3>青は合格、赤はズレ</h3><p class="tx2">基準ピッチは A=442Hz です。ズレが「上下5cent」の中に入ると青、外れると赤く光ります。楽譜の音符も外れると赤くなります。判定する範囲は、設定の「許容ズレ」で変えられます。</p><h3>鍵盤つき</h3><p class="tx2">鍵盤を押して音を取り、すぐに歌って確かめられます。最初の設定では鍵盤が鳴っている間は声を測りません。スマホでは鍵盤を指で左右に動かせます。</p><h3>上手に使うコツ</h3><ul class="tl"><li>まわりに歌ってる人がいる時は、スマホやiPadを、口から10〜20cmくらいに近づける</li><li>それでも反応が鈍い時は、マイク付きの有線イヤホンを使う</li><li>静かな場所だったら少しくらい離れてても大丈夫</li><li>声に反応しない時は、設定の「マイクの感度」を「高い」にする</li><li>関係ない音に反応する時は、「マイクの感度」を「標準」か「低い」にする</li><li>マイクの使用を聞かれたら「許可」を押す</li></ul><h3>苦手なこと</h3><p class="tx2">ピアノの音や隣の人の声も拾っちゃいます。全員で合わせている最中は正しく測れないかもしれません。声の出だしや、かすれた声では、オクターブを誤検知することがあります。</p><h3>広告なし、ダウンロード不要</h3><p class="tx2">歌の強化書の一部なので広告は出ません。お金もかかりません。アプリをダウンロードするわけでもないので、親御さんの許諾も不要です。だけど学校のWi-Fiでは弾かれるかもしれません。家などで一度開いておけば、圏外でも使えます。</p></div></details>
-<p class="ver">版 12/22-21</p>
+<p class="ver">版 12/22-22</p>
 </div></div>
 <footer>都立府中西高校合唱部 歌の強化書 web版　© 2026 発声塾 - 藤井 達也</footer>
 
@@ -8105,6 +8237,10 @@ function show(m,state){   // state：'on' 測れている／'hold' 声が止ま�
 // 女声はC3〜C6、男声はC2〜C5（3オクターブ）。押すと1.5秒ほど鳴る（鳴っている間は、チューナーが鍵盤の音を拾わないように休む）
 let kbOn=null, tone=null, muteUntil=0, KBM=1, VOL=.35;   // KBM：鍵盤が鳴っている間は測らない(1)／測る(0)
 const AMP=[0,1,.46,.26,.12,.05,.03];   // 音程のページと同じ音色
+const PH=[0,0.000,5.492,0.895,4.913,5.724,6.218];   // 倍音の始まる位置。音色は変わらず、波の山だけが低くなって、その分だけ大きく鳴らせる
+const waveOf=ac=>ac.createPeriodicWave(new Float32Array(AMP.map((a,i)=>a*Math.sin(PH[i]))),new Float32Array(AMP.map((a,i)=>a*Math.cos(PH[i]))));
+// 低い鍵盤ほど聴こえにくいので、高い鍵盤を少しずつ小さくして、そろえる
+const keyLv=m=>.95*Math.pow(10,-Math.max(0,m-45)*.26/20);
 // 鍵盤の形（音の動きの線も、これと同じ位置に出す）
 function geo(W){ const lo=G==='f'?48:36,hi=lo+36,wh=[]; for(let m=lo;m<=hi;m++)if(KN[m%12].length===1)wh.push(m);
   const ww=W/wh.length,bw=ww*.6,cx={}; wh.forEach((m,i)=>{ cx[m]=(i+.5)*ww; if(m+1<=hi&&KN[(m+1)%12].length>1)cx[m+1]=(i+1)*ww; });
@@ -8126,20 +8262,20 @@ function getAC(){ if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)(
 function stopTone(){ if(tone){ try{ tone.g.gain.cancelScheduledValues(ac.currentTime); tone.g.gain.setTargetAtTime(0,ac.currentTime,.03); tone.o.stop(ac.currentTime+.2); }catch(e){} } tone=null; kbOn=null; muteUntil=ac&&KBM?ac.currentTime+.15:0; memo=''; }
 function playKey(m){ getAC(); const same=kbOn===m; stopTone(); if(same){ redraw(); return; }
   const t=ac.currentTime, o=ac.createOscillator(), g=ac.createGain(), v=ac.createGain(); v.gain.value=VOL;
-  o.setPeriodicWave(ac.createPeriodicWave(new Float32Array(AMP.length),new Float32Array(AMP))); o.frequency.value=A4*Math.pow(2,(m-69)/12);
-  g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(1,t+.012); g.gain.setTargetAtTime(0,t+.15,.4); o.connect(g); g.connect(v); v.connect(ac.destination); o.start(t); o.stop(t+1.9);
+  o.setPeriodicWave(waveOf(ac)); o.frequency.value=A4*Math.pow(2,(m-69)/12);
+  g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(keyLv(m),t+.012); g.gain.setTargetAtTime(0,t+.4,.33); o.connect(g); g.connect(v); v.connect(ac.destination); o.start(t); o.stop(t+1.9);
   tone={o,g,v}; kbOn=m; muteUntil=KBM&&VOL?t+1.6:0; memo='';
   o.onended=()=>{ if(tone&&tone.o===o){ tone=null; kbOn=null; memo=''; redraw(); } }; redraw(); }
 function redraw(){ memo=''; if(stream&&last!==null&&ac&&ac.currentTime-tLast<.3)show(last,'on'); else if(last!==null)show(last,'hold'); else show(null,'idle'); }
 $('kb').addEventListener('pointerdown',e=>{ const r=e.target.closest('[data-m]'); if(!r)return; e.preventDefault(); playKey(+r.dataset.m); });
 
-// 鍵盤の音量（0〜100。最初は70）。鳴っている途中でも、すぐに変わる
-let vp=70, vOff=false;
-function setVol(){ const p=vOff?0:vp; VOL=.9*Math.pow(p/100,2.65); $('volS').value=p; $('volS').style.setProperty('--v',p/100); $('vol').classList.toggle('off',p===0); $('vol').classList.toggle('low',p<50); $('mute').setAttribute('aria-pressed',p===0);
-  if(tone&&ac)tone.v.gain.setTargetAtTime(VOL,ac.currentTime,.02); if(vp>0){ try{localStorage.setItem('tuner-vol',vp);}catch(_){} } }
+// 鍵盤の音量（0〜100。最初は80）。鳴っている途中でも、すぐに変わる
+let vp=80, vOff=false;
+function setVol(){ const p=vOff?0:vp; VOL=p/100; $('volS').value=p; $('volS').style.setProperty('--v',p/100); $('vol').classList.toggle('off',p===0); $('vol').classList.toggle('low',p<50); $('mute').setAttribute('aria-pressed',p===0);
+  if(tone&&ac)tone.v.gain.setTargetAtTime(VOL,ac.currentTime,.02); if(vp>0){ try{localStorage.setItem('tuner-vol2',vp);}catch(_){} } }
 $('volS').oninput=e=>{ vp=+e.target.value; vOff=false; setVol(); };
-$('mute').onclick=()=>{ if(vOff||vp===0){ vOff=false; if(vp===0)vp=70; } else vOff=true; setVol(); };
-try{ const v=+localStorage.getItem('tuner-vol'); if(v>0&&v<=100)vp=v; }catch(_){}
+$('mute').onclick=()=>{ if(vOff||vp===0){ vOff=false; if(vp===0)vp=80; } else vOff=true; setVol(); };
+try{ const v=+localStorage.getItem('tuner-vol2'); if(v>0&&v<=100)vp=v; }catch(_){}
 setVol();
 // スマホ縦は、上の行に入りきらないので、鍵盤の枠の右上へ移す
 const volMq=window.matchMedia('(max-width:699px)'), volPut=()=>{ if(volMq.matches)$('vw').prepend($('vol')); else $('mic').before($('vol')); }; volPut(); volMq.addEventListener('change',volPut);
@@ -8264,7 +8400,7 @@ function keep(){ const o=nowSet(); $('rst').disabled=SEGS.every(s=>o[s.dataset.k
 $('rst').onclick=()=>applySet(INIT);
 // ほかのアプリやページに移ったら、マイクを止める（iPhone・iPadのマイク使用中の印を消すため）
 function fitH(){ const lc=document.querySelector('.lc'), vw=$('vw'), f=document.querySelector('footer'); if(!vw.offsetHeight)return;
-  const cur=parseFloat(getComputedStyle(lc).getPropertyValue('--gh'))||260, min=window.innerWidth<700||window.innerHeight<=520?150:window.innerHeight<=860?150:180;
+  const cur=parseFloat(getComputedStyle(lc).getPropertyValue('--gh'))||260, min=window.innerWidth<700||window.innerHeight<=520?150:window.innerHeight<=860?96:180;
   const slack=window.innerHeight-(vw.getBoundingClientRect().bottom+window.scrollY)-f.offsetHeight-4;
   const gh=Math.round(Math.max(min,Math.min(720,cur+slack))); if(Math.abs(gh-cur)>1){ lc.style.setProperty('--gh',gh+'px'); drawGraph(ac?ac.currentTime:0); drawSF(); } }
 let fitT=0; window.addEventListener('resize',()=>{ clearTimeout(fitT); fitT=setTimeout(()=>{ document.querySelector('.lc').style.removeProperty('--gh'); fitH(); },150); });
