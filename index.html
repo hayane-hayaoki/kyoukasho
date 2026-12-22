@@ -18,6 +18,12 @@
 </head>
 <body>
 <style type="text/plain" id="fontA">
+@font-face{font-family:"Zen Kaku Gothic New";font-weight:400;src:url(data:font/woff2;base64,d09GMgABAAAAAAOkABAAAAAABxAAAANNAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGYFSGyAcIAZgADQRCAqCfIJYATYCJAMGCwYABCAFhAAHIBckGAYbzwUArgpsY0nYh6So0LlufYWGc8JXMx6+9mN/7u4iJolmiZDEQnOZTjItlUpLZIv86b8/n383/fsKNagLpGpKzEjVR/lqk5iNObuuHb9NtiZ1n0+4uN8NLfAYQqiehgtRd+pU/ceMBTjPAxrSgMXHpGAsoFvHBgrG4gWvtbRtUgAL3CsoF9T7PNNWPR0hKOZ4vJVAvT3TaLVzzZ2DSN5fm9ej9HheoUPpiWDUIPlcMApIvhAWjSjlAZJilESyc/AAWdGsXYhdkCqSq0EqaL3oU5lSCv3FPyYsMS8ajPHk00EEYtL61AYwl9FGw+KQON/mpUDlAmDO7pIt5AzcSW9uo4BV3Cy2EBLxMFS9vLXt5lF79+kFlMkFygvhAAHx6/YZMI5CAvlulGBo47DEg9v7LhdLtsdAwAr/LQxIoKAJV+AdgBWgaYAOCGVYT5amfYcu3b3LOByEYj12GebSrTD28DIhjNWqIr44CksYZVk0abzuZN45Wq6/ckQ3XbHG3DOn4LbVahUuPQxzOEbaemBaJ0u/eIabXYMXzluKes2xay+fhnVcfPEi8sLt2+1NeaOjdGpdvOXRscO3d7iEPSitDnEGV9MbkjtMpDnJnEkVbw2eKj6lLdfK/2dwo7gqjw4VQiru7YTVje7ciu/741RS6fvhsNmwiSDfrPHsR1Opp8+kD07lT5674h9bkJtbV5c7tSRp0CS2SjfO/Va9VpqC+O7hRJ6rb8galifVT6U0T2rPQfnKiNuvZ197jgxIarb5nVq+jhsZBSAQ7i3LXmdm/Cv/e7HUd4Cv7wIB/vyL8OpNv1FlgFoJBOXFeQL5H8Kl5W8gjBWjFuQjBMkVFgTcV2cNJYo3+AD6YpjwWExafYrZghOxmI1kscZgTF5ZayaW0UBksmaehoraIk6+XLWVr9agFyp+wzgFI06veSItBZlFnDpLFqmJ5i3gpFJbtMhkQbkcOVQ0FqktkcomIzLIoSISqegpKImMFi3IsU7BKIuOQGeJimiRmoZMWiZex4wpp0UYTvdhK/opqCzRE8zLky33TNsqjGvSjVcB2l4F1ngkq7QRfYyTYJjibgINcQcjn3Zz8ClGsdpAiGi0g/x3+rw2tSWy8idAhJQJJQA=) format("woff2");unicode-range:U+81A8}
+@font-face{font-family:"Zen Kaku Gothic New";font-weight:500;src:url(data:font/woff2;base64,d09GMgABAAAAAAOkABAAAAAABtgAAANNAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGYFSGyAcIAZgADQRCAqCcIJTATYCJAMGCwYABCAFg1QHIBckGAYbngUoHgXuniISdBKWesqieImH79f4nbv7vphkkxDFQhOx5phN10aGGLXBdMj703vZmyZVslvhOCWRrpxmDxBXf2f+VUSbu0cxWPtCXYuD/f2p+h9mLMB5/gET0oCFxnwZFLCAbm03YMHqBc3VUqBSgMq9ApdKan3bVMlOwyMhQiLh6uzeSqDctk6k0unZ8noI3BnPKiH5gBUpIPmQUcsg8IRRMxB4ynBqSGYDMkkvX4FWwIBcUq2em2mQ4qzkOVAxT2tFHu2Ie+Cc+zLhGqxGpS60DyVejAG8YgjOdbtSt1FQ0bfZSVAMAaHllL9E/8Ga7J1VM7BEt8U6t8BUKje1fCp9IPvvG08R2mIe6Q3CQED8troE9CNaFRibpQhcJvUDSRI83Tc0hNRrAQQYDr0gg06owp35BQBWr+pKTi00RZEkyWt4v2cPddRsRgRtM+0RRa3Z4UEvXIsQZTC0IT7sh0bUUmmoUrnW4T1rLtp48uTwhnUGr71nPWGXwWBgNhwJfGg2xzUYDJ1rrng8NTdZaPYI8gr1IY9B9NfR/PnECY+m1cePe6861VwgeHDPbtNIlrdJse+rQ2R59JjDjvJ4l+8ur+pItn/XgJMx3BhtU3RVMKN4RndN9+zi2QVsUUqMe7EN0xw+pyOzsdRl4bDiJ7Mv/qs41+De4d7k6hG27YNjn7ipUryzLDSqZeU2Hv56yvSqcyzOLvf3K2CmFsRv4iw5Yc3SypKwoNwO1bLRNVtqKmrW1PguXVG5wq0ol8CP8tynOrtEr3gFAIHw/MEIzr/LMf2/HU18BuD7zbPOAPyp+t8HTsWJuk1kAqUyEKQ3g69B/hec+OW3AdEi0n6gHkLmDg2CPiqzjBDJHvgGNmaYcsjM1Ppt5qb9PE9Bs0RnxH5OqZEol0dDazyWjIQUB4sVLVYsrJ6UCNZKRA2rxtKQExHgYDn0OFIarF5YMCkOR6tXqihRJGQyp9cjkoCGynuFhoaEkoiYhhqnV5QJRNQiKDAU9CQ0OFIyAiG3VGWRS6xoKlgljMUKg0JH1VOpRYmdU2KwYkSK7ngvTasClXykQZy9IbFYI0hj2LmQXX+G+ZhpNUEdi4ngph310L9B3gu5jRWaXwGiIbRiAQA=) format("woff2");unicode-range:U+81A8}
+@font-face{font-family:"Zen Kaku Gothic New";font-weight:700;src:url(data:font/woff2;base64,d09GMgABAAAAAAOQABAAAAAABvAAAAM6AAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGYFSGyAcIAZgADQRCAqCdIJPATYCJAMGCwYABCAFg2gHIBckGAYbrgUgjsK2nXOGIUmKpIyPiIf/7s37ZmYrVawGu7RAu6kVuNk/AQ5gEDslx+NjUG42SwJUREJVHdHNiYu86MA5dR1A8cSDnvRgpy6MAm2tALnwQTKAkwZ4gRPLVdcaJHYfHou4q2j8KgG6OrRgiVY5RVXwORvQU4O4q55SNeKu23VK+Ny169rhc9/eW4c4IkDCcuPBx0y0ARnLhAUbwxF1t8hZIHW8wg570ynrkOXoreyS0p5Uq6OzHwA4kHzDJ7YAaP1r+1y4ITS/ZoAFajdAyu2SbwkOowXpRVAH2MzF4hA2IYHxXe126xIJuOf11wcYvruhNIQDBBA/gsNgiQEJpvUEg4A1iwOlnsDz+u4Km4ctCBAm7keMAAlQQBc8glcQPaA7dTaXmLAsWz13716jbffuEcZYNPyykdHcpUvtjCfNI8To9u1+C4/6wCSMidFSjGHMqHztXmR1FKkLm3rkzOrj5Xnr7HevE1E16+7lLtq1y7l6/naHdd4sbpVs71i4c6dd7ZwdKxxnn5f1dN1A6T+FLHt2YbzxYGetyYzO03qLcG10gEnNmIJAy8sWZ1IYpfvqAebf/xfGx9TJIvo19iuRlwxuHByhdNra2O9zR5hHRsfI7Jgb+5NzI15FzDlfr3BsiRvWyk+Y8GaK5tyy84vUzlJ7X+fmP+22QWMdDbKa7WSFm9i3uyputA5Y2xYTXDtnVRsNZ6yG1jhSwU/ul4WJOGlCUlvS8KSgHnwyD0CAMMrq2e3xreZJfwyMmfcA76f2WQL8lv7Ww7BuypeYDBAiAkBAafTPIf/BkGu+BMLCEcxBDzXJMAYwg93raMAgxRDwBo9Gwsdmo4CBm0ZGmodGVlg4GYWcokAfkYDoQiaKN0BPSnIKvXEihIkQgVNFQYrTQEqHU5ZaS6lIder1dH30pkD11AvHr8m13ni9JAgVSk6ZtK2PDiE6UdqAaxumuK4hJUPp9NZLqIFU24OptVPrQ442CCuLk/4HiRcmzHNyVeSUXOsnA6XRJVyIsJfZl6hBthISieJv0gE/EsFjGIRJTnM1pB8ip0RLg0cYFm2WYQ7rIDZqYwDyrzf5qZwN4ZnPAKLK8AgB) format("woff2");unicode-range:U+81A8}
+@font-face{font-family:"Zen Kaku Gothic New";font-weight:400;src:url(data:font/woff2;base64,d09GMgABAAAAAANwABAAAAAABrwAAAMaAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGYFSGyAcIAZgADQRCAqCKIIUATYCJAMGCwYABCAFhAAHIBckGAYbiwWAHoWNg16G5OQw6WjqSHatHrYIvvZD991diEBFKCAbFS6BLjug8TGqGo2sJtmOr23+/9VZvwdiZUgHrLxOZQTctAZOc1sgDm4niSROKPUQm/9z6TRSIHGgIx3YPJJGe9/mo9bIAzqw8wNLq8IUmsARy6nOjSaUh6MPwKJF4/E4KoF615WRU7u5nZIDdjcaaAEE3KGZfAi4Wynigt2DSlEl2D2sJCIIoACSYpQVO5NqQVY0a6enXVTHRA4DqupX9JK7d4NVFX3yfwmzoLFQ5CXtBBnBVszjIwT1JNpomAXK49eUFKj+A0B+e8n3Y1wN6UMqAA4wX5zRC0sQWS/vaNIYELGX6hdkxdU7yrtAAALidzqBcbJIQNBNVhCRMw6UeHD8/yuKVhsoMGPvGRWQQEEtbgMvQOShdk5NTV2L8i8XFw0eP86nVAHHpj54kDMzo6o69Hm39cxB/Qd7rqioDH4z2Q0LKVVo6v6jqOONLRpDAw5vfZvB9vuPTRO3PLjTsO3ePafwrXfvOk5v2VK1eOqUXfjayZPGi3+CkIdys5fWaWqLywkWj0OOF7stNfgnoeSyvT01rmZ/9D+Zubh5rpntl4/4n2F/x7XQIspk2N7F5nvEvtcvwl+8PhT++33J+Z6qqKres2EDd4aMb1prakVNbveK+Wlh4R27yyPD1HDlScd8x9eTBp5aqHffveNPXWpdPl9/z0BaABAIL2vEg1OuGbKppCr7BfDj/GFtAP6kb4KZ6kw+m6OAWgkE5d3VG5D/smWfz6LIjAwAM4wktyngZNqpzhFZUZSBj8yZMGsHk7T6zmTb3jDFRtgxNQajZMS11qNWNEysAY2LjYNAvHjw4gXJwcGEFGESQTLQMB6magQSSYrgwGgSiAMOghCTCOLOHRsXwSFVxU01TAgXwzA2ASYWTISQcNfo86grvkp8UmwYwcFVzfEUbnJ2GolvNJJ2WZ0sTGxSApVontx4PM+mYEVipWEIDvU+Baqc4FracJ6EGsjDfC+AC1+tn6Vdf0+WZKsmeqLRDtS/K7UvTambgLwHEWQxNw==) format("woff2");unicode-range:U+5BC6}
+@font-face{font-family:"Zen Kaku Gothic New";font-weight:500;src:url(data:font/woff2;base64,d09GMgABAAAAAANkABAAAAAABowAAAMNAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGYFSGyAcIAZgADQRCAqCJIIMATYCJAMGCwYABCAFg1QHIBckGAYbVwUoLgbsZuVDKATC1bJZ1AZwKcDij5iPh6/9+J37dr+JJtEmGpphnkgWRStDSbQu3mA61P9+ynt7KcQpieiLk3alE+Wa5wUUDMiEm0tCqQd04hfi7dSp+o8ZS+DPA5iQBiy2JgUkFw1uHQswYPWAddn0CdQr9wpcYqluUxbO1ydCPESkq+fuowSqXdNMS+XOXmEleF+fq5JA7G0VK4bYO6RMCN73SRkJ3g9ILINYOqCQDXLnbaNKkGT1mllZIsoipSFKsk5ad6/zKJniLxNWoZJLZY3i/sAOM+vc3QDCo3Stfi6Ipl/Tk6EsgdThnIbjiwqKtxq1wDGWxSVWgThTreokxW6Q2qd6taaiRH5NICAgfhe3gWGaKO5I005TLE7LMMwgktP/XyLvNoEAJ4JnakEBMipwHXgEBIoqJnt8Xc2HnTttxsdriDrAi6pGRiq3GBquOnbOdUun18j5DgODlTcdOkb4O+/e9U6B2jAmDKFBbRidGPTbfPy4gKiDOl7wcHdtTg2PO1YdHxmQnhwa8q9IKvo3cDu7w773TXax4Xv/DKfeqiPlgStxeHZuYHbj8eXNwdjiiP2MQeAnwqoq7aLCfyTgYM3zFZ5t7oO3fm1Nm61o6J/XTDUv7KlfOv/xr7wMro1Mf9ew/0lHQ8fjE/XfO97NY54e6I7MmM4MMo7ann3vqruma+mVpRN7fJ6pACAQnmWtnpUW063/1XWaL+D7o2vmAPwp+aphvLybnqQsoFIBgvz632/SX+M80hPBnYgdxidQuE57IQEcrHJCU2R94CMOKCw5jQqNfqNkx7tpTqIKvRH+PZUWo1AGOYW5VIT4BDAkXKhw4ZBKAiykHksGKaUiJ8KiYUgaDiYgp6KG+BLAMAW1eCFC8Am5jUMJRpOTRu+Qk+OTYPHIyWBqIeZhyQQRI4lx+OQwASGa35SgIDNHcoxDimH7tUVYDCGOVDkWH0eCpBImWOiN+xLUy1LMTYIY1TUaFAbB6kRFTTh+gjBkWajJJcunrKSjGfHv4oXkzolOF4GIk0IAAA==) format("woff2");unicode-range:U+5BC6}
+@font-face{font-family:"Zen Kaku Gothic New";font-weight:700;src:url(data:font/woff2;base64,d09GMgABAAAAAANwABAAAAAABpQAAAMXAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGYFSGyAcIAZgADQRCAqCGIIGATYCJAMGCwYABCAFg2gHIBckGAYbZQUgngPuzhCliA7LWEahzJ97oU7J4qGNh+/XXs/dt0F27DKeFYGMIy6DMH8iZIUrC82u7BA02aw9jHvvfWmA1IxQxGg2QGmRlXU/zf3eEJF2Q9UnevvqEUkk8i8RvIlo6GR0cqQHgs9PCTfPavcWNHFNfY0EjMQHfdIHe8/gtufW2oBfeCA7D6EJJeBAeeAw3WYOmq9UIc6ghxKgUq4FfjiT031jkLFdpxahar+cEqDqSI7MQcbxHHkZMk7kaGWowgFkWDTpMtStHJCwiEiT1yqKEmkSUUhOEevoNr0yzkPLrVFYjSVZTtkUUAYZ2Q+2AGC17WrqNJHMtwVhAUUBACnX8/Qm21UG2UE2BSzgtFgTFzoCrzS1NDVAQnv5aN7BVylK5KVAIID4ku2iGxNkAGkrJgIpizbIuwTLT/8LyryjIMCm6ywECmTkZahN4JIPHwBpoKu24cbdrelkX58CiW4+y97OKflhX2U0VmOkI2Hq4d55x4aTf2IWQnVRQ0xw89WNiXdqh1cUnyeJUM+T4/f38aHr9/XGN/3+/kQQctB/cp9ChBIu/xROZ53+ts7V70/66dRFeTSZ1W/P6w7fVfu33hx39ok6keOYdz1n6V3OvNpXkv5FmXImV75o3NVBCeY/Sp2RuL04ptTicCBu9iemeTId3Ra7GqLzO7HTnfw6HtTc6ZNf8Nyfv05djvjP5a3Z1erVqZHqfwABQsfn38+FRam6/0Gh6Tfg/clmNMCvwT9/0Cs6naZOBA4GICAvHX4DpN9SaaYzBACASL+BPgQyOXwBIW5VSOWL8ipwhyNHDM1xDDx3HJO3V47FOlQ5NtUI/b0cppGvFaYwUeMwWFqILWu2bGmLx6IgqSgyJJoaxqOs0kJ86GixMDUNxFgxLS2FRg0rVopwtFg6KwrkwSSFimAYQ0ShYTItjUL1KLJ8ZZYJdBiYFouzKrsRPyxhjwQ5iUReMmiBidYUs2T9mMZNqnZkJDfTi8yoM8i3YwiGyO0JUGoa3E6GWjiWbOorVIvrEKcdjejfYdin0prNLq0j6qTIBgAAAA==) format("woff2");unicode-range:U+5BC6}
 @font-face{font-family:"Zen Kaku Gothic New";font-weight:400;src:url(data:font/woff2;base64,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) format("woff2");unicode-range:U+4E08,U+5224,U+544A,U+57CB,U+5C4B,U+62FE,U+6628,U+7656,U+7E70,U+8AFE,U+920D}
 @font-face{font-family:"Zen Kaku Gothic New";font-weight:500;src:url(data:font/woff2;base64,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) format("woff2");unicode-range:U+4E08,U+5224,U+544A,U+57CB,U+5C4B,U+62FE,U+6628,U+7656,U+7E70,U+8AFE,U+920D}
 @font-face{font-family:"Zen Kaku Gothic New";font-weight:700;src:url(data:font/woff2;base64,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) format("woff2");unicode-range:U+4E08,U+5224,U+544A,U+57CB,U+5C4B,U+62FE,U+6628,U+7656,U+7E70,U+8AFE,U+920D}
@@ -5528,12 +5534,12 @@ document.querySelector('.pages').addEventListener('click',e=>{ const a=e.target.
   /* 折りたたみ（和音ページと同じ形） */
   .folds{display:grid;gap:10px;margin-top:4px}
   details{border-radius:14px;background:#fff;border:1px solid #a9d3e5;overflow:hidden}
-  summary{display:flex;align-items:center;min-height:44px;cursor:pointer;font-size:15px;font-weight:700;line-height:1.4;list-style:none;background:#d8f1fb;padding-right:14px}
+  summary{display:flex;align-items:center;min-height:44px;cursor:pointer;font-size:15px;font-weight:700;line-height:1.4;list-style:none;background:#d3f2fd;padding-right:14px}
   summary::-webkit-details-marker{display:none}
   summary::before{content:"";align-self:stretch;flex:none;width:46px;margin-right:14px;background:#a9e0f7 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%23005f8a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 2l5 5-5 5'/%3E%3C/svg%3E") no-repeat center}
   details[open] summary::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%23005f8a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 5l5 5 5-5'/%3E%3C/svg%3E")}
   .in{padding:16px 18px 18px;display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
-  .in h3{margin:4px 0 0;padding:5px 12px;font-size:14px;background:#eef8fc;border-radius:8px}.in h3 small{font-weight:500;color:var(--sub);margin-left:.8em}
+  .in h3{margin:4px 0 0;padding:5px 12px;font-size:14px;background:#e8f6fc;border-radius:8px}.in h3 small{font-weight:500;color:var(--sub);margin-left:.8em}
   .in .hh{font-size:16px;padding:6px 14px}.in .hh:not(:first-child){margin-top:8px}
 
   /* ===== 音程ページだけの部品 ===== */
@@ -6167,7 +6173,7 @@ document.querySelector('.pages').addEventListener('click',e=>{ const a=e.target.
   /* 使い方（発音ページと同じ形） */
   .how{grid-area:how}
   .how details{border-radius:14px;background:#fff;border:1px solid #a9d3e5;overflow:hidden}
-  .how summary{display:flex;align-items:center;min-height:44px;cursor:pointer;font-size:15px;font-weight:700;list-style:none;background:#d8f1fb;padding-right:14px}
+  .how summary{display:flex;align-items:center;min-height:44px;cursor:pointer;font-size:15px;font-weight:700;list-style:none;background:#d3f2fd;padding-right:14px}
   .how summary::-webkit-details-marker{display:none}
   .how summary::before{content:"";align-self:stretch;flex:none;width:46px;margin-right:14px;background:#a9e0f7 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%23005f8a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 2l5 5-5 5'/%3E%3C/svg%3E") no-repeat center}
   .how details[open] summary::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%23005f8a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 5l5 5 5-5'/%3E%3C/svg%3E")}
@@ -6176,7 +6182,7 @@ document.querySelector('.pages').addEventListener('click',e=>{ const a=e.target.
   .how ol li::before{content:counter(n);position:absolute;left:0;top:2px;width:21px;height:21px;border-radius:50%;background:#0084bd;color:#fff;font:600 12px/21px var(--cf);text-align:center}
   .how ol li:not(:last-child)::after{content:"";position:absolute;left:10px;top:27px;bottom:2px;width:1px;background:#bfe3f2}
   .how ol b{display:block;font-weight:700}
-  .how h3{margin:4px 16px 8px;padding:5px 12px;font-size:14px;background:#eef8fc;border-radius:8px}
+  .how h3{margin:4px 16px 8px;padding:5px 12px;font-size:14px;background:#e8f6fc;border-radius:8px}
   .how ul{margin:0;padding:0 16px 14px 34px;font-size:14px;line-height:1.75}
   .how .do{display:inline-block}
   .how i{display:inline-block;width:16px;height:4px;vertical-align:.25em;margin-right:4px;border-radius:4px;background:#e0a91c}.how i.b{background:#3cc8f4}
@@ -6990,12 +6996,12 @@ document.querySelector('.pages').addEventListener('click',e=>{ const a=e.target.
   /* 折りたたみ（和音ページと同じ形） */
   .folds{display:grid;gap:10px;margin-top:4px}
   details{border-radius:14px;background:#fff;border:1px solid #a9d3e5;overflow:hidden}
-  summary{display:flex;align-items:center;min-height:44px;cursor:pointer;font-size:15px;font-weight:700;line-height:1.4;list-style:none;background:#d8f1fb;padding-right:14px}
+  summary{display:flex;align-items:center;min-height:44px;cursor:pointer;font-size:15px;font-weight:700;line-height:1.4;list-style:none;background:#d3f2fd;padding-right:14px}
   summary::-webkit-details-marker{display:none}
   summary::before{content:"";align-self:stretch;flex:none;width:46px;margin-right:14px;background:#a9e0f7 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%23005f8a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 2l5 5-5 5'/%3E%3C/svg%3E") no-repeat center}
   details[open] summary::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%23005f8a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 5l5 5 5-5'/%3E%3C/svg%3E")}
   .in{padding:16px 18px 18px;display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
-  .in h3{margin:4px 0 0;padding:5px 12px;font-size:14px;background:#eef8fc;border-radius:8px}.in h3 small{font-weight:500;color:var(--sub);margin-left:.8em}
+  .in h3{margin:4px 0 0;padding:5px 12px;font-size:14px;background:#e8f6fc;border-radius:8px}.in h3 small{font-weight:500;color:var(--sub);margin-left:.8em}
   .in .hh{font-size:16px;padding:6px 14px}.in .hh:not(:first-child){margin-top:8px}
   .defs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 24px}
   .defs b{font-size:15.5px}.defs small{font-size:12.5px;color:#00719f;font-weight:500;margin-left:.7em;white-space:nowrap}.defs p{font-size:14px;line-height:1.75;margin-top:2px}
@@ -7052,7 +7058,7 @@ document.querySelector('.pages').addEventListener('click',e=>{ const a=e.target.
   /* そっくりズレ・うっかり強拍など */
   .sk{display:grid;justify-items:center;align-content:center;gap:3px;min-height:74px;font-weight:500}
   .sk .pr{display:flex;align-items:center;gap:5px;font-size:13px}.sk span.n{font-size:13.5px;font-weight:700}.sk small{font-size:12px;color:#4c5a61}
-  .sk.on{background:#d8f1fb;border-color:#12a9dc;box-shadow:inset 0 0 0 1px #12a9dc}
+  .sk.on{background:#d3f2fd;border-color:#12a9dc;box-shadow:inset 0 0 0 1px #12a9dc}
   .sk .pr .em{background:#fff}
   .wl{display:grid;gap:5px;margin-bottom:10px}.wl div{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;font-size:13.5px;line-height:1.55}.wl i{border-top:2.4px solid;margin-top:.75em}.wl i.d{border-top-style:dashed}.wl b{margin-right:.6em}
   .wp{border:1px solid #c3d0d7;border-radius:12px;padding:8px 8px 6px}
@@ -7112,6 +7118,147 @@ document.querySelector('.pages').addEventListener('click',e=>{ const a=e.target.
 
   /* 一番下の文字は、どの画面でも1行に収める（全ページ同じ） */
   footer,html body footer{white-space:nowrap;font-size:min(12px,calc((100vw - 32px)/31))}
+
+  /* ===== 2026-12-22 目の流れの仕上げ（ここから下が一番新しい決まり） ===== */
+  .chs.c5 .pr{display:flex;justify-content:center;align-items:center;gap:8px}.chs.c5 .em{background:#fff}.chs.c5 .em.s{width:32px;height:32px;font-size:15px}
+  .chs.c5 .em.off{border-color:#b4bec3;color:#6d7a81}
+  #axBand,.selb{min-height:41px}
+  @media(min-width:1100px) and (orientation:landscape){.chs.c5 .ch{min-height:48px}}
+  .selb:not(.none){flex-wrap:nowrap;padding:4px 6px 4px 14px;gap:14px}.selb .lb{flex:none;font-size:15px}
+  .selb .sel{flex:1;min-height:0;gap:5px 7px}.selb .sel button{min-height:32px;padding:1px 10px 1px 13px;font-size:14px;background:color-mix(in srgb,var(--p) 14%,#fff)}
+  .selb .sel .pb{flex:none;min-height:32px;padding:2px 14px;font-size:13px;border:1px solid #a3b3bb;background:#fff}
+  /* 足し算：もとの感情は、うすく後ろへ。足し算した形は、太く濃く手前へ */
+  .parts{opacity:.62}
+  @media(prefers-reduced-motion:no-preference){.go .parts{animation:pt 1.1s ease both}.go .gr{animation:sm .65s cubic-bezier(.2,.9,.3,1.12) both}.go .sum{animation:sm .65s .5s cubic-bezier(.2,.9,.3,1.12) both}}
+  @keyframes pt{0%{opacity:0}25%,55%{opacity:1}100%{opacity:.62}}@keyframes sm{from{transform:scale(0);opacity:0}40%{opacity:1}to{transform:none;opacity:1}}
+  /* この声の特徴：足し算した形と同じ色の枠 */
+  .toku{border:2px solid var(--g);border-radius:12px;overflow:hidden;background:#fff}
+  .toku h3{margin:0;font-size:16px;font-weight:700;background:color-mix(in srgb,var(--gp) 32%,#fff);color:#222}
+  .toku{--gb:color-mix(in srgb,var(--gp) 32%,#fff)}
+  .tk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.tk>div{padding:6px 16px 6px}.tk>div+div{border-left:1px solid #dbe4e8}
+  .tk .nm{display:inline-block;background:var(--gb);border-radius:5px;padding:1px 9px;font-size:12.5px;font-weight:700;line-height:1.6}
+  .tk p{margin:2px 0 6px;font-size:16.5px;font-weight:700;line-height:1.4;white-space:nowrap}
+  .gg{position:relative;display:block;height:6px;border-radius:3px;background:#e6ebee}
+  .gg::before{content:"";position:absolute;left:50%;top:-4px;height:14px;border-left:1.5px dashed #8b989f}
+  .gg i{position:absolute;top:0;height:6px;background:var(--g)}.gg b{position:absolute;top:-3px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#222;border:2px solid var(--g);box-sizing:border-box}
+  .po{display:flex;justify-content:space-between;font-size:11.5px;color:#4c5a61;line-height:1.3;margin-top:4px}
+  .one .stk{position:static}
+  /* ④ */
+  #kkBtn{grid-template-columns:repeat(3,1fr)}#kkBtn b{font-size:15px;line-height:1.4;text-align:center}#kkBand{min-height:41px}
+  @media(min-width:1100px){.tp .toku.why .t4{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(min-width:700px) and (max-width:1099px){.tp .toku.why .t4{grid-template-columns:1fr 1fr}.t4>div:nth-child(3){border-left:0}.t4>div:nth-child(n+3){border-top:1px solid #dbe4e8}}
+  #kkBtn b span{display:inline-block}.view .tp .wl{margin:0;grid-template-columns:minmax(0,1fr)}@media(max-width:384px){#kkBtn .kd{padding:4px 2px}#kkBtn .kd b{font-size:12.5px}}
+  @media(min-width:1100px){.tp{gap:10px!important}}
+  .tsu{display:grid;border:1px solid #a3b3bb;border-radius:12px;overflow:hidden}
+  .tsu>div{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1.5fr) 28px minmax(0,1fr);align-items:center;justify-items:center;padding:4px 14px;font-size:15px;text-align:center;line-height:1.5}
+  .tsu>div+div{border-top:1px solid #dbe4e8}.tsu .hd{background:#e8f6fc;font-size:13.5px;font-weight:700;padding:5px 14px}.tsu i{font-style:normal;color:#0084bd;font-weight:700}
+  .tsu u{text-decoration:none;display:inline-block}.tsu>div>span{text-wrap:balance}
+  .tsu .wd{display:grid;grid-template-columns:auto 4.2em;align-items:center;gap:10px;text-align:left}.tsu .wd b{font-weight:700}
+  .hc{display:grid;gap:5px;align-content:start}.hc .nm{justify-self:start;background:#d3f2fd;border-radius:5px;padding:2px 11px;font-size:14px;font-weight:700}.hc .nm.r{background:#feeee8;color:#b32c0c}
+  @media(max-width:699px){.tsu>div{grid-template-columns:58px 14px minmax(0,1fr) 14px 58px;padding:7px 8px;font-size:13px}.tsu .hd{font-size:11.5px;padding:5px 8px}.tsu .wd{grid-template-columns:1fr;justify-items:center;text-align:center;gap:2px;font-size:12.5px}}
+  @media(prefers-reduced-motion:no-preference){.tp.go .tsu>div{animation:fd .4s ease both}}
+  #otBody{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}.otd .sub{margin-right:14px}.otd .sub small{margin-left:8px}
+  .pns{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+  .pn{border:1.5px solid #e39a86;border-radius:12px;overflow:hidden;background:#fff;min-width:0}.pn.ok{border-color:#22a9dc}
+  .pn .pt1{background:#feeee8;font-size:15px;font-weight:700;padding:4px 12px;line-height:1.5}.pn .pt1 b{font-size:17px;color:#d93d17;margin-right:7px}.pn.ok .pt1{background:#d3f2fd}.pn.ok .pt1 b{color:#0084bd}
+  .pn svg{display:block;width:100%;height:clamp(142px,17.5vh,215px);margin:8px 0 2px}
+  .pn .pt2{font-size:14px;font-weight:500;text-align:center;padding:2px 8px 8px;line-height:1.5}
+  #leg3 .tk>div{transition:background .3s}#leg3 .hit{background:#eaf8fe}#leg3 .hit .nm{background:#3cc8f4}
+  @media(min-width:1100px) and (max-height:860px) and (min-height:521px){.pn svg{height:142px;margin:5px 0 0}.pn .pt2{padding-bottom:5px}}
+  @media(max-width:699px){.pns{grid-template-columns:1fr}.pn svg{height:auto;aspect-ratio:460/190}.otd .sub{display:block}}
+  @media(prefers-reduced-motion:no-preference){.pn svg{animation:wipe .8s .05s ease-out both}.pn.ok svg{animation-delay:.6s}}@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+  #kkBody,.tp{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}.tp[hidden]{display:none}
+  .tp .toku h3 small{display:block;font-size:12.5px;font-weight:500}.tp .quote{margin:64px 0 32px}.jb b{font-weight:700}
+  @media(max-width:699px){.tp .quote{margin:60px 0 40px}.jb>div{grid-template-columns:74px 14px minmax(0,1fr) 14px 74px!important}}
+  .bad3 .tk p{font-size:15px;font-weight:700;margin:3px 0}
+  @media(min-width:700px){.tp .toku.why{display:grid;width:100%}.tp .toku.why .tk>div{padding:9px 18px}.toku.fx1{width:100%}.toku.fx1>.tx{padding:10px 20px}.tp .toku h3{text-align:center;line-height:1.5}}
+  @media(max-width:699px){#kkBtn{grid-template-columns:1fr 1fr}#kkBtn b{font-size:13.5px}#kkBand:not(.none){font-size:16px}#kkBand small{font-size:12.5px}.tp .toku h3 br{display:none}.fx1>.tx{padding:10px 12px}.tp .toku h3 small{display:inline;margin-left:10px}}
+  @media(prefers-reduced-motion:no-preference){.up{animation:up .6s cubic-bezier(.2,.9,.3,1.08) both}.tp.go{animation:fd .35s ease both}}
+  @keyframes up{from{transform:scaleY(0);opacity:0}40%{opacity:1}to{transform:none;opacity:1}}@keyframes fd{from{opacity:0;transform:translateY(8px)}}
+  /* ③ */
+  .kinds{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .kd{display:flex;align-items:baseline;justify-content:center;align-content:center;flex-wrap:wrap;gap:0 12px;min-height:48px;border:1px solid #a3b3bb;border-radius:12px;background:#fff;padding:4px 8px;line-height:1.35}
+  .kd b{font-size:16px;font-weight:700}.kd small{font-size:13px;font-weight:500;color:#4c5a61}.kd.on{background:#b0e3f7;border-color:#22a9dc}.kd.on small{color:#222}
+  @media(min-width:700px){.kd{align-items:center}}
+  .flow5{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:5px}.flow5 li{position:relative;padding:7px 14px 7px 38px;background:#f1f1f1;font-size:14.5px;font-weight:700}
+  .flow5 li::before{content:"⇩";position:absolute;left:14px;color:#0084bd}.flow5 li:first-child::before{content:"●";font-size:11px;top:10px}.flow5 .z{background:#d3f2fd}.flow5 .end{background:#feeee8}.flow5 .end::before,.flow5 li.end:last-child::before{content:"●";font-size:11px;top:10px;color:#d93d17}
+  .view .wl b{display:block;margin:0}
+  @media(min-width:1340px){.view .wl{grid-template-columns:1fr 1fr;gap:5px 16px}}
+  @media(max-width:384px){.kd small{font-size:11px}}.flow5 small{font-size:13px;font-weight:500;color:#4c5a61;margin-left:12px}
+  @media(max-width:699px){.kd b{font-size:15px}.kd small{font-size:12px}.kd{flex-direction:column;align-items:center;gap:0}}
+  #skBand,#gapBand{min-height:41px}#gapBand .chip{display:inline-flex;align-items:center;min-height:32px;border:1.8px solid var(--l);border-radius:999px;background:color-mix(in srgb,var(--p) 45%,#fff);padding:1px 15px;font-size:14px;font-weight:700}
+  #gapRadar{min-width:0}.gapfig{position:relative;display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
+  .lgd{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 20px;font-size:12.5px;color:#4c5a61}.lgd[hidden]{display:none}.lgd .tag{margin-right:7px}
+  .lgd i{display:inline-block;width:30px;border-top:2.4px solid #5d6a71;vertical-align:middle;margin-right:9px}.lgd i.d{border-top-style:dashed}
+  @media(min-width:1100px) and (orientation:landscape){.route p br:last-child{display:none}.rt{min-height:46px;line-height:1.25}.rt::after{width:33px;height:33px;right:-16.5px;margin-top:-16.5px}.gapfig{margin:-8px 0}}
+  @media(min-width:1100px) and (max-height:860px) and (min-height:521px){.vl{gap:3px}.vl .hb{min-height:28px;padding-top:2px;padding-bottom:2px}}
+  @media(min-width:700px) and (max-width:1099px){.lgd:not([hidden]){display:grid;grid-template-columns:auto auto;gap:5px 28px;justify-content:center}}
+  .hl .tag{display:block;text-align:center}
+  .res .rs{padding:9px 20px;display:grid;gap:4px 30px}.res .rs .tx{font-size:15px;line-height:1.7}.res .st{margin-left:auto}
+  #blendSide .toku h3,.res h3{line-height:1.45}
+  #gapResult{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}#gapResult .fx{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px 24px}#gapResult .fx li{border-top:0;border-left:3px solid #dbe4e8;padding:0 0 0 12px}
+  .why .tk p{white-space:normal;font-size:14px;font-weight:500;line-height:1.75;margin:4px 0 2px}.why .tk>div{padding:10px 18px}
+  #skStage{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}.skw{align-items:start}
+  @media(min-width:700px){.res{width:100%;max-width:980px}.res .rs{grid-template-columns:auto minmax(0,1fr);align-items:center}.res .rs .tx{grid-column:1/-1}.res h3{text-align:center}#blendSide .why,.toku.why{display:block}.toku.why{width:100%}.toku.why .tk{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media(max-width:699px){.why .tk{grid-template-columns:minmax(0,1fr)}.why .tk>div+div{border-left:0;border-top:1px solid #dbe4e8}.res h3 br{display:none}.res .rs{padding:10px 12px;gap:10px}.lgd{display:grid;justify-content:start;grid-template-columns:auto;gap:5px}.wide-only{display:none!important}
+    #skCases .pr{gap:1px;font-size:10px}#skCases .em.s{width:25px;height:25px;font-size:12.5px}}
+  @media(max-width:384px){#skCases .em.s{width:22px;height:22px;font-size:11.5px}#skCases .pr{gap:0;font-size:9px}}
+  @media(min-width:1100px) and (min-height:521px){.lgd{position:absolute;left:0;top:14px;display:grid;justify-content:start;gap:7px}.lgd .ln:first-of-type{margin-top:0}}
+  .toku .zen{font-weight:700}
+  @media(max-width:699px),(max-height:520px){#blendSide .toku .zen{padding:8px 12px}.toku .zen+.pt{border-top:1px solid #dbe4e8}}
+  @media(orientation:landscape) and (max-height:520px){#blendSide .toku{display:block;width:560px}#blendSide .toku h3{display:block;padding:6px 16px}#blendSide .toku .pt{margin:0}#blendSide .toku tr:has(.hi){background:color-mix(in srgb,var(--gp) 22%,#fff)}}
+  .toku td.g{width:27%;padding-right:14px;vertical-align:middle}
+  @media(prefers-reduced-motion:no-preference){.go~div .gg i{animation:gi .5s .75s ease-out both}}@keyframes gi{from{transform:scaleX(0)}}
+  @media(min-width:700px){.toku{display:grid;grid-template-columns:auto minmax(0,1fr);width:fit-content;max-width:100%;margin:0 auto}.toku h3{display:grid;place-items:center;padding:8px 16px}.toku .tk{grid-template-columns:repeat(3,minmax(212px,1fr))}
+    .toku>.tx{padding:9px 22px}.toku .ft{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 26px;padding:9px 22px}.toku .ft dt{margin-right:-16px}.toku .pt{margin:4px 0}.toku .pt th{padding-left:16px}}
+  @media(max-width:699px){.toku h3{padding:7px 12px}.toku .pt th{padding-left:12px}.toku tr:has(.hi){background:color-mix(in srgb,var(--gp) 22%,#fff)}}
+  .band.none{background:#ececec;border-left-color:#b4bec3;color:#3f4b51;font-size:15px;font-weight:500;gap:0 1em}
+  @media(max-width:699px){.selb .lb{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.selb:not(.none){padding-left:8px;gap:6px}.selb .sel{gap:5px}.selb .sel button{font-size:13px;padding:1px 7px 1px 9px;gap:4px}.selb .sel .pb{padding:2px 10px}
+  .band.none{font-size:13.5px;white-space:nowrap}}
+  .one{display:grid;gap:12px}.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px 32px}
+  @media(min-width:700px){.tx.ct{text-align:center}.tx.ct span{display:inline-block}}
+  @media(min-width:1100px) and (min-height:521px) and (orientation:landscape){#v1 .folds,#v2 .folds,#v3 .folds{grid-template-columns:1fr 1fr;align-items:start}#v1 .folds details[open],#v2 .folds details[open],#v3 .folds details[open]{grid-column:1/-1}}
+  @media(min-width:1100px) and (max-height:860px) and (min-height:521px){.duo{gap:14px 20px}.duo .pole{gap:10px}.duo .em.b{width:48px;height:48px;font-size:22px}.duo .ws{gap:6px 4px}.duo .ws li{padding-left:8px;padding-right:8px}#v1,#v2,#v3,.chap{gap:12px}}
+  .ex .pb.on{background:#b0e3f7;border-color:#22a9dc;font-weight:700}
+  .selrow{display:flex;align-items:center;gap:6px 16px;min-height:38px}.selrow .sub{flex:none}
+  .pick{display:grid;gap:14px}
+  @media(min-width:1100px) and (orientation:landscape){.pick{display:flex;align-items:center;flex-wrap:wrap;gap:12px 32px}}
+  @media(min-width:700px) and (min-height:521px) and (orientation:landscape){#axBody,#blBody{margin:-14px 0 0}#axBody .stk,#blBody .stk{margin-bottom:-22px}}
+  /* 選んだ矢印から、下の中身へつなぐ線 */
+  .join{position:relative;height:0;border-top:1px solid #22a9dc;margin:4px 0 2px}
+  .join::before{content:"";position:absolute;width:15px;height:15px;background:#fff;border:1px solid #22a9dc;border-right:0;border-bottom:0;transform:translate(-50%,0) rotate(45deg);top:-8.5px;left:calc(50% - var(--jx))}
+  .chap{--jx:min(200px,22.5%)}#chap-sokkuri .join::before{left:calc(50% + min(178px,19%))}
+  @media(min-width:700px){.band.sp{position:absolute;width:1px;height:1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%)}}
+  #gapBox .band{font-size:17px;min-height:42px;padding:4px 8px 4px 12px}#gapBox .band .pb{margin-left:auto;min-height:32px;padding:2px 14px;font-size:13px}
+  .pb:disabled{opacity:.4;cursor:default}
+  .keys.ten{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;justify-items:center}
+  .two2{display:flex;flex-wrap:wrap;gap:4px 20px}
+  #gapRadar{transition:opacity .25s}#gapRadar.wait{opacity:.35;pointer-events:none}
+  #gapResult{align-self:start}
+  /* 図と結果が縦に並ぶ画面だけ、押した結果が画面の下にいつも見える */
+  .mini{display:none}
+  @media all{
+    .mini.see:not([hidden]){position:fixed;bottom:10px;left:16px;right:16px;margin:auto;max-width:560px;z-index:10;display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;align-items:center;gap:10px;width:auto;min-height:48px;background:#fff;border:1px solid #22a9dc;border-radius:999px;padding:6px 10px}
+    .mini b{font-size:19px;font-family:"Noto Sans",sans-serif;font-weight:700}.mini .bar{height:10px;margin:0}.mini .st{margin:0}
+  }
+  /* 何が起きているか → 聴き手の経験 → 防ぐには */
+  .flow>div{position:relative}
+  @media(min-width:700px){.flow{gap:14px 40px}.flow>div+div::before{content:"";position:absolute;left:-29px;top:6px;width:11px;height:11px;border:solid #22bdf0;border-width:2px 2px 0 0;transform:rotate(45deg)}}
+  /* ④ 読んでいる間、題名が上に残る */
+  summary small{font-size:13px;font-weight:500;color:#4c5a61;margin-left:14px}
+  #v4 details{overflow:clip}
+  @media(min-height:521px){#v4 details[open]>summary{position:sticky;top:var(--stk,128px);z-index:5}}
+  @media(min-width:700px) and (orientation:portrait){.keys.ten .cell{width:auto}}
+  @media(orientation:landscape) and (max-height:520px){.keys.ten{grid-template-columns:repeat(5,minmax(0,1fr))}.mini.see:not([hidden]){left:34px;right:auto;margin:0;width:calc(50% - 46px)}}
+  @media(max-width:699px){
+    .duo{grid-template-columns:1fr}
+    .chs.c5 .pr{gap:2px}.chs.c5 .em.s{width:27px;height:27px;font-size:13.5px}
+    .ex{flex-wrap:nowrap;gap:5px}.ex .pb{flex:1 1 0;min-width:0;padding:3px 0;font-size:13px}
+    .selrow{display:grid;grid-template-columns:1fr auto;gap:4px 8px}.selrow .sel{grid-column:1/-1;grid-row:2}.selrow .sub{min-height:38px;line-height:38px}.pick{gap:14px}
+    .keys.ten{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px 8px}
+    .chap{--jx:25%}#chap-sokkuri .join::before{left:69%}
+    summary{padding-top:5px;padding-bottom:5px}summary::before{margin-top:-5px;margin-bottom:-5px}summary small{display:block;margin-left:0;font-size:12px}
+    #gapBox .band small{font-size:11.5px}#gapBox .band{gap:0 8px}
+  }
 </style>
 </head>
 <body data-step="1">
@@ -7125,11 +7272,11 @@ document.querySelector('.pages').addEventListener('click',e=>{ const a=e.target.
 
 <!-- ① 声紋図鑑 -->
 <section class="view" id="v1">
-  <p class="tx">声には、感情がそのまま物理現象として現れます。ここでは歌声の要素を6種類に分けて考えていきます。</p>
   <div class="chs c5" id="axBtn"></div>
-  <div class="two st1" id="axBody"></div>
+  <h2 class="band" id="axBand"></h2>
+  <div class="one" id="axBody"></div>
   <div class="folds">
-  <details><summary>6つの要素</summary><div class="in"><h3>声の性質<small>図の上半分</small></h3><div class="defs"><div><b>言葉</b><small>硬い ⟷ 柔らかい</small><p>子音の話です。子音は舌や唇で息の通り道をせばめたり、ふさいだりして生まれる音です。強く当てて勢いよく離すほど硬く、軽く短く触れるほど柔らかく聴こえます。硬いほど、言葉は強調されて届きます。</p></div><div><b>音色</b><small>明るい ⟷ 暗い</small><p>声の色合いの話です。同じ高さ、同じ音量、同じ言葉で歌っても声は明るくも暗くも聴こえます。どちらも正しい発声のまま作れる、表現の違いです。声が遠くまで届く力は、どちらの場合も保ちます。</p></div><div><b>息</b><small>少ない ⟷ 多い</small><p>声にまざる息の話です。吐く息の量ではありません。声帯がしっかり閉じるほど流れた息は声に変わり、まざる息は少なくなります。同じ音量でも、まざる息が少ないほど張りのある声になります。</p></div></div><h3>時間の流れ<small>図の下半分（左から順に）</small></h3><div class="defs"><div><b>音の始まり</b><small>鋭い ⟷ 穏やか</small><p>一つの音の中の話です。鳴り始めてから音量が最大になるまでの時間が短いほど鋭く、時間をかけるほど穏やかに聴こえます。閉じた声帯に一気に息を通すと鋭く、息と声を同時に少しずつ動かすと穏やかになります。</p></div><div><b>音のつながり</b><small>くっきり ⟷ なめらか</small><p>音と音のあいだの話です。次の高さへ切れ目なく移り、音量も大・中・小の段差ではなく細かい目盛りで移り変わるほど、なめらかに聴こえます。高さや音量に意図して段差をつけるほど、くっきり聴こえます。</p></div><div><b>音の終わり</b><small>鋭い ⟷ 穏やか</small><p>一つの音の中の話です。音量が下がり始めてから消えるまでの時間が短いほど鋭く、時間をかけるほど穏やかに聴こえます。息の流れを急に止めると鋭く、少しずつ減らすと穏やかになります。</p></div></div></div></details>
+  <details><summary>6つの要素</summary><div class="in"><p class="tx2">声には感情がそのまま物理現象として現れます。ここでは歌声の要素を6種類に分けて考えていきます。</p><h3>声の性質<small>図の上半分</small></h3><div class="defs"><div><b>言葉</b><small>硬い ⟷ 柔らかい</small><p>子音の話です。子音は舌や唇で息の通り道をせばめたり、ふさいだりして生まれる音です。強く当てて勢いよく離すほど硬く、軽く短く触れるほど柔らかく聴こえます。硬いほど、言葉は強調されて届きます。</p></div><div><b>音色</b><small>明るい ⟷ 暗い</small><p>声の色合いの話です。同じ高さ、同じ音量、同じ言葉で歌っても声は明るくも暗くも聴こえます。どちらも正しい発声のまま作れる、表現の違いです。声が遠くまで届く力は、どちらの場合も保ちます。</p></div><div><b>息</b><small>少ない ⟷ 多い</small><p>声にまざる息の話です。吐く息の量ではありません。声帯がしっかり閉じるほど流れた息は声に変わり、まざる息は少なくなります。同じ音量でも、まざる息が少ないほど張りのある声になります。</p></div></div><h3>時間の流れ<small>図の下半分（左から順に）</small></h3><div class="defs"><div><b>音の始まり</b><small>鋭い ⟷ 穏やか</small><p>一つの音の中の話です。鳴り始めてから音量が最大になるまでの時間が短いほど鋭く、時間をかけるほど穏やかに聴こえます。閉じた声帯に一気に息を通すと鋭く、息と声を同時に少しずつ動かすと穏やかになります。</p></div><div><b>音のつながり</b><small>くっきり ⟷ なめらか</small><p>音と音のあいだの話です。次の高さへ切れ目なく移り、音量も大・中・小の段差ではなく細かい目盛りで移り変わるほど、なめらかに聴こえます。高さや音量に意図して段差をつけるほど、くっきり聴こえます。</p></div><div><b>音の終わり</b><small>鋭い ⟷ 穏やか</small><p>一つの音の中の話です。音量が下がり始めてから消えるまでの時間が短いほど鋭く、時間をかけるほど穏やかに聴こえます。息の流れを急に止めると鋭く、少しずつ減らすと穏やかになります。</p></div></div></div></details>
   <details><summary>図の見方</summary><div class="in"><ul class="dots">
           <li>中央の点線<span class="dash"></span>は「普通」であり「ニュートラル」です。正しい発声フォームで何も足さず、何も引かずに歌った、その人の素の声のことです。まずは全ての要素をここで歌えるようにして、そこから表現の幅を少しずつ広げていきましょう。</li>
           <li>形が大きいほど声のエネルギーが外へ向かっていることを表し、小さいほど内へ向かっていることを表します。</li>
@@ -7141,11 +7288,12 @@ document.querySelector('.pages').addEventListener('click',e=>{ const a=e.target.
 
 <!-- ② 感情の足し算 -->
 <section class="view" id="v2">
-  <div class="keys" id="keypad"></div>
-  <div class="ex"><span>例</span><button class="pb" data-preset="kando">感動</button><button class="pb" data-preset="free">自由</button><button class="pb" data-preset="kessen">決戦</button><button class="pb" data-preset="chinkon">鎮魂</button><button class="pb" data-preset="heartbreak">失恋</button><button class="pb" data-preset="grad">卒業式</button></div>
-  <div class="two st1"><div class="stk" id="blendRadar"></div><div class="side" id="blendSide"></div></div>
+  <div class="pick"><div class="keys" id="keypad"></div>
+  <div class="ex"><span>例</span><button class="pb" data-preset="kando">感動</button><button class="pb" data-preset="free">自由</button><button class="pb" data-preset="kessen">決戦</button><button class="pb" data-preset="chinkon">鎮魂</button><button class="pb" data-preset="heartbreak">失恋</button><button class="pb" data-preset="grad">卒業式</button></div></div>
+  <h2 class="band selb" id="selRow"></h2>
+  <div class="one" id="blBody"><div class="stk" id="blendRadar"></div><div id="blendSide"></div></div>
   <div class="folds">
-  <details><summary>感情の足し算とは</summary><div class="in"><p class="tx2">一言では表せない複雑な感情がたくさんあります。これは、いくつかの感情が同時に鳴っている状態といって良いはずです。各カテゴリーから適切な感情を選択すると、それらの平均から生まれる声紋が表示されます。</p><p class="tx2">選んだ感情の声紋を平均してできた金色の声紋が、その複雑な感情の「声の形」です。ですが、これはあくまでも出発点にすぎません。曲や場面に応じて、ここから微調整していきましょう。<br>ちなみに、10の分類全ての感情を選ぶと、声紋はほぼ「普通」に重なります。どの感情へも同じくらいの距離で向かえる場所、それがニュートラルです。ニュートラルを土台にしてこそ、表現の幅を広げることができます。</p></div></details>
+  <details><summary>感情の足し算とは</summary><div class="in"><p class="tx2" id="tasu">一言では表せない複雑な感情がたくさんあります。これは、いくつかの感情が同時に鳴っている状態といって良いはずです。各カテゴリーから適切な感情を選択すると、それらの平均から生まれる声紋が表示されます。</p><p class="tx2">選んだ感情の声紋を平均してできた金色の声紋が、その複雑な感情の「声の形」です。ですが、これはあくまでも出発点にすぎません。曲や場面に応じて、ここから微調整していきましょう。<br>ちなみに、10の分類全ての感情を選ぶと、声紋はほぼ「普通」に重なります。どの感情へも同じくらいの距離で向かえる場所、それがニュートラルです。ニュートラルを土台にしてこそ、表現の幅を広げることができます。</p></div></details>
   <details><summary>図の見方</summary><div class="in"><ul class="dots">
           <li>中央の点線<span class="dash"></span>は「普通」であり「ニュートラル」です。正しい発声フォームで何も足さず、何も引かずに歌った、その人の素の声のことです。まずは全ての要素をここで歌えるようにして、そこから表現の幅を少しずつ広げていきましょう。</li>
           <li>形が大きいほど声のエネルギーが外へ向かっていることを表し、小さいほど内へ向かっていることを表します。</li>
@@ -7157,51 +7305,45 @@ document.querySelector('.pages').addEventListener('click',e=>{ const a=e.target.
 
 <!-- ③ 認知ズレの正体 -->
 <section class="view" id="v3">
-  <p class="tx">聴き手は聴こえた声の物理的な特徴を、これまで聞いてきた声の経験と照らし合わせて歌い手の気持ちを読み取ります。ところが、歌い手が伝えたい感情と、聴き手が受け取る感情は、<b>2か所でズレる</b>ことがあります。</p>
-  <div class="route"><p>歌い手が<br>伝えたい<br>感情</p><button class="rt on" data-chap="ukkari"><small>歌い手の中で起きる</small>うっかり<wbr>ズレ</button><p>実際に<br>発生した<br>音の情報</p><button class="rt" data-chap="sokkuri"><small>聴き手の中で起きる</small>そっくり<wbr>ズレ</button><p>聴き手が<br>受け取る<br>感情</p></div>
-
+  <div class="kinds"><button class="kd on" data-chap="ukkari" aria-pressed="true"><b>うっかりズレ</b><small>クセで表現が変わってしまう</small></button><button class="kd" data-chap="sokkuri" aria-pressed="false"><b>そっくりズレ</b><small>別の感情に聴こえてしまう</small></button></div>
   <div class="chap" id="chap-ukkari">
-    <h2 class="band">うっかりズレ<small>歌い手の中で起きるズレ</small></h2>
-    <p class="tx">自分では楽譜どおりに歌っているつもりでも、歌い手自身の歌いやすさの都合で声紋を勝手に大きくしてしまう<b class="red">うっかり乱暴</b>や、勝手に小さくしてしまう<b class="gry">うっかり貧弱</b>が起きています。伝えたい感情を選んで、図の中のクセを選択して確認しましょう。</p>
-    <div class="box" id="gapBox">
-      <p class="sub">伝えたい感情</p>
-      <div class="keys" id="gapEmo"></div>
-      <div class="two top wide">
-        <div class="side"><p class="sub">クセ<small>1つの要素につき、どちらか1つ</small></p>
-          <p class="note"><span class="tag">うっかり乱暴</span> 声紋を外側へ動かすクセ<br><span class="tag h">うっかり貧弱</span> 声紋を内側へ動かすクセ</p>
-          <div id="gapRadar"></div>
-          <div class="lg"><span><i></i>伝えたい感情の声紋</span><span><i class="d"></i>客席に届いている声紋</span></div>
-          <div style="text-align:center"><button class="pb" id="gapReset">クセを全部外す</button></div></div>
-        <div class="side" id="gapResult" style="align-content:start" aria-live="polite"></div>
-      </div>
-    </div>
-    <p class="tx2">うっかりは、6つの要素の全てに潜んでいます。一つひとつは小さな都合でも重なると、歌詞とは違う感情が客席に届いてしまいます。<br>「大きな声が出ない」のは6つの要素より前の、発声の土台の話です。まずは正しい発声フォームで、身体を鳴らしきることから始めましょう。</p>
+    <div class="keys" id="gapEmo"></div>
+    <h2 class="band selb" id="gapBand"></h2>
+    <div class="gapfig"><div id="gapRadar"></div>
+      <div class="lgd"><span><span class="tag">うっかり乱暴</span>声紋を外側へ動かすクセ</span><span><span class="tag h">うっかり貧弱</span>声紋を内側へ動かすクセ</span><span class="ln"><i></i>伝えたい感情の声紋</span><span class="ln"><i class="d"></i>客席に届いている声紋</span></div></div>
+    <div id="gapResult" aria-live="polite"></div>
+    <button class="mini" id="gapMini" hidden></button>
   </div>
-
   <div class="chap" id="chap-sokkuri" hidden>
-    <h2 class="band">そっくりズレ<small>聴き手の中で起きるズレ</small></h2>
-    <p class="tx">細かいズレが重なると、声は別の感情の声とそっくりになることがあります。聴き手はそれを<b>声の経験データベース</b>と一瞬で照らし合わせて、<b>別の感情の印象</b>を受け取ります。この耳の<b>錯覚</b>によって、歌い手が感情を込めていても<b>誤解</b>や<b>すれ違い</b>が生まれます。</p>
     <div class="chs c5" id="skCases"></div>
-    <div class="box" id="skStage"></div>
+    <h2 class="band" id="skBand"></h2>
+    <div id="skStage"></div>
+  </div>
+  <div class="folds">
+  <details><summary>認知ズレとは</summary><div class="in"><p class="tx2">聴き手は聴こえた声の物理的な特徴を、これまで聞いてきた声の経験と照らし合わせて歌い手の気持ちを読み取ります。ところが、歌い手が伝えたい感情と、聴き手が受け取る感情は、<b>2か所でズレる</b>ことがあります。</p><ol class="flow5"><li>歌い手が伝えたい感情</li><li class="z">うっかりズレ<small>歌い手の中で起きる</small></li><li>実際に発生した音の情報</li><li class="z">そっくりズレ<small>聴き手の中で起きる</small></li><li>聴き手が受け取る感情</li><li class="end">歌い手が伝えたい感情とはズレて客席に伝わってしまう</li></ol></div></details>
+  <details data-of="ukkari"><summary>うっかりズレとは<small class="wide-only">歌い手の中で起きるズレ</small></summary><div class="in"><p class="tx2">自分では楽譜どおりに歌っているつもりでも、歌い手自身の歌いやすさの都合で声紋を勝手に大きくしてしまう<b class="red">うっかり乱暴</b>や、勝手に小さくしてしまう<b class="gry">うっかり貧弱</b>が起きています。伝えたい感情を選んで、図の中のクセを選択して確認しましょう。クセは、1つの要素につき、どちらか1つです。</p><p class="tx2">うっかりは、6つの要素の全てに潜んでいます。一つひとつは小さな都合でも重なると、歌詞とは違う感情が客席に届いてしまいます。<br>「大きな声が出ない」のは6つの要素より前の、発声の土台の話です。まずは正しい発声フォームで、身体を鳴らしきることから始めましょう。</p></div></details>
+  <details data-of="sokkuri" hidden><summary>そっくりズレとは<small class="wide-only">聴き手の中で起きるズレ</small></summary><div class="in"><p class="tx2">細かいズレが重なると、声は別の感情の声とそっくりになることがあります。聴き手はそれを<b>声の経験データベース</b>と一瞬で照らし合わせて、<b>別の感情の印象</b>を受け取ります。この耳の<b>錯覚</b>によって、歌い手が感情を込めていても<b>誤解</b>や<b>すれ違い</b>が生まれます。</p></div></details>
   </div>
 </section>
 <!-- ④ 歌い手の心得 -->
 <section class="view" id="v4">
-  <div class="folds" style="margin-top:0">
-  <details><summary>音取り歌いとレガート歌いの関係</summary><div class="in">
-    <h3 class="hh">音取り歌いになるなッ!!</h3>
-    <p class="tx">一つひとつの音を確かめながら歌うのは、音取りの時だけ。そのクセが残ったままでは、歌になりません。</p>
-    <div class="chs c4" id="otBtn"></div>
-    <div class="two" id="otBody"></div>
-    <h3 class="hh">解決方法はレガートッ!!<small>レガート三大要素</small></h3>
-    <ul class="big3"><li><b>旋律</b>次の音符の高さに向けて、音の変化を切れ目なくつなげる。</li><li><b>音量</b>自分の都合を優先して、後押ししたり減衰させたりしない。</li><li><b>言葉</b>一文字ずつ切らずに、一つの言葉として話すようにつなげる。</li></ul>
-    <p class="tx">レガートこそ<b>聴き心地の良さ</b>の最大のポイントであり、<b>声の良さ</b>を途切れさせずに聴かせ続けられるチャンスです。くっきり歌う表現も、レガートで歌えるからこそ生きてきます。</p>
-  </div></details>
-    <details><summary>うっかり強拍</summary><div class="in"><div class="two top" data-kyo="kyo"></div></div></details>
-    <details><summary>うっかり高音</summary><div class="in"><div class="two top" data-kyo="ko"></div></div></details>
-    <details><summary>自分勝手禁止</summary><div class="in"><h3 class="hh">楽譜を勝手に変えていませんか??</h3><p class="tx2">楽譜どおり、歌詞のニュアンスどおりに歌っているつもりでも、リズムを取りやすく、音程をつかまえやすく、息継ぎに間に合うように、自分の都合で歌っていませんか??</p><p class="sub">全てのクセに共通する原因</p><ul class="dots" style="margin-top:-6px"><li>楽譜の指示を無視する</li><li>リズムや長さを勝手に変える</li><li>自分の歌いやすさを優先する</li></ul><h3 class="hh">なぜ、自分では気づけないのか??</h3><p class="tx2">自分の声は、口から出て<b>空気を通ってくる声（気導音）</b>と、頭の骨を通って<b>内側から直接届く声（骨導音）</b>の2つで聴こえています。骨を通る声は低い成分が強く伝わるので、自分には実際よりも太く、豊かに聴こえます。ところが、客席に届くのは空気を通った声だけです。録音した自分の声に違和感があるのは、このためです。</p><p class="tx2 fix">自分の内側の感覚を信じきらないこと。録音して、外に出た声を聴いて確かめること。</p></div></details>
-    <details><summary>届くのは「つもり」ではなく、音の情報だけ</summary><div class="in"><p class="tx">聴き手は歌い手の「つもり」ではなく、届いた音の情報だけで感情を受け取ります。正しい発声フォームと正確な音程は、表現の土台であると同時に、聴き手が安心して受け取れる<b>聴き心地の良さ</b>そのものです。細かい特徴まで、録音して確かめましょう。</p></div></details>
-    <details><summary>心は「込める」ものではなく、「使う」もの</summary><div class="in heart"><p class="tx2">心を「込めて」歌おうとすると、その思いとは裏腹の結果になることがよくあります。表現したい気持ちや感情が高ぶると、無意識のうちにアゴや首や喉に余計な力が入り、息や声が乱れて音の情報まで変わってしまいます。これは、うっかりズレやそっくりズレの原因そのものです。</p><p class="tx2">AIシンガーには心がありません。しかし、上手な歌い手の音の情報を学んで再現することによって、聴き手の心を揺さぶってくることがあります。つまり、聴き手の心を動かしているのは歌い手の心そのものではなく、音の情報が引き起こす認知の働きが大きいためだと考えられます。ただし、AIが学んだのは人間の歌い手が心を使って作り上げた音の情報です。なので、心がいらないのではなく、<b>心の使い方を考えるべき</b>なのです。</p><div class="three"><div><b>歌う前</b><p class="tx2">歌詞と楽譜を読み解き、表現や感情をどんな音の情報で届けるかを決める。正確に演奏できるよう反復練習を重ねる。</p></div><div><b>歌っている最中</b><p class="tx2">心は落ち着かせたまま、正しい発声フォームを維持しつつ丁寧に歌う。決めた音の情報を正確に歌うことに集中する。</p></div><div><b>歌った後</b><p class="tx2">録音を聴いて、伝えたい感情が再現されているかを確かめる。聴き手がどのように感じたかを確認してズレを修正する。</p></div></div><p class="quote"><b>表現や感情は、</b><b>正確な演奏から</b><b>にじみ出てくるものである。</b><span>作曲家　小林秀雄</span></p></div></details>
+  <div class="kinds k6" id="kkBtn"></div>
+  <h2 class="band" id="kkBand"></h2>
+  <div id="kkBody">
+  <div class="tp" hidden><p class="tx">一つひとつの音を確かめながら歌うのは、音取りの時だけ。そのクセが残ったままでは、歌になりません。レガートこそ<b>聴き心地の良さ</b>の最大のポイントで、くっきり歌う表現も、レガートで歌えるからこそ生きてきます。</p><div class="chs c4" id="otBtn"></div><div id="otBody"></div>
+    <div class="toku why" id="leg3" style="--g:#22a9dc;--gp:#22bdf0"><h3>解決方法は<br>レガートッ!!<small>レガート三大要素</small></h3><div class="tk"><div><span class="nm">旋律</span><p>次の音符の高さに向けて、音の変化を切れ目なくつなげる。</p></div><div><span class="nm">音量</span><p>自分の都合を優先して、後押ししたり減衰させたりしない。</p></div><div><span class="nm">言葉</span><p>一文字ずつ切らずに、一つの言葉として話すようにつなげる。</p></div></div></div></div>
+  <div class="tp" hidden data-kyo="kyo"></div>
+  <div class="tp" hidden data-kyo="ko"></div>
+  <div class="tp" hidden><p class="tx">楽譜どおり、歌詞のニュアンスどおりに歌っているつもりでも、リズムを取りやすく、音程をつかまえやすく、息継ぎに間に合うように、自分の都合で歌っていませんか??</p>
+    <div class="tsu jb"><div class="hd"><span><u>楽譜に</u><u>あること</u></span><i></i><span>自分の都合</span><i></i><span><u>客席への</u><u>聴こえ方</u></span></div><div style="animation-delay:0.15s"><span><b>長く伸ばす音</b></span><i>→</i><span>息継ぎに間に合わせたくて、早く切る</span><i>→</i><span class="red"><b>雑で、投げやりな歌</b></span></div><div style="animation-delay:0.27s"><span><b>休符</b></span><i>→</i><span>次の入りが不安で、待ちきれずに入る</span><i>→</i><span class="red"><b>落ち着きの無い歌</b></span></div><div style="animation-delay:0.39s"><span><b>細かいリズム</b></span><i>→</i><span>歌いやすい形に、丸めてしまう</span><i>→</i><span class="red"><b>曲の個性が消えた歌</b></span></div><div style="animation-delay:0.51s"><span><b>離れた高さの音</b></span><i>→</i><span>音をつかまえようと、下からずり上げる</span><i>→</i><span class="red"><b>だらしない歌</b></span></div><div style="animation-delay:0.63s"><span><b>弱く歌う指示</b></span><i>→</i><span>自信が無くて、息の流れまで弱くなる</span><i>→</i><span class="red"><b>気持ちが届かない歌</b></span></div></div>
+    <div class="toku why bad3" style="--g:#d93d17;--gp:#f7b9a6"><h3>全てのクセに<br>共通する原因</h3><div class="tk"><div><p>楽譜の指示を無視する</p></div><div><p>リズムや長さを勝手に変える</p></div><div><p>自分の歌いやすさを優先する</p></div></div></div>
+    <h3 class="sub">なぜ、自分では気づけないのか??</h3><div class="two top"><div class="hc"><span class="nm">自分に聴こえる声</span><p class="tx">口から出て<b>空気を通ってくる声（気導音）</b>と、頭の骨を通って<b>内側から直接届く声（骨導音）</b>の2つが混ざっています。骨を通る声は低い成分が強く伝わるので、自分には実際よりも太く、豊かに聴こえます。</p></div><div class="hc"><span class="nm r">客席に届く声</span><p class="tx"><b>空気を通った声だけ</b>です。録音した自分の声に違和感があるのは、このためです。自分では楽譜どおりに歌えているつもりでも、客席にはクセがそのまま届いています。</p></div></div><div class="toku res fx1" style="--g:#22a9dc;--gp:#22bdf0"><h3>防ぐには</h3><p class="tx">自分の内側の感覚を信じきらないこと。楽譜を見ながら録音を聴いて、外に出た声が楽譜どおりになっているかを確かめること。</p></div></div>
+  <div class="tp" hidden><p class="tx">聴き手には、歌い手の心の中は見えません。届いた<b>音の情報だけ</b>を手がかりに、感情を受け取ります。どんなに強く思っていても、音が変われば別の感情として届いてしまいます。</p>
+    <div class="tsu" id="tsuBody"></div>
+    <div class="toku why" style="--g:#22a9dc;--gp:#22bdf0"><h3>録音して<br>確かめよう</h3><div class="tk t4"><div><span class="nm">表現の土台</span><p>正しい発声フォームと、正確な音程で歌えているかを確かめる。</p></div><div><span class="nm">6つの要素</span><p>①の声紋図鑑を見ながら、伝えたい感情の形で歌えているかを確かめる。</p></div><div><span class="nm">自分のクセ</span><p>③のうっかり乱暴や、うっかり貧弱がまじっていないかを確かめる。</p></div><div><span class="nm">細かい特徴</span><p>ギザギザ、しぼみ、震えなど、③のそっくりズレが無いかを確かめる。</p></div></div></div>
+    </div>
+  <div class="tp heart" hidden><div class="pns" id="hrt"></div><div class="two top"><div class="hc"><span class="nm r">心を「込める」が暴走すると</span><p class="tx">歌詞の内容を伝えたい気持ちが高ぶりすぎると、アゴや首や喉に余計な力が入ります。すると発声が乱れて、音の情報や伝わる感情までもが変わってしまいます。これが、うっかりズレやそっくりズレの原因です。</p></div><div class="hc"><span class="nm">心が無いAIシンガー</span><p class="tx">AIシンガーの歌が聴き手の心を揺さぶることがあります。それは、人間が心を使って作り上げた歌の情報を、AIが膨大な量を学んで再現しているからです。だからこそ、逆にAIから学ぶことが上達の近道になります。</p></div></div>
+    <div class="toku why" style="--g:#22a9dc;--gp:#22bdf0"><h3>心の使い方</h3><div class="tk"><div><span class="nm">歌う前</span><p>歌詞と楽譜を読み解き、どんな音の情報で届けるかを決めて、反復練習を重ねる。</p></div><div><span class="nm">歌っている最中</span><p>心は落ち着かせたまま、正しい発声フォームで、決めた音の情報を丁寧に歌う。</p></div><div><span class="nm">歌った後</span><p>録音と聴き手の感想から、伝えたい感情が届いたかを確かめ、ズレを修正する。</p></div></div></div><p class="quote"><b>表現や感情は、</b><b>正確な演奏から</b><b>にじみ出てくるものである。</b><span>作曲家　小林秀雄</span></p></div>
   </div>
 </section>
 </main>
@@ -7299,38 +7441,38 @@ const HAB=[
 const SK=[
   {a:"動",b:"剛",why:"振動のそろい方",kind:"rough",
    xl:"時間 →",yl:"声の波（空気の揺れ）",
-   good:"一回一回の波の形がそろっている",bad:"波の形がそろわず、ギザギザに乱れる",
-   what:"力強く歌おうとして声量を上げた時、声帯に少しでも押しつける力が加わると、声帯の一回一回の振動の長さと大きさがわずかにそろわなくなります。声紋は力強さのままでも、声の波がギザギザに乱れ、声がざらつきます。",
+   good:"一回一回の波の形が、全部そろっている",bad:"波の形がそろわずに、ギザギザに乱れる",
+   what:"声量を上げようとして声帯に少しでも押しつける力が加わると、一回一回の振動がそろわなくなります。声紋は力強さのままでも、声の波が乱れて、声がざらつきます。",
    ear:"聴き手は日常の中で、ざらついた声を怒鳴り声や叫び声として経験しています。こうした声は危険の合図として受け取られやすく、力強さではなく怒りとして届きます。",
-   fix:"声帯を押しつけず、正しい発声フォームのまま声量を増やすこと。怒りを歌う時も同じです。怒鳴ったり叫んだりしたら負けです。"},
+   fix:"声帯を押しつけず、正しい発声フォームのまま声量を増やすこと。怒りを歌う時も同じで、力で押す必要はありません。怒鳴ったり叫んだりしたら負けです。"},
   {a:"柔",b:"陰",why:"伸ばしている間の音量の動き",kind:"sag",
    xl:"時間 →（出だし → 伸ばし → 終わり）",yl:"音量",
    good:"伸ばしている間も、音量が保たれている",bad:"伸ばしている間に、音量がしぼんでいく",
-   what:"優しく歌おうとして長く伸ばす音で息の流れがゆるむと、伸ばしている間に音量が少しずつ下がっていきます。始まりと終わりは正しくても、音の途中がしぼんでいきます。歌い手は、音を保っているつもりのことがほとんどです。",
-   ear:"聴き手は伸ばしながら音量がしぼんでいく声を、ため息や嘆きの声として経験しています。そのため、優しさではなく悲しみとして受け取ります。",
-   fix:"柔は、力を抜いた声ではありません。伸ばしている間も息の流れを保ち、楽譜が求める音量を最後まで保つこと。強さがなければ、優しさは表現できません。"},
+   what:"優しく歌おうとして息の流れがゆるむと、伸ばしている間に音量が少しずつ下がり、音の途中がしぼんでいきます。歌い手は、保っているつもりのことがほとんどです。",
+   ear:"聴き手は伸ばしながら音量が少しずつしぼんでいく声を、ため息や嘆きの声として経験しています。そのため、優しさではなく悲しみとして受け取ってしまいます。",
+   fix:"柔は、力を抜いた声ではありません。伸ばしている間も息の流れを保ち、楽譜が求める音量を最後までしっかり保つこと。強さがなければ、優しさは表現できません。"},
   {a:"天",b:"緩",why:"声の芯の抜け方",kind:"breath",
    xl:"時間 →",yl:"声の波（空気の揺れ）",
-   good:"息がまざっていても、声の芯がしっかり残っている",bad:"声の芯が抜けて、息の雑音だけが目立つ",
-   what:"息をまぜること自体は、表現として使える方法です。ところが透明感を出そうとして身体の支えまでゆるめると、声帯の振動そのものが小さくなります。声の芯が抜けて、息の「サー」という雑音だけが目立つ声になります。",
-   ear:"聴き手は芯が抜けて息の雑音ばかりが聴こえる声を、ため息や気の抜けた声として経験しています。そのため、透明感ではなく無気力として受け取ります。",
-   fix:"天の声紋はまざる息がほとんどない、張りのある声です。透明感は息の多さではなく、とても明るい音色と切れ目のないつながりで作ること。息をまぜる時ほど身体の支えを保ち、声の芯を残すこと。"},
+   good:"息がまざっても、声の芯はしっかり残る",bad:"声の芯が抜けて、息の雑音だけが目立つ",
+   what:"息をまぜることは表現の一つです。ところが透明感を出そうとして身体の支えまでゆるめると、声の芯が抜けて、息の「サー」という雑音だけが目立つ声になります。",
+   ear:"聴き手は芯が抜けて息の雑音ばかりが聴こえる声を、ため息や気の抜けた声として経験しています。そのため、透明感ではなく無気力として受け取ってしまいます。",
+   fix:"天の声紋は、まざる息がほとんどない張りのある声です。透明感は息の多さではなく、明るい音色と切れ目のないつながりで作り、身体の支えと声の芯を保つこと。"},
   {a:"陽",b:"緊",why:"制御できない震え",kind:"shake",
    xl:"時間 →",yl:"音の高さの揺れ",
-   good:"正しく制御されたヴィブラート（規則正しく、ゆったり揺れる）",bad:"自分では止められない、細かく不規則な震え",
-   what:"喜びで気持ちが高ぶって喉やアゴのまわりに余計な力が入ると、伸ばしている音が細かく、速く、不規則に震えだします。ヴィブラートとは別物の、自分では止められない痙攣のような震えです。",
-   ear:"聴き手は細かく震える声を、怯えている人や苦しんでいる人の声として経験しています。そのため、喜びではなく苦しみとして受け取ります。",
+   good:"規則正しくゆったり揺れるヴィブラート",bad:"制御ができない、細かくて不規則な震え",
+   what:"喜びで気持ちが高ぶって喉やアゴに余計な力が入ると、伸ばしている音が細かく不規則に震えだします。ヴィブラートとは別物の、自分では止められない震えです。",
+   ear:"聴き手は細かく不規則に震える声を、怯えている人や苦しんでいる人の声として経験しています。そのため、喜びではなく苦しみとして受け取ってしまいます。",
    fix:"余計な力を抜き、正しい発声フォームのまま音を保つこと。正しく制御されたヴィブラートは、表現として使えます。自分で止められない震えは、表現ではありません。"},
   {a:"地",b:"静",why:"口調の起伏の幅",kind:"accent",
    xl:"言葉の流れ →（山の一つひとつが、一つの音）",yl:"言葉ごとの音量と強さ",
-   good:"大切な言葉ほど大きく、起伏がハッキリしている",bad:"どの言葉も同じくらいで、起伏が小さく平ら",
-   what:"気楽に語りかけようとしてふだんの話し声のような口調で歌うと、言葉ごとの音量や強さの起伏が小さくなります。一つひとつの音は正しくても、フレーズ全体が平らになります。",
+   good:"大切な言葉ほど大きく、起伏がハッキリ",bad:"どの言葉も同じくらいで、起伏が小さい",
+   what:"気楽に語りかけようとしてふだんの話し声のような口調で歌うと、言葉ごとの起伏が小さくなります。一つひとつの音は正しくても、フレーズ全体が平らになります。",
    ear:"聴き手は起伏の小さい平らな口調を、相手に遠慮しながら話す人やひとりごとをつぶやく人の声として経験しています。そのため、親しみではなく遠慮として受け取ります。",
    fix:"語りかける口調でも大切な言葉はハッキリ立て、舞台で通用する大きさの起伏をつけること。まず歌詞を大げさなくらいの抑揚で朗読してから、歌に移しましょう。"},
 ];
 const KYO={
-  kyo:{title:"うっかり強拍",
-    paras:["4分の4拍子には、<b>1拍目＝大、2拍目＝小、3拍目＝中、4拍目＝小</b>という、拍ごとの重さの決まりごとがあります。1拍目では和音が変わることも多く、音楽のエネルギーが自然に集まります。",
+  kyo:{title:"うっかり強拍",hd:["拍には重さがある","言葉には抑揚がある"],
+    paras:["4分の4拍子には、<b>1拍目＝大、2拍目＝小、3拍目＝中、4拍目＝小</b>という、拍ごとの重さの決まりごとがあります。1拍目では和音が変わることも多く、音楽のエネルギーが自然に集まります。2拍目と4拍目に重さを置く音楽（ロックやジャズなど）でも、考え方は同じです。",
       "ところが、言葉には言葉自身の抑揚があります。話す時の「ありがとう」は「あり」で高くなり、「がとう」はなだらかに下がっていきます。3拍目の「あ」、4拍目の「り」から次の小節に入ると、1拍目に「が」が来ます。ここでうっかり1拍目を大きく歌うと「が」だけが爆音になり、言葉が不自然な形で届きます。"],
     fix:"拍の重さより、言葉の抑揚を優先すること。1拍目に大切でない音が来る時ほど、拍の重さに引っ張られないこと。",
     sm:"2拍目と4拍目に重さを置く音楽（ロックやジャズなど）でも同じです。どの拍の重さにも、言葉を引っ張らせないようにしましょう。",
@@ -7338,8 +7480,8 @@ const KYO={
     beats:[["3拍目",3],["4拍目",4],["1拍目",5],["2拍目",6],["3拍目",7],["4拍目",8]],
     good:[.55,.75,.62,.5,.42],bad:[.5,.55,.97,.5,.42],
     gl:"「あり」で山を作り、「がとう」はなだらかに下がる",bl:"1拍目の「が」だけが爆音になる"},
-  ko:{title:"うっかり高音",
-    paras:["旋律が高くなるほど声帯は引き伸ばされ、声帯の下の息の圧力も高くなります。そのため、高い音では音量も自然に大きくなりがちです。",
+  ko:{title:"うっかり高音",hd:["高い音は大きくなりやすい","言葉と旋律は別のもの"],
+    paras:["旋律が高くなるほど声帯は引き伸ばされ、声帯の下の息の圧力も高くなります。そのため、高い音では音量も自然に大きくなりがちです。高い音は、楽譜に大きく書かれていなくても目立ちます。",
       "ところが言葉の抑揚と旋律の高低は、いつも同じとは限りません。たとえば「ありがとう」の旋律が語尾の「おー」で一番高くなる時、うっかり高さにつられて大きく歌うと語尾だけが爆音になり、言葉が不自然な形で届きます。"],
     fix:"旋律の高さより、言葉の抑揚を優先すること。高い音でも正しい発声フォームと正しい発音を保ち、楽譜と歌詞が求める音量で歌うこと。",
     sm:"高い音は、楽譜に大きく書かれていなくても目立ちます。目立つからこそ、大きくしすぎないように注意しましょう。",
@@ -7379,14 +7521,17 @@ function radar(draw,series,inBox){
   return {svg:`<div class="rd"${S?'':` style="max-width:${W}px"`}><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="6つの要素の六角形の図">${g}</svg></div>`,tb};}
 
 // ===== ① 声紋図鑑 =====
-let axI=0;
+let axI=null,axSig=null;
 function renderAtlas(){
-  $('axBtn').innerHTML=AXES.map((a,i)=>`<button class="ch${i===axI?' on':''}" data-i="${i}" aria-pressed="${i===axI}">${a.axis}</button>`).join('');
+  $('axBtn').innerHTML=AXES.map((a,i)=>`<button class="ch${i===axI?' on':''}" data-i="${i}" aria-pressed="${i===axI}" aria-label="${a.axis}"><span class="pr">${a.poles.map(k=>em(k,i===axI?'s on':'s off')).join('')}</span></button>`).join('');
+  $('axBand').classList.toggle('none',axI===null);$('axBody').classList.toggle('go',axI!==axSig);axSig=axI;
+  if(axI===null){$('axBand').innerHTML='感情を選んで、声の6つの要素を見てみよう。';$('axBody').innerHTML=`<div class="stk">${radar(()=>'',[]).svg}</div>`;return;}
   const x=AXES[axI],[a,b]=x.poles.map(k=>byKey[k]), m=x.desc.match(/。([^。]+の対比)です。/);
-  const r=radar(o=>shape(o,a.vals,a)+shape(o,b.vals,b,{u:1}),[{c:a,ph:a.ph,k:a.key},{c:b,ph:b.ph,k:b.key}]);
+  const r=radar(o=>[shape(o,a.vals,a),shape(o,b.vals,b,{u:1})].map((g,i)=>`<g class="gr" style="transform-origin:${o.x}px ${o.y}px;animation-delay:${i*.35}s">${g}</g>`).join(''),[{c:a,ph:a.ph,k:a.key},{c:b,ph:b.ph,k:b.key}]);
   const pole=e=>`<div class="pole" style="${cv(e)}">${em(e.key,'b on')}<ul class="ws">${e.vocab.map(w=>`<li>${w}</li>`).join('')}</ul></div>`;
-  $('axBody').innerHTML=`<div class="stk">${r.svg}</div><div class="side"><h2 class="band">${x.axis}<small>${m[1]}</small></h2><div class="side poles"><p class="tx">${x.desc.replace(m[0],'。')}</p>${r.tb?`<div>${r.tb}</div>`:''}${pole(a)}${pole(b)}</div></div>`;}
-$('axBtn').addEventListener('click',e=>{const b=e.target.closest('button');if(b){axI=+b.dataset.i;renderAtlas();}});
+  $('axBand').innerHTML=`${x.axis}<small>${m[1]}</small>`;
+  $('axBody').innerHTML=`<div class="stk">${r.svg}</div>${r.tb?`<div>${r.tb}</div>`:''}<div class="duo">${pole(a)}${pole(b)}</div><p class="tx ct">${x.desc.replace(m[0],'。').replace(/[^。]+。/g,'<span>$&</span>')}</p>`;}
+$('axBtn').addEventListener('click',e=>{const b=e.target.closest('button');if(b){const i=+b.dataset.i;axI=axI===i?null:i;renderAtlas();}});
 
 // ===== 感情の丸を押すと出る、言葉の一覧 =====
 const drop=(e,on)=>`<div class="drop">${e.vocab.map(w=>`<button class="dw${on(w)?' on':''}" data-w="${w}" data-k="${e.key}">${w}</button>`).join('')}</div>`;
@@ -7397,18 +7542,26 @@ function place(box){const d=box.querySelector('.drop');if(!d)return;d.style.left
 let selected=[],openKey=null;
 function commentHTML(b){const it=b.map((v,i)=>({i,v,d:Math.abs(v-50)})).filter(x=>x.d>=10).sort((x,y)=>y.d-x.d).slice(0,3);
   return it.length?`<dl class="ft">${it.map(x=>`<dt>${PARAM[x.i]}</dt><dd>${phrase(x.i,x.v)}</dd>`).join('')}</dl>`:'<p class="tx">どの要素も普通に近い声。</p>';}
+const POLE=[['硬い','柔らかい'],['明るい','暗い'],['少ない','多い'],['鋭い','穏やか'],['くっきり','なめらか'],['鋭い','穏やか']];
+const gauge=(i,v)=>{const x=100-v;return `<span class="gg" aria-hidden="true"><i style="left:${Math.min(50,x)}%;width:${Math.abs(x-50)}%;transform-origin:${x<50?'right':'left'}"></i><b style="left:${x}%"></b></span>`;};
+const tokuHTML=b=>{const it=b.map((v,i)=>({i,v,d:Math.abs(v-50)})).filter(x=>x.d>=10).sort((x,y)=>y.d-x.d).slice(0,3);
+  return it.length?`<div class="tk">${it.map(({i,v})=>`<div><span class="nm">${PARAM[i]}</span><p>${phrase(i,v)}</p>${gauge(i,v)}<span class="po"><span>${POLE[i][0]}</span><span>${POLE[i][1]}</span></span></div>`).join('')}</div>`:commentHTML(b);};
+let blSig='';
 function renderBlend(){
-  $('keypad').innerHTML=EMO.map(e=>`<div class="cell" style="${cv(e)}"><button class="em${selected.some(s=>s.k===e.key)?' on':''}" data-key="${e.key}" aria-expanded="${openKey===e.key}">${e.key}</button>${openKey===e.key?drop(e,w=>selected.some(s=>s.w===w&&s.k===e.key)):''}</div>`).join('')+'<div class="cell w"><button class="pb clr" data-clear>クリア</button></div>';
+  $('keypad').innerHTML=EMO.map(e=>`<div class="cell" style="${cv(e)}"><button class="em${selected.some(s=>s.k===e.key)?' on':''}" data-key="${e.key}" aria-expanded="${openKey===e.key}">${e.key}</button>${openKey===e.key?drop(e,w=>selected.some(s=>s.w===w&&s.k===e.key)):''}</div>`).join('');
   place($('keypad'));
-  const b=computeBlend(selected), ks=[...new Set(selected.map(s=>s.k))], c=ks.length===1?byKey[ks[0]]:GOLD;
-  const r=radar(o=>ks.length===1?shape(o,b,c,{w:2.4,dot:4}):b?shape(o,b,GOLD,{f:.5,w:0,dot:0})+ks.map(k=>shape(o,byKey[k].vals,byKey[k],{f:0,w:1.8,dot:0})).join('')+shape(o,b,GOLD,{f:0,w:3.2,dot:4.2,dc:'#222'}):'',b?[{c,ph:b.map((v,i)=>phrase(i,v))}]:[]);
-  $('blendRadar').innerHTML=r.svg;
-  $('blendSide').innerHTML=`<p class="sub">選択した感情</p><div class="sel">${selected.length?selected.map((s,i)=>`<button style="${cv(byKey[s.k])}" data-rm="${i}" aria-label="${s.w}を外す">${s.w}<i>×</i></button>`).join(''):'<span class="faint">感情をひとつ以上選んでください。</span>'}</div>${b?`<h2 class="band">この声の特徴</h2>${r.tb||commentHTML(b)}`:''}`;if(b&&r.tb)[...$('blendSide').querySelectorAll('.pt tr')].forEach((t,i)=>{if(b.map((v,j)=>({j,d:Math.abs(v-50)})).filter(x=>x.d>=10).sort((x,y)=>y.d-x.d).slice(0,3).some(x=>x.j===i))t.lastElementChild.classList.add('hi');});}
+  const ks=[...new Set(selected.map(s=>s.k))], zen=ks.length===EMO.length, b=zen?new Array(N).fill(50):computeBlend(selected), c=ks.length===1?byKey[ks[0]]:GOLD;
+  const r=radar(o=>ks.length===1?`<g class="gr" style="transform-origin:${o.x}px ${o.y}px">${shape(o,b,c,{w:3,dot:4.4})}</g>`:b?`<g class="parts">${ks.map(k=>shape(o,byKey[k].vals,byKey[k],{f:0,w:2.2,dot:0})).join('')}</g><g class="sum" style="transform-origin:${o.x}px ${o.y}px"><polygon points="${str(pts(o,b))}" fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round"/>${shape(o,b,GOLD,{f:.72,w:4.5,dot:5,dc:'#222'})}</g>`:'',b?[{c,ph:b.map((v,i)=>phrase(i,v))}]:[]);
+  let gi=0;const sg=selected.map(s=>s.k+s.w).join();$('blendRadar').classList.toggle('go',sg!==blSig);blSig=sg;$('blendRadar').innerHTML=r.svg;
+  document.querySelectorAll('[data-preset]').forEach(p=>{const q=PRESETS[p.dataset.preset];p.classList.toggle('on',q.length===selected.length&&q.every(([w,k])=>selected.some(s=>s.w===w&&s.k===k)));});
+  $('selRow').classList.toggle('none',!b);
+  $('selRow').innerHTML=b?`<span class="lb">選択した感情</span><span class="sel">${selected.map((s,i)=>`<button style="${cv(byKey[s.k])}" data-rm="${i}" aria-label="${s.w}を外す">${s.w}<i>×</i></button>`).join('')}<button class="pb" data-clear>クリア</button></span>`:'感情を選んで、感情の足し算をしてみよう。';
+  $('blendSide').innerHTML=b?`<div class="toku" style="--g:${c.ln};--gp:${c.pig}"><h3>この声の特徴</h3>${zen?'<p class="tx zen">どの要素も普通の声。</p>':''}${r.tb?r.tb.replace(/<\/tr>/g,()=>`<td class="g">${gauge(gi,b[gi++])}</td></tr>`):zen?'':tokuHTML(b)}</div>`:'';if(b&&r.tb)[...$('blendSide').querySelectorAll('.pt tr')].forEach((t,i)=>{if(b.map((v,j)=>({j,d:Math.abs(v-50)})).filter(x=>x.d>=10).sort((x,y)=>y.d-x.d).slice(0,3).some(x=>x.j===i))t.children[1].classList.add('hi');});}
 $('keypad').addEventListener('click',ev=>{const t=ev.target.closest('button');if(!t)return;
   if(t.dataset.key)openKey=openKey===t.dataset.key?null:t.dataset.key;
   else if(t.dataset.w){const{w,k}=t.dataset,i=selected.findIndex(s=>s.w===w&&s.k===k);i>=0?selected.splice(i,1):selected.push({w,k});openKey=null;}
   else{selected=[];openKey=null;}renderBlend();});
-$('blendSide').addEventListener('click',ev=>{const t=ev.target.closest('[data-rm]');if(t){selected.splice(+t.dataset.rm,1);renderBlend();}});
+$('selRow').addEventListener('click',ev=>{if(ev.target.closest('[data-clear]')){selected=[];openKey=null;renderBlend();return;}const t=ev.target.closest('[data-rm]');if(t){selected.splice(+t.dataset.rm,1);renderBlend();}});
 document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>{selected=PRESETS[b.dataset.preset].map(([w,k])=>({w,k}));openKey=null;renderBlend();});
 addEventListener('click',ev=>{if(ev.composedPath().some(n=>n.classList&&n.classList.contains('cell')))return;if(openKey){openKey=null;renderBlend();}if(gOpen){gOpen=null;renderGap();}});
 
@@ -7436,21 +7589,30 @@ function pickWords(e,seed,skip){
 }
 
 const hb=(d,g)=>`<button class="hb ${g}${gSel[d]===g?' on':''}" data-i="${d}" data-g="${g}" aria-pressed="${gSel[d]===g}">${HAB[d][g].t}</button>`;
+let gapO=null,gapPrev=null,gapSig=null,gapRun=0;
+const nowShape=(v,c)=>shape(gapO,v,c,{f:.2,w:3.4,d:1,dot:4});
+// クセを押すと、今の形から次の形へ動く
+function slide(from,to,c){const id=++gapRun,t0=performance.now();if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const f=t=>{if(id!==gapRun)return;const k=Math.min(1,(t-t0)/520),e=1-Math.pow(1-Math.max(0,k),3);$('gapNow').innerHTML=nowShape(to.map((v,i)=>from[i]+(v-from[i])*e),c);if(k<1)requestAnimationFrame(f);};
+  $('gapNow').innerHTML=nowShape(from,c);requestAnimationFrame(f);}
 function radarGap(base,now,near){
-  const S=small(),R=S?98:hexR(164,true),W=Math.round(2*(R*.866+164)),H=2*R+272,o=S?{x:180,y:132,R}:{x:W/2,y:R+136,R};
-  const g=grid(o)+(base?shape(o,base.vals,base,{f:.32,dot:0}):'')+(base&&anyOn()?shape(o,now,near,{f:.1,w:2.6,d:1,dot:3.4}):'');
+  const S=small(),R=S?98:Math.max(86,Math.min(hexR(164),(innerHeight-692)/2)),W=Math.round(2*(R*.866+164)),H=2*R+216,o=S?{x:180,y:132,R}:{x:W/2,y:R+108,R};gapO=o;
+  const g=grid(o)+(base?`<g class="gr" style="transform-origin:${o.x}px ${o.y}px">${shape(o,base.vals,base,{f:.32,dot:0})}</g>`:'')+`<g id="gapNow">${base&&anyOn()?nowShape(now,near):''}</g>`;
   if(S){const t=AT.map((d,i)=>{const[x,y]=xy(o,o.R+9,i);return`<text class="vn" text-anchor="${x>o.x+3?'start':x<o.x-3?'end':'middle'}" x="${x}" y="${i===0?y-2:i===3?y+13:y+5}">${PARAM[d]}</text>`;}).join('');
-    return`<div class="rd"><svg viewBox="0 0 360 266" role="img" aria-label="声紋の六角形">${g}${t}</svg></div><table class="hl">${PARAM.map((p,d)=>`<tr><th>${p}</th><td>${hb(d,'r')}</td><td>${hb(d,'h')}</td></tr>`).join('')}</table>`;}
+    return`<div class="rd"><svg viewBox="0 0 360 266" role="img" aria-label="声紋の六角形">${g}${t}</svg></div>${base?'<table class="hl"><tr><th></th><td><span class="tag">うっかり乱暴</span></td><td><span class="tag h">うっかり貧弱</span></td></tr>'+PARAM.map((p,d)=>`<tr><th>${p}</th><td>${hb(d,'r')}</td><td>${hb(d,'h')}</td></tr>`).join('')+'</table>':''}`;}
   return`<div class="gw" style="max-width:${W}px"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="声紋の六角形">${g}</svg>${AT.map((d,i)=>{const[x,y]=xy(o,o.R+14,i),[c,t]=i===0?['','-50%,-100%']:i===3?['','-50%,0']:i<3?['r','0,-50%']:['l','-100%,-50%'];
-    return`<div class="vl ${c}" style="left:${x/W*100}%;top:${y/H*100}%;transform:translate(${t})"><b>${PARAM[d]}</b>${hb(d,'r')}${hb(d,'h')}</div>`;}).join('')}</div>`;}
+    return`<div class="vl ${c}" style="left:${x/W*100}%;top:${y/H*100}%;transform:translate(${t})"><b>${PARAM[d]}</b>${base?hb(d,'r')+hb(d,'h'):''}</div>`;}).join('')}</div>`;}
 function renderGap(){
-  $('gapEmo').innerHTML=EMO.map(e=>`<div class="cell" style="${cv(e)}"><button class="em${e.key===gEmo?' on':''}" data-key="${e.key}" aria-expanded="${gOpen===e.key}">${e.key}</button><span>${e.key===gEmo?gWord:''}</span>${gOpen===e.key?drop(e,w=>e.key===gEmo&&w===gWord):''}</div>`).join('')+'<div class="cell w"><button class="pb clr" data-clear>クリア</button></div>';
-  place($('gapEmo'));
+  $('gapEmo').innerHTML=EMO.map(e=>`<div class="cell" style="${cv(e)}"><button class="em${e.key===gEmo?' on':''}" data-key="${e.key}" aria-expanded="${gOpen===e.key}">${e.key}</button>${gOpen===e.key?drop(e,w=>e.key===gEmo&&w===gWord):''}</div>`).join('');
+  place($('gapEmo'));$('gapBand').classList.toggle('none',!gEmo);
+  $('gapBand').innerHTML=gEmo?`<span class="lb">伝えたい感情</span><span class="sel"><span class="chip" style="${cv(byKey[gEmo])}">${gWord}</span><button class="pb" data-off ${anyOn()?'':'disabled'}>クセを全部外す</button><button class="pb" data-clear>クリア</button></span>`:'感情を選んで、うっかりズレを見てみよう。';$('gapMini').hidden=!(gEmo&&anyOn());
   const base=gEmo?byKey[gEmo]:null,now=shifted(),rate=base?conveyRate(now,base):100,leak=base&&anyOn()?leaked(now,base):null,shown=!base?null:(!anyOn()||rate>=80?base:leak);
-  $('gapRadar').innerHTML=radarGap(base,now,shown||EMO[0]);
-  const R=$('gapResult'),head='<h2 class="band">客席に届いているのは??</h2>';
+  $('gapRadar').classList.toggle('go',gEmo!==gapSig);if(gEmo!==gapSig)gapPrev=null;gapSig=gEmo;
+  $('gapRadar').innerHTML=radarGap(base,now,shown||EMO[0]);document.querySelector('.lgd').hidden=!base;
+  if(base){const fr=gapPrev||base.vals;if(anyOn()&&fr.join()!==now.join())slide(fr,now,shown);else gapRun++;gapPrev=now;}else gapRun++;
+  const R=$('gapResult'),head='<h3>客席に<br>届いているのは??</h3>';
   const fixes=gSel.map((g,i)=>g?`<li><b><span class="tag ${g}">${g==='r'?'うっかり乱暴':'うっかり貧弱'}</span> ${PARAM[i]}：${HAB[i][g].t}</b>${HAB[i][g].fix}</li>`:'').join('');
-  if(!base){R.innerHTML=`${head}<p class="faint">まず、伝えたい感情を選んでください。</p>`;return;}
+  if(!base){R.innerHTML='';return;}
   const A=`${gEmo}（${gWord}）`,Lk=leak?NAME(leak.key):'';let st='',c='',msg='';
   if(!anyOn())msg='図の中のクセを押すと、客席に届く声がどう変わるかが見えます。';
   else if(rate>=80){st='要注意';c='s1';msg=`まだ${A}どおりに届いてはいますが、声紋はズレ始めているので要注意。`;}
@@ -7458,16 +7620,18 @@ function renderGap(){
   else if(rate>=20){st='失敗';c='s3';msg=`${A}のつもりが、${Lk}として届いています。うっかりの「まぁコレくらいイイか」が、歌を別の感情に変えてしまいました。`;}
   else{st='崩壊';c='s4';msg=`${A}は、もう客席に届いていません。届いているのは${Lk}です。楽譜に書かれた表現とは、別物の歌です。`;}
   const meter=st?`<div class="mt"><div class="h"><span>伝わり度</span><b>${rate}％</b><span class="st ${c}">${st}</span></div><div class="bar"><i style="width:${rate}%;background:${base.ln}"></i><i style="width:${100-rate}%;background:${leak.ln}"></i></div><div class="mk"><span><i style="background:${base.ln}"></i>${A}</span><span><i style="background:${leak.ln}"></i>${Lk}</span></div></div>`:'';
-  R.innerHTML=`${head}<div class="vd">${em(shown.key,'b on')}<div><strong>${shown===base?gWord:WORD[shown.key]}</strong><span class="x">${pickWords(shown,gEmo+gWord+gSel.join(','),shown===base?gWord:null).join('・')}</span></div></div>${meter}<p class="tx">${msg}</p>${fixes?`<ul class="fx">${fixes}</ul>`:''}`;}
+  if(st)$('gapMini').innerHTML=`${em(shown.key,'s on')}<b>${rate}％</b><span class="bar"><i style="width:${rate}%;background:${base.ln}"></i><i style="width:${100-rate}%;background:${leak.ln}"></i></span><span class="st ${c}">${st}</span>`;
+  R.innerHTML=`<div class="toku res" style="--g:${shown.ln};--gp:${shown.pig}">${head}<div class="rs"><div class="vd">${em(shown.key,'b on')}<div><strong>${shown===base?gWord:WORD[shown.key]}</strong><span class="x">${pickWords(shown,gEmo+gWord+gSel.join(','),shown===base?gWord:null).join('・')}</span></div></div>${meter}<p class="tx">${msg}</p></div></div>${fixes?`<ul class="fx">${fixes}</ul>`:''}`;}
 $('gapEmo').addEventListener('click',ev=>{const t=ev.target.closest('button');if(!t)return;
   if(t.dataset.key)gOpen=gOpen===t.dataset.key?null:t.dataset.key;
   else if(t.dataset.w){gEmo=t.dataset.k;gWord=t.dataset.w;gOpen=null;}
-  else{gEmo=gWord=gOpen=null;gSel.fill(null);}renderGap();});
+  renderGap();});
+$('gapBand').addEventListener('click',ev=>{if(ev.target.closest('[data-clear]')){gEmo=gWord=gOpen=null;gSel.fill(null);renderGap();}else if(ev.target.closest('[data-off]')){gSel.fill(null);renderGap();}});
+$('gapMini').onclick=()=>scrollTo({top:$('gapResult').getBoundingClientRect().top+scrollY-document.querySelector('.tabs-fixed').offsetHeight-10,behavior:'smooth'});
 $('gapRadar').addEventListener('click',ev=>{const b=ev.target.closest('.hb');if(!b)return;const i=+b.dataset.i,g=b.dataset.g;gSel[i]=gSel[i]===g?null:g;renderGap();});
-$('gapReset').onclick=()=>{gSel.fill(null);renderGap();};
 
 // ===== そっくりズレ =====
-let skIdx=0;
+let skIdx=null,skSig=null;
 function seeded(n){let h=n>>>0;return()=>{h=(h*1103515245+12345)>>>0;return h/4294967296;};}
 /* 声の波：一周期の形（低い成分＋高い成分） */
 function voiceShape(t,bright=1){const P=Math.PI*2;
@@ -7481,9 +7645,9 @@ function plotSVG(c,A,B,solid,dash,base,extra=""){
   const area=pathFrom(solid)+` L${PX1} ${base} L${PX0} ${base} Z`;
   return `<svg viewBox="0 0 ${PW} ${PH}" role="img">${extra}
     <line x1="${PX0}" y1="${base}" x2="${PX1}" y2="${base}" stroke="#b3c1c8"/>
-    <path d="${area}" fill="${A.pig}" fill-opacity=".14"/>
-    <path d="${pathFrom(solid)}" fill="none" stroke="${A.ln}" stroke-width="2.2" stroke-linejoin="round"/>
-    <path d="${pathFrom(dash)}" fill="none" stroke="${B.ln}" stroke-width="2.2" stroke-dasharray="6 4" stroke-linejoin="round"/>
+    <g class="up" style="transform-origin:0 ${base}px;animation-delay:0.1s"><path d="${area}" fill="${A.pig}" fill-opacity=".14"/>
+    <path d="${pathFrom(solid)}" fill="none" stroke="${A.ln}" stroke-width="2.2" stroke-linejoin="round"/></g>
+    <g class="up" style="transform-origin:0 ${base}px;animation-delay:0.5s"><path d="${pathFrom(dash)}" fill="none" stroke="${B.ln}" stroke-width="2.2" stroke-dasharray="6 4" stroke-linejoin="round"/></g>
     <text class="ax" x="${PX0}" y="${PH-32}">${c.xl}</text>
     <text class="ax" x="${PX1}" y="${PH-8}" text-anchor="end">縦：${c.yl}</text></svg>`;
 }
@@ -7537,79 +7701,92 @@ function waveSVG(c,A,B){
 
 
 function renderSk(){
-  $('skCases').innerHTML=SK.map((c,i)=>`<button class="ch sk${i===skIdx?' on':''}" data-i="${i}" aria-pressed="${i===skIdx}"><span class="pr">${em(c.a,'s')}→${em(c.b,'s')}</span><span class="n">${WORD[c.a]} → ${WORD[c.b]}</span></button>`).join('');
-  const c=SK[skIdx],A=byKey[c.a],B=byKey[c.b],r=radar(o=>shape(o,A.vals,A,{f:.32,dot:0})+shape(o,B.vals,B,{f:.08,w:2.4,d:1,dot:0}),[{c:A,ph:A.ph,k:A.key},{c:B,ph:B.ph,k:B.key}],true);
-  $('skStage').innerHTML=`<h2 class="band"><span class="ttl"><span>${em(c.a,'s')}${WORD[c.a]}のつもりが、</span><span>${em(c.b,'s')}${WORD[c.b]}に聴こえる</span></span><small>原因：${c.why}</small></h2>
-    <div class="two top wide"><div class="side"><p class="sub">本来の2つの声紋</p>${r.svg}<div class="lg"><span><i style="border-color:${A.ln}"></i>伝えたい感情</span><span><i class="d" style="border-color:${B.ln}"></i>聴こえてしまう感情</span></div>${r.tb}</div>
-    <div class="side"><p class="sub">声の細かい特徴<small>聴き手が無意識に聞き分けているもの</small></p><div>${waveSVG(c,A,B)}</div><p class="note">違いを大きくして描いた模式図です。実際に測った値ではありません。</p></div></div>
-    <div class="three"><div><b>何が起きているか</b><p class="tx2">${c.what}</p></div><div><b>聴き手の経験</b><p class="tx2">${c.ear}</p></div><div><b>防ぐには</b><p class="tx2">${c.fix}</p></div></div>`;}
-$('skCases').addEventListener('click',e=>{const b=e.target.closest('button');if(b){skIdx=+b.dataset.i;renderSk();}});
+  $('skCases').innerHTML=SK.map((c,i)=>`<button class="ch${i===skIdx?' on':''}" data-i="${i}" aria-pressed="${i===skIdx}" aria-label="${WORD[c.a]}が${WORD[c.b]}に聴こえる"><span class="pr">${em(c.a,i===skIdx?'s on':'s off')}<span>→</span>${em(c.b,i===skIdx?'s on':'s off')}</span></button>`).join('');
+  $('skBand').classList.toggle('none',skIdx===null);$('skStage').classList.toggle('go',skIdx!==skSig);skSig=skIdx;
+  if(skIdx===null){$('skBand').innerHTML='感情を選んで、そっくりズレを見てみよう。';$('skStage').innerHTML=`<div class="one"><div class="stk">${radar(()=>'',[]).svg}</div></div>`;return;}
+  const c=SK[skIdx],A=byKey[c.a],B=byKey[c.b],r=radar(o=>[shape(o,A.vals,A,{f:.32,dot:0}),shape(o,B.vals,B,{f:.08,w:2.8,d:1,dot:0})].map((g,i)=>`<g class="gr" style="transform-origin:${o.x}px ${o.y}px;animation-delay:${i*.35}s">${g}</g>`).join(''),[{c:A,ph:A.ph,k:A.key},{c:B,ph:B.ph,k:B.key}]);
+  $('skBand').innerHTML=`<span class="ttl"><span>${WORD[c.a]}のつもりが、</span><span>${WORD[c.b]}に聴こえる</span></span><small>原因：${c.why}</small>`;
+  $('skStage').innerHTML=`<div class="two skw"><div class="side"><p class="sub">本来の2つの声紋</p>${r.svg}<div class="lg"><span><i style="border-color:${A.ln}"></i>伝えたい感情</span><span><i class="d" style="border-color:${B.ln}"></i>聴こえてしまう感情</span></div>${r.tb}</div>
+    <div class="side"><p class="sub">声の細かい特徴<small>聴き手が無意識に聞き分けているもの</small></p><div>${waveSVG(c,A,B)}</div></div></div>
+    <div class="toku why" style="--g:${B.ln};--gp:${B.pig}"><div class="tk">${[['何が起きているか',c.what],['聴き手の経験',c.ear],['防ぐには',c.fix]].map(([h,p])=>`<div><span class="nm">${h}</span><p>${p}</p></div>`).join('')}</div></div>`;}
+$('skCases').addEventListener('click',e=>{const b=e.target.closest('button');if(b){const i=+b.dataset.i;skIdx=skIdx===i?null:i;renderSk();}});
 
 // ===== 番外編 =====
-function kyoSVG(o){
-  const W=560,hasMel=!!o.mel,MT=hasMel?66:0,H=250+MT,X0=24,X1=546,TOP=26+MT,BASE=196+MT;
-  const GAP=o.bar!=null?0.7:0,tt=t=>(o.bar!=null&&t>=o.bar)?t+GAP:t;
-  const bx=t=>X0+(tt(t)-o.span[0])/(o.span[1]+GAP-o.span[0])*(X1-X0),h=BASE-TOP,syl=o.syl;
-  const line=v=>{let d="";syl.forEach((s,i)=>{const x0=bx(s[1])+2,x1=bx(s[2]-1e-6)-2,y=BASE-h*v[i];
-      d+=(i?"L":"M")+x0.toFixed(1)+" "+BASE+" L"+(x0+6).toFixed(1)+" "+y.toFixed(1)+" L"+(x1-6).toFixed(1)+" "+y.toFixed(1)+" L"+x1.toFixed(1)+" "+BASE+" ";});return d;};
-  const gc="#0090cf",bc="#d93d17";
-  let g="";
-  if(hasMel){
-    g+=`<text class="ax" x="${X0}" y="20">旋律の高さ</text>`;
-    syl.forEach((s,i)=>{const y=60-40*o.mel[i];
-      g+=`<line x1="${(bx(s[1])+8).toFixed(1)}" y1="${y}" x2="${(bx(s[2])-8).toFixed(1)}" y2="${y}" stroke="#7f8f98" stroke-width="4" stroke-linecap="round"/>`;});
-    g+=`<line x1="${X0}" y1="${MT-2}" x2="${X1}" y2="${MT-2}" stroke="#dbe4e8"/>`;
-  }
-  g+=`<line x1="${X0}" y1="${BASE}" x2="${X1}" y2="${BASE}" stroke="#b3c1c8"/>`;
-  if(o.bar!=null){const xb=X0+(o.bar-o.span[0]+GAP/2)/(o.span[1]+GAP-o.span[0])*(X1-X0);
-    g+=`<rect x="${bx(o.bar)}" y="${TOP-18}" width="${bx(o.bar+1)-bx(o.bar)}" height="${BASE-TOP+18}" fill="rgba(217,61,23,.08)"/>`;
-    g+=`<line x1="${xb}" y1="${TOP-18}" x2="${xb}" y2="${BASE}" stroke="#5d6a71" stroke-width="2.4"/>`;
-    g+=`<text x="${xb-6}" y="${TOP-6}" text-anchor="end" class="ax">小節の区切り</text>`;}
-  g+=`<path d="${line(o.good)} L${X0} ${BASE} Z" fill="${gc}" fill-opacity=".12"/>`;
-  g+=`<path d="${line(o.good)}" fill="none" stroke="${gc}" stroke-width="2.2" stroke-linejoin="round"/>`;
-  g+=`<path d="${line(o.bad)}" fill="none" stroke="${bc}" stroke-width="2.2" stroke-dasharray="6 4" stroke-linejoin="round"/>`;
-  syl.forEach(s=>{g+=`<text x="${((bx(s[1])+bx(s[2]-1e-6))/2).toFixed(1)}" y="${BASE+20}" text-anchor="middle" class="sy">${s[0]}</text>`;});
-  (o.beats||[]).forEach(([t,b])=>{const hi=b===o.bar;
-    g+=`<text x="${(bx(b)+4).toFixed(1)}" y="${BASE+40}" class="bt${hi?' hi':''}">${t}${hi?'（大）':''}</text>`;});
-  return `<div class="wl">
-    <div><i style="border-color:${gc}"></i><span><b style="color:${gc}">言葉どおり</b>${o.gl}</span></div>
-    <div><i class="d" style="border-color:${bc}"></i><span><b style="color:${bc}">${o.title}</b>${o.bl}</span></div>
-  </div><div class="wp"><svg viewBox="0 0 ${W} ${H}" role="img">${g}</svg></div>
-  <p class="note">${hasMel?"上は旋律の高さ、下の縦は音量。":"縦は音量。"}違いを大きくして描いた模式図です。</p>`;
-}
 
-document.querySelectorAll('[data-kyo]').forEach(b=>{const o=KYO[b.dataset.kyo];b.innerHTML=`<div class="side">${o.paras.map(p=>`<p class="tx2">${p}</p>`).join('')}<p class="tx2 fix">${o.fix}</p><p class="note">${o.sm}</p></div><div>${kyoSVG(o)}</div>`;});
 
 // ===== 音取り歌い（4つのクセは、上のうっかりズレの図と同じもの） =====
 const OT=[
  {t:'変わり目がカクカク',p:'旋律',i:4,g:'r',y:'音の高さ',good:'次の高さへ、切れ目なく移る',bad:'一音ずつ、階段のような段差ができる',d:'一つひとつの音を確かめながら、音の変わり目をハッキリ歌ってしまう。確かめるたびに旋律が切れて、階段のような段差が届きます。'},
- {t:'言葉が全部ハッキリ',p:'言葉',i:0,g:'r',y:'言葉ごとの強さ',good:'「ありがとう」が、ひとつの言葉としてつながる',bad:'どの文字も同じ強さで、一文字ずつ切れる',d:'一つひとつの発音を確かめながら、全ての言葉をハッキリ歌いすぎてしまう。一文字ずつがバラバラになって、言葉の意味が届きません。'},
- {t:'ソロリソロリの後押し',p:'音量',i:3,g:'h',y:'音量',good:'出だしから音量があり、そのまま続く',bad:'おそるおそる入って、後からふくらむ',d:'音やリズムが不安で、おっかなびっくり歌ってしまう。様子を見ながら入るので、どの音も後から押したようにふくらみます。'},
- {t:'オバケの尻尾',p:'音量',i:5,g:'h',y:'音量',good:'伸ばしている間も、音量が保たれる',bad:'次の音を気にして、伸ばしがしぼんでいく',d:'次の音を気にしすぎて、今の音の伸ばしがおろそかになってしまう。『ねないこだれだ』のオバケの尻尾のように、ヒュルヒュルとしぼんでいきます。'}];
+ {t:'言葉が全部ハッキリ',p:'言葉',i:0,g:'r',y:'言葉ごとの強さ',good:'「ありがとう」が、ひとつの言葉になる',bad:'どの文字も同じ強さで、一文字ずつ切れる',d:'一つひとつの発音を確かめながら、全ての言葉をハッキリ歌いすぎてしまう。一文字ずつがバラバラになって、言葉の意味が届きません。'},
+ {t:'ソロリソロリの後押し',p:'音量',i:3,g:'h',y:'音量',good:'出だしから声が入り、なめらかに続く',bad:'おそるおそる入って、後からふくらむ',d:'音やリズムが不安で、おっかなびっくり歌ってしまう。様子を見ながら入るので、どの音も後から押したようにふくらみます。'},
+ {t:'オバケの尻尾',p:'音量',i:5,g:'h',y:'音量',good:'次の音まで、途切れずにつながる',bad:'次の音を気にして、伸ばしがしぼんでいく',d:'次の音を気にしすぎて、今の音の伸ばしがおろそかになってしまう。『ねないこだれだ』のオバケの尻尾のように、ヒュルヒュルとしぼんでいきます。'}];
 let otI=0;
-function otSVG(n){
-  const X0=14,X1=546,B=190,H=160,ss=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t);};let sol,das;const at=(u,k)=>{const n=Math.min(k-1,Math.floor(u*k));return[n,u*k-n];};
-  if(n===0){const m=[.35,.6,.48,.82,.62];
-    sol=u=>{const[k,t]=at(u,5);return m[k]+(t>.78&&k<4?(m[k+1]-m[k])*ss((t-.78)/.44):0)+(t<.22&&k?(m[k-1]-m[k])*(1-ss((t+.22)/.44)):0);};
-    das=u=>{const[k,t]=at(u,5);return m[k]+(t<.09&&k?(m[k]-m[k-1])*.28*(1-t/.09):0);};}
-  else if(n===1){const m=[.6,.8,.68,.58,.46];
-    sol=u=>{const[k,t]=at(u,5),a=k?(m[k]+m[k-1])/2-.09:0,b=k<4?(m[k]+m[k+1])/2-.09:0;return t<.5?a+(m[k]-a)*Math.sin(Math.PI*t)**.6:b+(m[k]-b)*Math.sin(Math.PI*t)**.6;};
-    das=u=>{const[k,t]=at(u,5);return t<.1||t>.82?0:.93*Math.sin(Math.PI*(t-.1)/.72)**.45;};}
-  else{const env=t=>Math.min(1,t/.02);
-    sol=u=>.78*ss(u/.04)*ss((1-u)/.06)-(u>.06&&u<.94?.05*Math.max(0,1-Math.min(Math.abs(u*3-1),Math.abs(u*3-2))/.05):0);
-    das=n===2?u=>{const[,t]=at(u,3);return(.1+.8*Math.sin(Math.PI*t**1.8)**2)*ss(u/.05)*ss((1-u)/.05);}:u=>{const[,t]=at(u,3);return .8*ss(t/.07)*Math.pow(1-ss((t-.06)/.98),1.1);};}
-  const P=f=>{const p=[];for(let x=X0;x<=X1;x+=1)p.push([x,B-H*f((x-X0)/(X1-X0+.01))]);return pathFrom(p);},s=P(sol);
-  const lab=n===1?['あ','り','が','と','う'].map((c,i)=>`<text class="sy" text-anchor="middle" x="${X0+(X1-X0)*(i+.5)/5}" y="212">${c}</text>`).join(''):'';
-  return`<div class="wp"><svg viewBox="0 0 560 ${lab?246:224}" role="img" aria-label="${OT[n].y}の図"><path d="${s} L${X1} ${B} L${X0} ${B} Z" fill="#00a0e3" fill-opacity=".1"/><line x1="${X0}" y1="${B}" x2="${X1}" y2="${B}" stroke="#b3c1c8"/><path d="${s}" fill="none" stroke="#0090cf" stroke-width="2.4" stroke-linejoin="round"/><path d="${P(das)}" fill="none" stroke="#d93d17" stroke-width="2.2" stroke-dasharray="6 4" stroke-linejoin="round"/>${lab}<text class="ax" x="${X0}" y="${lab?238:215}">時間 →</text><text class="ax" x="${X1}" y="${lab?238:215}" text-anchor="end">縦：${OT[n].y}</text></svg></div>`;}
+const RED='#d93d17',REDF='#f9c9ba',BLU='#0090cf',BLUF='#a9e0f7',ARI=['あ','り','が','と','う'];
+// ×（音取り歌い など）と ○（レガート など）を並べる。どの図も同じ大きさ
+const FW=460,FH=190,FX=20,FL=420,FC=92;
+const fig=(ok,name,cap,g,lab)=>`<div class="pn ${ok?'ok':'ng'}"><p class="pt1"><b>${ok?'○':'×'}</b>${name}</p><svg viewBox="0 0 ${FW} ${FH}" role="img" aria-label="${name}：${cap}">${g}<text class="ax" x="${FW-8}" y="14" text-anchor="end">${lab}</text></svg><p class="pt2">${cap}</p></div>`;
+const syl=(x,y,c,z,o='')=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" font-size="${z}" font-weight="700" fill="#222"${o}>${c}</text>`;
+const under=()=>ARI.map((c,i)=>syl(FX+FL*(i+.5)/5,FH-8,c,19)).join('');
+// 声の太さを、帯の太さで見せる。th：太さ（0〜1）、wob：上下の揺れ
+function band_(x0,x1,th,ok,wob=()=>0){const a=[],b=[];for(let i=0;i<=240;i++){const u=i/240,x=x0+(x1-x0)*u,t=th(u)*52,w=wob(u);a.push([x,FC-t+w]);b.unshift([x,FC+t+w]);}
+  return`<path d="${pathFrom(a.concat(b))} Z" fill="${ok?BLUF:REDF}" stroke="${ok?BLU:RED}" stroke-width="2" stroke-linejoin="round"/>`;}
+function otFig(n,ok){const sm=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t);},W5=FL/5,ends=u=>{const r=.055,q=Math.min(u,1-u);return q>=r?1:Math.sqrt(Math.max(0,1-(1-q/r)**2));};
+  if(n===0){const m=[.12,.52,.32,.92,.6],y=k=>150-112*m[k];let g=m.map((_,k)=>`<rect x="${FX+W5*k+5}" y="${y(k)-9}" width="${W5-10}" height="18" rx="9" fill="#e3eaee"/>`).join('');
+    if(ok){let d=`M${FX+4} ${y(0)}`;for(let k=0;k<5;k++){const x=FX+W5*k;d+=` L${x+W5*(k<4?.7:1)-(k<4?0:4)} ${y(k)}`;if(k<4){const a=x+W5*.7,b=x+W5*1.3,c=(a+b)/2;d+=` C${c} ${y(k)} ${c} ${y(k+1)} ${b} ${y(k+1)}`;}}
+      g+=`<path d="${d}" fill="none" stroke="${BLU}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`;}
+    else{let d='';for(let k=0;k<5;k++){const x=FX+W5*k;d+=`${k?'L':'M'}${x+(k?0:4)} ${y(k)} L${x+W5-(k<4?0:4)} ${y(k)} `;if(k<4)g+=`<circle cx="${x+W5}" cy="${(y(k)+y(k+1))/2}" r="${Math.abs(y(k)-y(k+1))/2+13}" fill="${REDF}" fill-opacity=".65"/>`;}
+      g+=`<path d="${d}" fill="none" stroke="${RED}" stroke-width="6" stroke-linecap="round" stroke-linejoin="miter"/>`;}
+    return g+under();}
+  if(n===1){if(!ok)return ARI.map((c,k)=>{const x=FX+W5*k+8;return`<rect x="${x}" y="${FC-40}" width="${W5-16}" height="80" rx="4" fill="${REDF}" stroke="${RED}" stroke-width="2"/>`+syl(x+W5/2-8,FC+14,c,40);}).join('');
+    const h=[.62,1,.78,.58,.44],th=u=>{const p=u*5-.5,k=Math.max(0,Math.min(3,Math.floor(p))),t=sm(p-k);return(h[k]+(h[k+1]-h[k])*t)*ends(u);};
+    return band_(FX,FX+FL,th,1)+ARI.map((c,k)=>{const z=16+30*h[k];return syl(FX+W5*(k+.5),FC+z*.36,c,z);}).join('');}
+  // 良い例：なだらかな山。下は地面のように平ら（角ばったまま）、上の両はしだけ丸い。頂点は「り」（日本語の抑揚に合わせる）
+  if(ok){const G=158,r=24,x1=FX+FL,pk=.3,f=u=>G-(54+62*Math.sin(Math.PI*(u<pk?u/pk/2:.5+(u-pk)/(1-pk)/2))**1.3),p=[];for(let i=0;i<=200;i++){const u=i/200,x=FX+FL*u;if(x>=FX+r&&x<=x1-r)p.push([x,f(u)]);}
+    const y0=f(0),d=`M${FX} ${G}V${y0+r-4}Q${FX} ${y0} ${p[0][0]} ${p[0][1]}L${pathFrom(p).slice(1)}Q${x1} ${y0} ${x1} ${y0+r-4}V${G}Z`,id='yama'+n;
+    return`<clipPath id="${id}"><path d="${d}"/></clipPath><g clip-path="url(#${id})">${ARI.map((_,k)=>`<rect x="${FX+W5*k}" y="20" width="${W5+.5}" height="${G-20}" fill="${k%2?'#8fd6f4':'#bfe9fa'}"/>`).join('')}</g><path d="${d}" fill="none" stroke="${BLU}" stroke-width="2.6" stroke-linejoin="round"/>`+ARI.map((c,k)=>syl(FX+W5*(k+.5),G-17,c,36)).join('');}
+  return ARI.map((_,k)=>{const x=FX+W5*k;return n===2?band_(x+2,x+W5-3,u=>.07+.88*Math.pow(u,1.7),0):band_(x+2,x+W5-1,u=>(.9*Math.pow(1-u,2.1)+.035)*Math.sqrt(Math.min(1,u/.22)*(2-Math.min(1,u/.22))),0,u=>13*u*u*Math.sin(u*12));}).join('')+under();}
+const OTL=['線の高さ：音の高さ','文字の大きさ：言葉の強さ','帯の太さ：音量','帯の太さ：音量'];
+const heart=(x,y,k,f,st='')=>`<path transform="translate(${x} ${y}) scale(${k})" d="M0 32C-52 -4 -32 -46 0 -18C32 -46 52 -4 0 32Z" fill="${f}"${st}/>`;
+function heartFig(ok){const Y=82,L=['歌い手の心','歌声','聴き手の心'].map((t,i)=>syl([68,230,392][i],FH-8,t,15)).join(''),hot=()=>{const p=[],N=72;for(let i=0;i<N;i++){const t=Math.PI*2*i/N,k=(i%2?1.13:.93)*2.75;p.push([68+16*Math.sin(t)**3*k,Y-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))*k]);}return`<path d="${pathFrom(p)}Z" fill="${RED}" stroke="#8f1d05" stroke-width="2" stroke-linejoin="miter"/>`;},ln=(a,n)=>[...Array(n)].map((_,i)=>{const r=Math.PI*2*i/n-Math.PI/2;const L=[17,11,20,13][i%4],q=[0,1,2,3].map(z=>{const d=a+L*z/3,o=z===0||z===3?0:z===1?4.5:-4.5;return[68+d*Math.cos(r)-o*Math.sin(r),Y+d*Math.sin(r)+o*Math.cos(r)];});return`<path d="${pathFrom(q)}" fill="none" stroke="#8f1d05" stroke-width="3" stroke-linejoin="miter"/>`;}).join('');
+  const X0=136,X1=324,P=[];
+  if(ok){for(let i=0;i<=120;i++){const u=i/120;P.push([X0+(X1-X0)*u,Y-30*Math.sin(Math.PI*u)**.7*Math.sin(Math.PI*2*u*3)]);}
+    return heart(68,Y,1.15,'#e60033')+`<path d="${pathFrom(P)}" fill="none" stroke="${BLU}" stroke-width="5" stroke-linecap="round"/>`+heart(392,Y,1.15,'#e60033')+[[346,44,7],[438,52,9],[432,118,6]].map(([x,y,r])=>`<path d="M${x} ${y-r}Q${x} ${y} ${x+r} ${y}Q${x} ${y} ${x} ${y+r}Q${x} ${y} ${x-r} ${y}Q${x} ${y} ${x} ${y-r}Z" fill="#FFC21A" stroke="#F0A400" stroke-width="1.5"/>`).join('')+L;}
+  const j=[0,-20,14,-46,30,-12,52,-38,8,-54,40,-18,24,-50,36,-8,48,-30,10,-16,0];j.forEach((v,i)=>P.push([X0+(X1-X0)*i/20,Y+v]));
+  return ln(56,13)+hot()+`<path d="${pathFrom(P)}" fill="none" stroke="${RED}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>`+heart(392,Y,1.15,'#c9d3d8')+`<path d="M392 ${Y-22}L382 ${Y-6}L400 ${Y+6}L390 ${Y+22}L393 ${Y+36}" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>`+syl(440,54,'??',26,' style="fill:#6d7a81"')+L;}
+$('hrt').innerHTML=fig(0,'心を「込める」が暴走','発声が乱れてしまうからズレて届く',heartFig(0),'')+fig(1,'心を「使う」','正確に歌うからこそ感情が届く',heartFig(1),'');
 function renderOt(){
   $('otBtn').innerHTML=OT.map((o,i)=>`<button class="ch bad${i===otI?' on':''}" data-i="${i}" aria-pressed="${i===otI}">${o.t}</button>`).join('');
   const o=OT[otI];
-  $('otBody').innerHTML=`<div>${otSVG(otI)}</div><div class="side"><p class="sub"><span class="red">${o.t}</span><small>崩れるのは「${o.p}」</small></p><p class="tx">${o.d}</p><div class="wl" style="margin:0"><div><i style="border-color:#0090cf"></i><span><b style="color:#00719f">レガート</b>${o.good}</span></div><div><i class="d" style="border-color:#d93d17"></i><span><b class="red">音取り歌い</b>${o.bad}</span></div></div></div>`;}
+  $('otBody').innerHTML=`<p class="tx otd"><b class="sub"><span class="red">${o.t}</span><small>崩れるのは「${o.p}」</small></b>${o.d}</p><div class="pns">${fig(0,'音取り歌い',o.bad,otFig(otI,0),OTL[otI])}${fig(1,'レガート',o.good,otFig(otI,1),otI>1?'山の高さ：音量':OTL[otI])}</div>`;
+  document.querySelectorAll('#leg3 .tk>div').forEach(d=>d.classList.toggle('hit',d.querySelector('.nm').textContent===o.p));}
+function kyoFig(o,ok){const v=ok?o.good:o.bad,mx=v.indexOf(Math.max(...v)),T=o.syl[4][2]-o.syl[0][1],gap=o.bar!=null?26:0,u=(FL-gap)/T,x=t=>FX+(t-o.syl[0][1])*u+(o.bar!=null&&t>=o.bar?gap:0);let g='';
+  if(o.bar!=null){const b=x(o.bar)-gap/2;g+=`<line x1="${b}" y1="24" x2="${b}" y2="${FH-32}" stroke="#5d6a71" stroke-width="2.4"/><text class="ax" x="${b-7}" y="34" text-anchor="end">小節の区切り</text>`;}
+  o.syl.forEach((q,k)=>{const a=x(q[1])+3,w=u*(q[2]-q[1])-6,h=Math.max(34,(o.mel?92:116)*v[k]),c=o.mel?166-92*o.mel[k]:FC+6,hot=!ok&&k===mx,cy=Math.max(h/2+23,Math.min(FH-8-h/2,c));
+    g+=`<rect x="${a.toFixed(1)}" y="${(cy-h/2).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="${ok?16:hot?6:14}" fill="${ok?BLUF:hot?RED:'#e8edf0'}" stroke="${ok?BLU:hot?RED:'#a3b3bb'}" stroke-width="2"/>`+syl(a+w/2,cy+(13+30*v[k])*.36,q[0],(13+30*v[k]).toFixed(0),hot?' style="fill:#fff"':'');});
+  (o.beats||[]).slice(0,5).forEach(([t,b],k)=>{const hi=b===o.bar;g+=`<text x="${(x(b)+u/2).toFixed(1)}" y="${FH-8}" text-anchor="middle" class="bt${hi?' hi':''}">${t}${hi?'（大）':''}</text>`;});return g;}
+document.querySelectorAll('[data-kyo]').forEach(b=>{const o=KYO[b.dataset.kyo],L=o.mel?'位置：旋律の高さ　大きさ：音量':'大きさ：音量';b.innerHTML=`<div class="pns">${fig(0,o.title,o.bl,kyoFig(o,0),L)}${fig(1,'言葉どおり',o.gl,kyoFig(o,1),L)}</div><p class="note">違いを大きくして描いた模式図です。</p><div class="two top">${o.paras.map((p,n)=>`<div class="hc"><span class="nm">${o.hd[n]}</span><p class="tx">${p}</p></div>`).join('')}</div><div class="toku res fx1" style="--g:#22a9dc;--gp:#22bdf0"><h3>防ぐには</h3><p class="tx">${o.fix}</p></div>`;});
 $('otBtn').addEventListener('click',e=>{const b=e.target.closest('button');if(b){otI=+b.dataset.i;renderOt();}});
 
 // ===== うっかり／そっくりの切り替え =====
-document.querySelectorAll('.rt').forEach(b=>b.onclick=()=>{document.querySelectorAll('.rt').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b);});['ukkari','sokkuri'].forEach(c=>$('chap-'+c).hidden=c!==b.dataset.chap);});
+document.querySelectorAll('#v3 .kd').forEach(b=>b.onclick=()=>{document.querySelectorAll('#v3 .kd').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b);});['ukkari','sokkuri'].forEach(c=>{$('chap-'+c).hidden=c!==b.dataset.chap;document.querySelector('[data-of='+c+']').hidden=c!==b.dataset.chap;});if(typeof mini==='function')mini();});
 
+// ④ 歌い手の心得：[題名, 帯に添える言葉]
+const KK=[['音取り歌いはNG','レガート唱法の秘密'],['うっかり強拍','拍の重さより、言葉の抑揚を優先すること。'],['うっかり高音','旋律の高さより、言葉の抑揚を優先すること。'],['自分勝手禁止','楽譜を勝手に変えていませんか??'],['つもりではダメ','聴き手に届くのは、音の情報だけ'],['心とは??','心は「込める」ものではなく、「使う」もの']];
+let kkI=null;
+function renderKk(){$('kkBtn').innerHTML=KK.map(([t],i)=>`<button class="kd${i===kkI?' on':''}" data-i="${i}" aria-pressed="${i===kkI}"><b>${t}</b></button>`).join('');
+  $('kkBand').classList.toggle('none',kkI===null);$('kkBand').innerHTML=kkI===null?'心得を選んで、歌い方を見直してみよう。':`<span>${KK[kkI][0]}</span>${KK[kkI][1]?`<small>${KK[kkI][1]}</small>`:''}`;
+  document.querySelectorAll('.tp').forEach((e,i)=>{e.hidden=i!==kkI;e.classList.toggle('go',i===kkI);});}
+$('kkBtn').addEventListener('click',e=>{const b=e.target.closest('button');if(b){const i=+b.dataset.i;kkI=kkI===i?null:i;renderKk();}});
+// つもり → 届いた音の情報 → 聴き手の印象（中身は③のそっくりズレと同じもの）
+$('tsuBody').innerHTML=`<div class="hd"><span><u>歌い手の</u><u>つもり</u></span><i></i><span>届いた音の情報</span><i></i><span><u>聴き手の</u><u>印象</u></span></div>`+SK.map((c,i)=>`<div style="animation-delay:${.15+i*.12}s"><span class="wd">${em(c.a,'s on')}<b>${WORD[c.a]}</b></span><i>→</i><span>${c.bad}</span><i>→</i><span class="wd">${em(c.b,'s on')}<b>${WORD[c.b]}</b></span></div>`).join('');
+renderKk();
+
+// ③：六角形やクセのボタンが見えていて、伝わり度が画面の外にある時だけ、下に小さく出す
+const mini=()=>{const g=$('gapRadar').getBoundingClientRect(),m=document.querySelector('#gapResult .mt'),r=m&&m.getBoundingClientRect(),t=document.querySelector('.tabs-fixed').offsetHeight;
+  $('gapMini').classList.toggle('see',!!r&&g.height>0&&g.top<innerHeight-120&&g.bottom>t+60&&(r.top>innerHeight-50||r.bottom<t+20));};
+addEventListener('scroll',mini,{passive:true});addEventListener('resize',mini);['click','transitionend'].forEach(e=>addEventListener(e,()=>requestAnimationFrame(mini)));
+
+const stk=()=>document.documentElement.style.setProperty('--stk',document.querySelector('.tabs-fixed').offsetHeight+'px');stk();addEventListener('resize',stk);
 function all(){renderAtlas();renderBlend();renderGap();renderSk();renderOt();}
 all(); let wasS=small(),wasW=innerWidth; addEventListener('resize',()=>{if(innerWidth&&(small()!==wasS||innerWidth!==wasW)){wasS=small();wasW=innerWidth;all();}});
 
@@ -7703,11 +7880,11 @@ document.querySelector('.pages').addEventListener('click',e=>{const a=e.target.c
   .sfl{display:flex;justify-content:space-between;font-size:11.5px;color:var(--sub);margin-top:3px}
   /* 特徴の折りたたみ（音程のページと同じ形） */
   details.fold{border:1px solid #a9d3e5}
-  .fold summary{min-height:44px;font-size:15px;font-weight:700;color:var(--ink);background:#d8f1fb;padding:0 14px 0 0}
+  .fold summary{min-height:44px;font-size:15px;font-weight:700;color:var(--ink);background:#d3f2fd;padding:0 14px 0 0}
   .fold summary::before{content:"";align-self:stretch;flex:none;width:46px;margin-right:14px;background:#a9e0f7 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%23005f8a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 2l5 5-5 5'/%3E%3C/svg%3E") no-repeat center}
   .fold[open] summary::before{content:"";background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%23005f8a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 5l5 5 5-5'/%3E%3C/svg%3E")}
   .in{padding:16px 18px 18px;display:grid;gap:10px}
-  .in h3{margin:4px 0 0;padding:5px 12px;font-size:14px;background:#eef8fc;border-radius:8px}
+  .in h3{margin:4px 0 0;padding:5px 12px;font-size:14px;background:#e8f6fc;border-radius:8px}
   .tx2{font-size:15px;line-height:1.8;margin:0}.tl{margin:0;padding-left:1.3em;font-size:15px;line-height:1.8}.tx2 b{font-weight:700}
   @media(max-width:699px){.tx2{font-size:14.5px}.in{padding:12px 12px 14px}}
   /* 右上の歯車と、メニュー（設定・特徴） */
