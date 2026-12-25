@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>歌の強化書をアプリにする</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="theme-color" content="#ffffff">
+<style>
+  *{box-sizing:border-box}body{margin:0;background:#fff;color:#222;font-family:system-ui,sans-serif;line-height:1.7}
+  main{max-width:480px;margin:0 auto;padding:28px 20px 40px;text-align:center}
+  img{width:96px;height:96px;border:1px solid #a3b3bb;border-radius:20px}h1{font-size:21px;margin:12px 0 18px}
+  button{width:100%;height:56px;border:1px solid #12a9dc;border-radius:999px;background:linear-gradient(#66d5f8,#2bbaee);font:700 18px system-ui,sans-serif;color:#111}
+  button:disabled{background:#eef2f4;border-color:#a3b3bb;color:#7a868d}
+  #msg{min-height:3.4em;margin:14px 0 18px;font-size:15px}
+  ul{list-style:none;margin:0;padding:6px 14px;border:1px solid #a3b3bb;border-radius:12px;text-align:left;font-size:14.5px}
+  li{display:flex;justify-content:space-between;gap:12px;padding:7px 0}li+li{border-top:1px solid #dfe7eb}li b{white-space:nowrap}
+  .ok{color:#0084bd}.ng{color:#d93d17}#ver{font-size:12px;color:#777;margin-top:14px}
+</style>
+</head>
+<body>
+<main>
+  <img src="icon-192.png" alt=""><h1>歌の強化書をアプリにする</h1>
+  <button id="go" disabled>準備中…</button>
+  <p id="msg">このまま30秒ほど待ってください。</p>
+  <ul><li>① 名札<b id="c1">確認中</b></li><li>② アイコンの絵<b id="c2">確認中</b></li><li>③ 強化書を新しい版にする<b id="c3">確認中</b></li><li>④ 圏外で使う準備<b id="c4">確認中</b></li><li>⑤ スマホからのOK<b id="c5">待っています</b></li></ul>
+  <p id="ver"></p>
+</main>
+<script>
+const $=i=>document.getElementById(i), set=(i,ok,t)=>{ $(i).textContent=t; $(i).className=ok?'ok':'ng'; };
+let ask=null, sec=0, done=false;
+const app=()=>matchMedia('(display-mode: standalone)').matches;
+// スマホが「アプリにしてよい」と返事をくれたら、ボタンを押せるようにする
+addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); ask=e; set('c5',1,'OK'); $('go').disabled=false; $('go').textContent='アプリにする'; $('msg').textContent='上のボタンを押してください。'; });
+addEventListener('appinstalled',()=>{ done=true; $('go').disabled=true; $('go').textContent='できました'; $('msg').textContent='ホーム画面の「歌」のアイコンから開いてください。出てくるまで、少し時間がかかることがあります。'; });
+$('go').onclick=async()=>{ if(!ask)return; const a=ask; ask=null; $('go').disabled=true; a.prompt(); const r=await a.userChoice; if(!done)$('msg').textContent=r.outcome==='accepted'?'スマホが作業中です。しばらく待ってください。':'取り消されました。もう一度やる時は、このページを読み込み直してください。'; };
+(async()=>{ try{ const r=await fetch('manifest.json',{cache:'no-cache'}), j=await r.json(); set('c1',r.ok&&j.display==='standalone','OK'); }catch(e){ set('c1',0,'読めない'); } })();
+Promise.all([192,512].map(n=>new Promise((y,x)=>{ const i=new Image(); i.onload=()=>i.naturalWidth===n?y():x(); i.onerror=x; i.src=`icon-${n}.png`; }))).then(()=>set('c2',1,'OK'),()=>set('c2',0,'読めない'));
+// 強化書の新しい版を取ってきて、スマホが覚えている前の版と入れかえる
+(async()=>{ try{ const page=new URL('./',location.href).href, r=await fetch(page,{cache:'reload'}), t=await r.text();
+  if(!r.ok||!t.includes('rel="manifest"')||!t.trimEnd().endsWith('<!--強化書ここまで-->'))throw 0;
+  const box=await caches.open('kyoukasho-v1'), old=await box.match(page), was=old?(await old.text()).includes('rel="manifest"'):null;
+  await box.put(page,new Response(t,{headers:{'Content-Type':'text/html; charset=utf-8'}})); set('c3',1,was===false?'OK（入れかえた）':'OK'); }catch(e){ set('c3',0,'できない'); } })();
+(async()=>{ try{ await navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}); await navigator.serviceWorker.ready; set('c4',1,'OK'); }catch(e){ set('c4',0,'できない'); } })();
+setInterval(()=>{ sec++; if(sec===45&&!ask&&!done&&$('go').disabled){ set('c5',0,'返事なし'); $('go').textContent='まだ押せません'; $('msg').textContent='画面のどこかを1回さわってから、「︙」→「ホーム画面に追加」→「インストール」を試してください。'; } },1000);
+$('ver').textContent='Chrome '+((navigator.userAgent.match(/Chrome\/(\d+)/)||[])[1]||'以外')+'／'+(app()?'アプリで開いている':'ブラウザで開いている');
+</script>
+</body>
+</html>
