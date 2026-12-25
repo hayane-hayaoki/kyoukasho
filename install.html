@@ -35,7 +35,7 @@ const app=()=>matchMedia('(display-mode: standalone)').matches;
 addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); ask=e; set('c5',1,'OK'); $('go').disabled=false; $('go').textContent='アプリにする'; $('msg').textContent='上のボタンを押してください。'; });
 addEventListener('appinstalled',()=>{ done=true; $('go').disabled=true; $('go').textContent='できました'; $('msg').textContent='ホーム画面の「歌」のアイコンから開いてください。出てくるまで、少し時間がかかることがあります。'; });
 $('go').onclick=async()=>{ if(!ask)return; const a=ask; ask=null; $('go').disabled=true; a.prompt(); const r=await a.userChoice; if(!done)$('msg').textContent=r.outcome==='accepted'?'スマホが作業中です。しばらく待ってください。':'取り消されました。もう一度やる時は、このページを読み込み直してください。'; };
-(async()=>{ try{ const r=await fetch('manifest.json',{cache:'no-cache'}), j=await r.json(); set('c1',r.ok&&j.display==='standalone','OK'); }catch(e){ set('c1',0,'読めない'); } })();
+(async()=>{ try{ const r=await fetch('manifest.json',{cache:'no-cache'}), j=await r.json(); const n=r.ok&&j.theme_color==='#000000'; set('c1',n,n?'OK（新しい）':'まだ前の版'); }catch(e){ set('c1',0,'読めない'); } })();
 Promise.all([192,512].map(n=>new Promise((y,x)=>{ const i=new Image(); i.onload=()=>i.naturalWidth===n?y():x(); i.onerror=x; i.src=`icon-${n}.png`; }))).then(()=>set('c2',1,'OK'),()=>set('c2',0,'読めない'));
 // 強化書の新しい版を取ってきて、スマホが覚えている前の版と入れかえる
 (async()=>{ try{ const page=new URL('./',location.href).href, r=await fetch(page,{cache:'reload'}), t=await r.text();
