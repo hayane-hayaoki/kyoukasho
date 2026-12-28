@@ -1724,15 +1724,19 @@ function pathOf(sh){
   let d=''; bandNow=BANDS.has(sh.el.id);
   for(const sb of sh.subs){
     const P=sb.pts.map(([x,y],i)=>deform(x,y,sh.part,sb.pre?sb.pre[i]:null)), n=P.length, cl=sb.closed;
+    // 前と同じ点は計算し直さない（mv：動いた点、sb.sg：前に作った線）
+    const old=sb.q, mv=P.map((a,i)=>!old||a[0]!==old[i][0]||a[1]!==old[i][1]); sb.q=P; if(!mv.includes(true)){ d+=sb.d; continue; } const d0=d, sg=sb.sg||(sb.sg=[]); d='';
     d+=`M${fx2(P[0][0])} ${fx2(P[0][1])}`;
     const m = cl ? n : n-1;
     for(let i=0;i<m;i++){
       const i1=(i+1)%n, p1=P[i], p2=P[i1];
-      if(sb.corner[i] && sb.corner[i1]){ d+=`L${fx2(p2[0])} ${fx2(p2[1])}`; continue; }
+      if(!(mv[i]||mv[i1]||mv[(i-1+n)%n]||mv[(i+2)%n])){ d+=sg[i]; continue; }
+      if(sb.corner[i] && sb.corner[i1]){ d+=sg[i]=`L${fx2(p2[0])} ${fx2(p2[1])}`; continue; }
       const p0 = sb.corner[i] ? p1 : P[(i-1+n)%n], p3 = sb.corner[i1] ? p2 : P[(i+2)%n];
-      d+=`C${fx2(p1[0]+(p2[0]-p0[0])/6)} ${fx2(p1[1]+(p2[1]-p0[1])/6)} ${fx2(p2[0]-(p3[0]-p1[0])/6)} ${fx2(p2[1]-(p3[1]-p1[1])/6)} ${fx2(p2[0])} ${fx2(p2[1])}`;
+      d+=sg[i]=`C${fx2(p1[0]+(p2[0]-p0[0])/6)} ${fx2(p1[1]+(p2[1]-p0[1])/6)} ${fx2(p2[0]-(p3[0]-p1[0])/6)} ${fx2(p2[1]-(p3[1]-p1[1])/6)} ${fx2(p2[0])} ${fx2(p2[1])}`;
     }
     if(cl) d+='Z';
+    sb.d=d; d=d0+d;
   }
   return d;
 }
@@ -1816,7 +1820,7 @@ function drawFlows(){
   // 枝分かれの直後は、口へ行く線も鼻へ行く線も、のどの線の向きのまま少し進んでから、なだらかに分かれる
   const Fa=[F[0]+ftx*4, F[1]+fty*4], F1=[F[0]+ftx*8, F[1]+fty*8];
   // 点線の模様が、のどの線から枝へ途切れずにつながるようにする
-  flowPh=fT.getTotalLength()%7.5;
+  { const q=fT.getAttribute('d'); if(q!==fT._q){ fT._q=q; fT._n=fT.getTotalLength(); } flowPh=fT._n%7.5; }
   // 口の中：上あごと舌のすき間の真ん中を通る
   // 向かい合う舌の点は、今の舌の形の中で一番近い点を、決めておいた点の近くから探す（舌が奥へ引っこんでも、すき間の真ん中を通る）
   const mid=FLOW_PAIRS.map(([i,k0])=>{ const P=palNow[i]; let best=1e9,bk=k0;
@@ -1989,9 +1993,9 @@ function loop(now){
   let moving=false;
   for(const k of KEYS){
     const diff=target[k]-state[k];
-    if(Math.abs(diff)>0.0015){ state[k]+=diff*(SPEED[k]||0.15); moving=true; } else state[k]=target[k];
+    if(Math.abs(diff)>0.0015){ state[k]+=diff*(SPEED[k]||0.15); moving=true; } else if(diff!==0){ state[k]=target[k]; moving=true; }
   }
-  if(moving||gest||needRender){ render(now); needRender=false; } else drawVF(now);
+  if(moving||needRender){ render(now); needRender=false; } else drawVF(now);   // 形が変わらない間は、声帯だけ動かす
   raf = (moving||gest||state.fold>0.6) ? requestAnimationFrame(loop) : null;
 }
 
@@ -3455,15 +3459,19 @@ function pathOf(sh){
   let d=''; bandNow=BANDS.has(sh.el.id);
   for(const sb of sh.subs){
     const P=sb.pts.map(([x,y],i)=>deform(x,y,sh.part,sb.pre?sb.pre[i]:null)), n=P.length, cl=sb.closed;
+    // 前と同じ点は計算し直さない（mv：動いた点、sb.sg：前に作った線）
+    const old=sb.q, mv=P.map((a,i)=>!old||a[0]!==old[i][0]||a[1]!==old[i][1]); sb.q=P; if(!mv.includes(true)){ d+=sb.d; continue; } const d0=d, sg=sb.sg||(sb.sg=[]); d='';
     d+=`M${fx2(P[0][0])} ${fx2(P[0][1])}`;
     const m = cl ? n : n-1;
     for(let i=0;i<m;i++){
       const i1=(i+1)%n, p1=P[i], p2=P[i1];
-      if(sb.corner[i] && sb.corner[i1]){ d+=`L${fx2(p2[0])} ${fx2(p2[1])}`; continue; }
+      if(!(mv[i]||mv[i1]||mv[(i-1+n)%n]||mv[(i+2)%n])){ d+=sg[i]; continue; }
+      if(sb.corner[i] && sb.corner[i1]){ d+=sg[i]=`L${fx2(p2[0])} ${fx2(p2[1])}`; continue; }
       const p0 = sb.corner[i] ? p1 : P[(i-1+n)%n], p3 = sb.corner[i1] ? p2 : P[(i+2)%n];
-      d+=`C${fx2(p1[0]+(p2[0]-p0[0])/6)} ${fx2(p1[1]+(p2[1]-p0[1])/6)} ${fx2(p2[0]-(p3[0]-p1[0])/6)} ${fx2(p2[1]-(p3[1]-p1[1])/6)} ${fx2(p2[0])} ${fx2(p2[1])}`;
+      d+=sg[i]=`C${fx2(p1[0]+(p2[0]-p0[0])/6)} ${fx2(p1[1]+(p2[1]-p0[1])/6)} ${fx2(p2[0]-(p3[0]-p1[0])/6)} ${fx2(p2[1]-(p3[1]-p1[1])/6)} ${fx2(p2[0])} ${fx2(p2[1])}`;
     }
     if(cl) d+='Z';
+    sb.d=d; d=d0+d;
   }
   return d;
 }
@@ -3547,7 +3555,7 @@ function drawFlows(){
   // 枝分かれの直後は、口へ行く線も鼻へ行く線も、のどの線の向きのまま少し進んでから、なだらかに分かれる
   const Fa=[F[0]+ftx*4, F[1]+fty*4], F1=[F[0]+ftx*8, F[1]+fty*8];
   // 点線の模様が、のどの線から枝へ途切れずにつながるようにする
-  flowPh=fT.getTotalLength()%7.5;
+  { const q=fT.getAttribute('d'); if(q!==fT._q){ fT._q=q; fT._n=fT.getTotalLength(); } flowPh=fT._n%7.5; }
   // 口の中：上あごと舌のすき間の真ん中を通る
   // 向かい合う舌の点は、今の舌の形の中で一番近い点を、決めておいた点の近くから探す（舌が奥へ引っこんでも、すき間のまん中を通る）
   const mid=FLOW_PAIRS.map(([i,k0])=>{ const P=palNow[i]; let best=1e9,bk=k0;
@@ -3710,9 +3718,9 @@ function loop(now){
   let moving=false;
   for(const k of KEYS){
     const diff=target[k]-state[k];
-    if(Math.abs(diff)>0.0015){ state[k]+=diff*(SPEED[k]||0.15); moving=true; } else state[k]=target[k];
+    if(Math.abs(diff)>0.0015){ state[k]+=diff*(SPEED[k]||0.15); moving=true; } else if(diff!==0){ state[k]=target[k]; moving=true; }
   }
-  if(moving||gest||needRender){ render(now); needRender=false; } else drawVF(now);
+  if(moving||needRender){ render(now); needRender=false; } else drawVF(now);   // 形が変わらない間は、声帯だけ動かす
   raf = (moving||gest||state.fold>0.6) ? requestAnimationFrame(loop) : null;
 }
 
@@ -5391,15 +5399,19 @@ function pathOf(sh){
   let d=''; bandNow=BANDS.has(sh.el.id);
   for(const sb of sh.subs){
     const P=sb.pts.map(([x,y],i)=>deform(x,y,sh.part,sb.pre?sb.pre[i]:null)), n=P.length, cl=sb.closed;
+    // 前と同じ点は計算し直さない（mv：動いた点、sb.sg：前に作った線）
+    const old=sb.q, mv=P.map((a,i)=>!old||a[0]!==old[i][0]||a[1]!==old[i][1]); sb.q=P; if(!mv.includes(true)){ d+=sb.d; continue; } const d0=d, sg=sb.sg||(sb.sg=[]); d='';
     d+=`M${fx2(P[0][0])} ${fx2(P[0][1])}`;
     const m = cl ? n : n-1;
     for(let i=0;i<m;i++){
       const i1=(i+1)%n, p1=P[i], p2=P[i1];
-      if(sb.corner[i] && sb.corner[i1]){ d+=`L${fx2(p2[0])} ${fx2(p2[1])}`; continue; }
+      if(!(mv[i]||mv[i1]||mv[(i-1+n)%n]||mv[(i+2)%n])){ d+=sg[i]; continue; }
+      if(sb.corner[i] && sb.corner[i1]){ d+=sg[i]=`L${fx2(p2[0])} ${fx2(p2[1])}`; continue; }
       const p0 = sb.corner[i] ? p1 : P[(i-1+n)%n], p3 = sb.corner[i1] ? p2 : P[(i+2)%n];
-      d+=`C${fx2(p1[0]+(p2[0]-p0[0])/6)} ${fx2(p1[1]+(p2[1]-p0[1])/6)} ${fx2(p2[0]-(p3[0]-p1[0])/6)} ${fx2(p2[1]-(p3[1]-p1[1])/6)} ${fx2(p2[0])} ${fx2(p2[1])}`;
+      d+=sg[i]=`C${fx2(p1[0]+(p2[0]-p0[0])/6)} ${fx2(p1[1]+(p2[1]-p0[1])/6)} ${fx2(p2[0]-(p3[0]-p1[0])/6)} ${fx2(p2[1]-(p3[1]-p1[1])/6)} ${fx2(p2[0])} ${fx2(p2[1])}`;
     }
     if(cl) d+='Z';
+    sb.d=d; d=d0+d;
   }
   return d;
 }
@@ -5483,7 +5495,7 @@ function drawFlows(){
   // 枝分かれの直後は、口へ行く線も鼻へ行く線も、のどの線の向きのまま少し進んでから、なだらかに分かれる
   const Fa=[F[0]+ftx*4, F[1]+fty*4], F1=[F[0]+ftx*8, F[1]+fty*8];
   // 点線の模様が、のどの線から枝へ途切れずにつながるようにする
-  flowPh=fT.getTotalLength()%7.5;
+  { const q=fT.getAttribute('d'); if(q!==fT._q){ fT._q=q; fT._n=fT.getTotalLength(); } flowPh=fT._n%7.5; }
   // 口の中：上あごと舌のすき間の真ん中を通る
   // 向かい合う舌の点は、今の舌の形の中で一番近い点を、決めておいた点の近くから探す（舌が奥へ引っこんでも、すき間のまん中を通る）
   const mid=FLOW_PAIRS.map(([i,k0])=>{ const P=palNow[i]; let best=1e9,bk=k0;
@@ -5646,9 +5658,9 @@ function loop(now){
   let moving=false;
   for(const k of KEYS){
     const diff=target[k]-state[k];
-    if(Math.abs(diff)>0.0015){ state[k]+=diff*(SPEED[k]||0.15); moving=true; } else state[k]=target[k];
+    if(Math.abs(diff)>0.0015){ state[k]+=diff*(SPEED[k]||0.15); moving=true; } else if(diff!==0){ state[k]=target[k]; moving=true; }
   }
-  if(moving||gest||needRender){ render(now); needRender=false; } else drawVF(now);
+  if(moving||needRender){ render(now); needRender=false; } else drawVF(now);   // 形が変わらない間は、声帯だけ動かす
   raf = (moving||gest||state.fold>0.6) ? requestAnimationFrame(loop) : null;
 }
 
@@ -7349,15 +7361,19 @@ function pathOf(sh){
   let d=''; bandNow=BANDS.has(sh.el.id);
   for(const sb of sh.subs){
     const P=sb.pts.map(([x,y],i)=>deform(x,y,sh.part,sb.pre?sb.pre[i]:null)), n=P.length, cl=sb.closed;
+    // 前と同じ点は計算し直さない（mv：動いた点、sb.sg：前に作った線）
+    const old=sb.q, mv=P.map((a,i)=>!old||a[0]!==old[i][0]||a[1]!==old[i][1]); sb.q=P; if(!mv.includes(true)){ d+=sb.d; continue; } const d0=d, sg=sb.sg||(sb.sg=[]); d='';
     d+=`M${fx2(P[0][0])} ${fx2(P[0][1])}`;
     const m = cl ? n : n-1;
     for(let i=0;i<m;i++){
       const i1=(i+1)%n, p1=P[i], p2=P[i1];
-      if(sb.corner[i] && sb.corner[i1]){ d+=`L${fx2(p2[0])} ${fx2(p2[1])}`; continue; }
+      if(!(mv[i]||mv[i1]||mv[(i-1+n)%n]||mv[(i+2)%n])){ d+=sg[i]; continue; }
+      if(sb.corner[i] && sb.corner[i1]){ d+=sg[i]=`L${fx2(p2[0])} ${fx2(p2[1])}`; continue; }
       const p0 = sb.corner[i] ? p1 : P[(i-1+n)%n], p3 = sb.corner[i1] ? p2 : P[(i+2)%n];
-      d+=`C${fx2(p1[0]+(p2[0]-p0[0])/6)} ${fx2(p1[1]+(p2[1]-p0[1])/6)} ${fx2(p2[0]-(p3[0]-p1[0])/6)} ${fx2(p2[1]-(p3[1]-p1[1])/6)} ${fx2(p2[0])} ${fx2(p2[1])}`;
+      d+=sg[i]=`C${fx2(p1[0]+(p2[0]-p0[0])/6)} ${fx2(p1[1]+(p2[1]-p0[1])/6)} ${fx2(p2[0]-(p3[0]-p1[0])/6)} ${fx2(p2[1]-(p3[1]-p1[1])/6)} ${fx2(p2[0])} ${fx2(p2[1])}`;
     }
     if(cl) d+='Z';
+    sb.d=d; d=d0+d;
   }
   return d;
 }
@@ -7441,7 +7457,7 @@ function drawFlows(){
   // 枝分かれの直後は、口へ行く線も鼻へ行く線も、のどの線の向きのまま少し進んでから、なだらかに分かれる
   const Fa=[F[0]+ftx*4, F[1]+fty*4], F1=[F[0]+ftx*8, F[1]+fty*8];
   // 点線の模様が、のどの線から枝へ途切れずにつながるようにする
-  flowPh=fT.getTotalLength()%7.5;
+  { const q=fT.getAttribute('d'); if(q!==fT._q){ fT._q=q; fT._n=fT.getTotalLength(); } flowPh=fT._n%7.5; }
   // 口の中：上あごと舌のすき間の真ん中を通る
   // 向かい合う舌の点は、今の舌の形の中で一番近い点を、決めておいた点の近くから探す（舌が奥へ引っこんでも、すき間のまん中を通る）
   const mid=FLOW_PAIRS.map(([i,k0])=>{ const P=palNow[i]; let best=1e9,bk=k0;
@@ -7604,9 +7620,9 @@ function loop(now){
   let moving=false;
   for(const k of KEYS){
     const diff=target[k]-state[k];
-    if(Math.abs(diff)>0.0015){ state[k]+=diff*(SPEED[k]||0.15); moving=true; } else state[k]=target[k];
+    if(Math.abs(diff)>0.0015){ state[k]+=diff*(SPEED[k]||0.15); moving=true; } else if(diff!==0){ state[k]=target[k]; moving=true; }
   }
-  if(moving||gest||needRender){ render(now); needRender=false; } else drawVF(now);
+  if(moving||needRender){ render(now); needRender=false; } else drawVF(now);   // 形が変わらない間は、声帯だけ動かす
   raf = (moving||gest||state.fold>0.6) ? requestAnimationFrame(loop) : null;
 }
 
@@ -7710,7 +7726,7 @@ const S=$('spec'), HF={ fold:[0.350,0.285,0.248,0.221,0.198,0.179,0.166,0.152,0.
  f:{norm:[.6,.68,.62,.56,.62,.46,.34,.27,.22,.19,.17,.15,.14,.13,.12,.11,.11,.1,.1,.1],open:[.82,1,.92,.7,.44,.28,.18,.14,.14,.16,.33,.74,.95,.98,.78,.3,.14,.12,.1,.1],Z:[[1,4],[12,15]],k:[[1,5],[1,7],[11,5],[13,7],[13,5]]},
  m:{norm:[.46,.52,.6,.72,.56,.54,.62,.46,.34,.27,.22,.19,.16,.14,.13,.12,.11,.11,.1,.1],open:[.66,.86,1,.84,.52,.32,.2,.15,.14,.17,.36,.78,.97,.94,.74,.28,.14,.12,.1,.1],Z:[[1,4],[12,15]],k:[[1,5],[2,7],[11,5],[12,7],[13,5]]} }, Hz=(n,v)=>mix(HF[sex].norm[n],HF[sex].open[n],v);
 let XD=15,TWO=false,HT=29,HB=23,SW=0,SH=0,bN=[],cap,dots,leg,XS,zn=[],zt=[],zl=[],zs=[],drawn=null;
-function sizeSpec(){ const w=S.clientWidth,h=S.clientHeight; if(!w||!h||(w===SW&&h===SH)) return; SW=w; SH=h; S.setAttribute('viewBox',`0 0 ${w} ${h}`); S.innerHTML=''; const u=(w-28)/20, bw=Math.min(18,u*.62), fs=w<420?12:13, {Z}=HF[sex], L2=5.5*u<150; TWO=w<620; HT=TWO?44:29; HB=L2?38:23; XD=u; XS=n=>14+(n+.5)*u;
+function sizeSpec(){ const {w,h}=SZ(S); if(!w||!h||(w===SW&&h===SH)) return; SW=w; SH=h; S.setAttribute('viewBox',`0 0 ${w} ${h}`); S.innerHTML=''; const u=(w-28)/20, bw=Math.min(18,u*.62), fs=w<420?12:13, {Z}=HF[sex], L2=5.5*u<150; TWO=w<620; HT=TWO?44:29; HB=L2?38:23; XD=u; XS=n=>14+(n+.5)*u;
  zn=Z.map(([a,b])=>mk(S,'rect',{class:'zn',x:XS(a-1)-u*.5,y:HT,width:(b-a+1)*u,height:h-HT-HB+.5,rx:6}));
  bN=HF.fold.map((_,n)=>mk(S,'rect',{class:'new',x:XS(n)-bw/2,width:bw,rx:2}));
  mk(S,'path',{class:'g',d:`M10,${h-HB+.5} H${w-10}`}); dots=mk(S,'path',{class:'old'}); cap=mk(S,'text',{class:'t',x:14,y:20,'font-size':fs}); { const e=mk(S,'text',{class:'s',x:w-14,y:TWO?18:20,'text-anchor':'end','font-size':11}); e.textContent='倍音のイメージ'; } leg=mk(S,'g',{transform:TWO?'translate(0 15)':'translate(-96 0)'}); leg.innerHTML=`<path class="old" d="M${w-76},16 h20"/><text class="s" x="${w-14}" y="20" text-anchor="end" font-size="11">狭い喉</text>`;
@@ -8620,7 +8636,7 @@ const S=$('spec'); let SW=0,SH=0,TWO=false,HT=30,HB=24,G=null; let VS=0; const g
 const CAP={sing:['胸とお腹を凹ませずに、','最後まで安定して歌う。'],life:['浅い息の、くり返し。','話すだけなら足りる。']};
 const FST=2.1, PAS=u=>{ const v=sing(Math.min(.9999,IN[1]+(u-IN[1])*FST)).V; return u<IN[1]+(1-IN[1])/FST?(v-REST)/(1-REST):0; }; // 抗わない時：青い線と同じ形で、2倍くらい速く下りる（イメージ）
 function curve(k,a=0,b=1){ let d=''; const n=480; for(let i=0;i<=n;i++){ const u=mix(a,b,i/n); d+=(i?'L':'M')+f1(gx(u))+','+f1(gy(at(u,k).V)); } return d; }
-function sizeG(){ const w=S.clientWidth,h=S.clientHeight,key=[w,h,kind].join(); if(!w||!h||S._k===key) return; S._k=key; SW=w; SH=h; TWO=w<620; HT=TWO?46:32; S.setAttribute('viewBox',`0 0 ${w} ${h}`); S.innerHTML=''; const si=kind==='sing', nw=w<420, fs=nw?12:13; VS=si&&h>195?(h>300?76:52):0; const b=h-HB-VS, T=(c,x,y,z,q,a='middle')=>{ const e=mk(S,'text',{class:c,x,y,'text-anchor':a,'font-size':z}); e.textContent=q; return e; };
+function sizeG(){ const {w,h}=SZ(S),key=[w,h,kind].join(); if(!w||!h||S._k===key) return; S._k=key; SW=w; SH=h; TWO=w<620; HT=TWO?46:32; S.setAttribute('viewBox',`0 0 ${w} ${h}`); S.innerHTML=''; const si=kind==='sing', nw=w<420, fs=nw?12:13; VS=si&&h>195?(h>300?76:52):0; const b=h-HB-VS, T=(c,x,y,z,q,a='middle')=>{ const e=mk(S,'text',{class:c,x,y,'text-anchor':a,'font-size':z}); e.textContent=q; return e; };
  mk(S,'path',{class:'ar',d:`${curve(kind)} L${f1(gx(1))},${b} L${f1(gx(0))},${b}Z`}); G={ad:mk(S,'path',{class:'ad'})};
  if(si){ // 山吹色＝抗った分だけ、長く残る息（抗わない時の線と、歌っている線の間）
   const up=[], dn=[], ue=IN[1]+(1-IN[1])/FST; for(let i=0;i<=120;i++){ const u=mix(IN[1],.9999,i/120); up.push(Pt([gx(u),gy(sing(u).V)])); } for(let i=0;i<=80;i++){ const u=mix(IN[1],ue-.0001,i/80); dn.push(Pt([gx(u),gy(PAS(u))])); }
@@ -8665,7 +8681,7 @@ const pF=document.querySelector('.pFig'), look=w=>{ pF.classList.toggle('f',w===
 document.querySelector('.pages').addEventListener('click',e=>{ const a=e.target.closest('a'); if(!a) return; e.preventDefault(); parent.showPage(a.dataset.page); });
 { let q=null; const g=document.querySelector('.stage'); g.addEventListener('touchstart',e=>{ q=e.touches.length===1&&!e.target.closest('input,button,.pair,#spec')?[e.touches[0].clientX,e.touches[0].clientY]:null; },{passive:true}); g.addEventListener('touchend',e=>{ if(!q) return; const c=e.changedTouches[0], dx=c.clientX-q[0], dy=c.clientY-q[1]; q=null; if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*2) koeSwipe(dx<0?1:-1); },{passive:true}); }
 window.kokyuAt=v=>{ auto=false; goal=null; t=v; paint(); }; // 試す時用：好きな時点で止める
-function tick(now){ requestAnimationFrame(tick); const dt=Math.min(60,now-last)/1000; last=now; if(M5){ tick5(now,dt); return; } if(!S.clientWidth) return;
+function tick(now){ requestAnimationFrame(tick); const dt=Math.min(60,now-last)/1000; last=now; if(M5){ tick5(now,dt); return; } if(!SZ(S).w) return;
  if(auto) t=(t+dt/T)%1; else if(goal!==null){ t=Math.min(goal,t+dt/T*(slow?.33:1)); if(t>=goal) goal=null; }
  const s=at(t), ph=phase(), mv=auto||goal!==null;
  PR.firstElementChild.style.transform=`translateX(${ph==='in'?0:100}%)`; PR.classList.toggle('off',!ph); PR.classList.toggle('play',!!ph&&mv);
@@ -9237,18 +9253,19 @@ function paint1(){ const any=on1.some(x=>x), u=used(), w=u.reduce((m,i)=>Math.ab
 let vp=[0,0,0,0],last=0,run=false;
 function drawWave(){ const s=$('wave'),W=s.clientWidth,H=s.clientHeight; if(!W)return; const snd=on1.filter(x=>x).length, u=snd===1?[on1.indexOf(true)]:used(), n=u.length, sp=spread(u), bad=u.some(i=>Math.abs(ct[i])>GOOD), real=snd>1&&ac&&duo&&sp<=8&&!calm, now=real?ac.currentTime:0;
   const ph=i=>snd>1&&ct[i]?(real?phase(i,now)*(oc(i)?2:1):vp[i]):0;   // ズレていない人（0cent）の波は、正しい音とそろえたまま
-  drawVoices([0,1,2,3].map(ph),snd); const P=u.map(ph), D=u.map(i=>TAU*dd(i)*2/W), up=[],dn=[], M=H/2, amp=snd===1?.5:n===2?.8:1, st=Math.max(.75,W/900);
+  drawVoices([0,1,2,3].map(ph),snd); const P=u.map(ph), D=u.map(i=>TAU*dd(i)*2/W), up=[],dn=[], M=H/2, amp=snd===1?.5:n===2?.8:1, st=Math.max(.75,W/900), key=[W,H,snd,bad,...P,...D].join(); if(s._k===key)return; s._k=key;   // 前と同じ形なら、計算もしない
   for(let x=0;x<=W+.01;x+=st){ let c=0,q=0; for(let k=0;k<n;k++){ const a=P[k]-D[k]*(W-x); c+=Math.cos(a); q+=Math.sin(a); } const e=Math.sqrt(((c*c+q*q)/(n*n)+.012)/1.012), h=e*amp*(M-3); up.push(x.toFixed(1)+' '+(M-h).toFixed(1)); dn.push(x.toFixed(1)+' '+(M+h).toFixed(1)); }
   const c=!snd?'#a3b3bb':bad?'#d93d17':'#00a0e3';
   s.setAttribute('viewBox',`0 0 ${W} ${H}`); const A='M'+up.join('L'),B='M'+dn.join('L'); $('wf').setAttribute('d',A+'L'+dn.reverse().join('L')+'Z'); $('wf').setAttribute('fill',c); $('wf').setAttribute('fill-opacity',snd?.22:.14);
   $('wl').setAttribute('d',A+B); $('wl').setAttribute('fill','none'); $('wl').setAttribute('stroke',c); $('wl').setAttribute('stroke-width',sp>14?1:1.8); $('wl').setAttribute('stroke-linejoin','round'); }
 // 4人の声の波：正しい音の波は止まったまま。ズレた声の波は、ズレの分だけ横に流れていく（山がそろわなくなる）
 // 4本の波を並べて描く（単音と和音で同じ形）。rows：[名前, 位置のずれ, 横幅に入る波の数, 色, 薄くするか]
-function waveRows(s,rows){ const W=s.clientWidth,H=s.clientHeight; if(!W)return; const L=W<420?58:74, rh=H/rows.length; let g='';
-  rows.forEach(([nm,P,cyc,c,dim],i)=>{ const y=rh*i+rh/2, a=rh*.36, w=(W-L-4)/cyc, pts=[];
-    for(let x=0;x<=W-L-4+.01;x+=1.2){ pts.push((L+x).toFixed(1)+' '+(y-a*Math.cos(TAU*x/w-P)).toFixed(1)); }
-    g+=`<line x1="${L}" x2="${W-4}" y1="${y}" y2="${y}" stroke="#e3eff5" stroke-width="1"/><text x="0" y="${y+4.5}">${nm}</text><path d="M${pts.join('L')}" fill="none" stroke="${c}" stroke-width="1.8" stroke-linejoin="round" opacity="${dim?.28:1}"/>`; });
-  s.setAttribute('viewBox',`0 0 ${W} ${H}`); s.innerHTML=g; }
+function waveRows(s,rows){ const W=s.clientWidth,H=s.clientHeight; if(!W)return; const L=W<420?58:74, rh=H/rows.length, Y=i=>rh*i+rh/2, key=[W,H,...rows.map(q=>[q[0],q[3],!!q[4]])].join();
+  if(s._k!==key){ s._k=key; s._p=[]; s.setAttribute('viewBox',`0 0 ${W} ${H}`);   // 名前・色・大きさが変わった時だけ、作り直す
+    s.innerHTML=rows.map(([nm,,,c,dim],i)=>`<line x1="${L}" x2="${W-4}" y1="${Y(i)}" y2="${Y(i)}" stroke="#e3eff5" stroke-width="1"/><text x="0" y="${Y(i)+4.5}">${nm}</text><path fill="none" stroke="${c}" stroke-width="1.8" stroke-linejoin="round" opacity="${dim?.28:1}"/>`).join(''); s._e=s.querySelectorAll('path'); }
+  rows.forEach(([,P,cyc],i)=>{ const q=P+'/'+cyc; if(s._p[i]===q)return; s._p[i]=q; const y=Y(i), a=rh*.36, w=(W-L-4)/cyc, pts=[];
+    for(let x=0;x<=W-L-4+.01;x+=1.2) pts.push((L+x).toFixed(1)+' '+(y-a*Math.cos(TAU*x/w-P)).toFixed(1));
+    s._e[i].setAttribute('d','M'+pts.join('L')); }); }
 // 単音：正しい音の波は止まったまま。ズレた声の波は、ズレの分だけ横に流れていく（山がそろわなくなる）
 function drawVoices(P,snd){ const W=$('vw').clientWidth; waveRows($('vw'),['正しい音','2人目','3人目','4人目'].map((n,i)=>[n,P[i],(W<420?4:6)/(oc(i)?2:1),Math.abs(ct[i])>GOOD?'#d93d17':'#00a0e3',snd&&!on1[i]])); }
 function loop(){ if(run)return; run=true; last=0; const f=n=>{ if(on1.filter(x=>x).length<2){run=false;drawWave();return;} if(last&&!calm){ const k=Math.min(1,3/Math.max(.01,spread(used()))), d=Math.min(.1,(n-last)/1000); vp=vp.map((p,i)=>!ct[i]?0:p+TAU*dd(i)*k*d); } last=n; drawWave(); requestAnimationFrame(f); }; requestAnimationFrame(f); }
@@ -9355,7 +9372,7 @@ function drawChord(){ const s=$('wave2'),W=s.clientWidth,H=s.clientHeight; if(!W
     up.push(x.toFixed(1)+' '+(M-h).toFixed(1)); dn.push(x.toFixed(1)+' '+(M+h).toFixed(1)); }
   s.setAttribute('viewBox',`0 0 ${W} ${H}`); const A='M'+up.join('L'),Bp='M'+dn.join('L'); $('wf2').setAttribute('d',A+'L'+dn.reverse().join('L')+'Z'); $('wf2').setAttribute('fill',c); $('wf2').setAttribute('fill-opacity',pl?.22:.14);
   $('wl2').setAttribute('d',A+Bp); $('wl2').setAttribute('fill','none'); $('wl2').setAttribute('stroke',c); $('wl2').setAttribute('stroke-width',1.6); $('wl2').setAttribute('stroke-linejoin','round');
-  $('wp2').className='wp'+(pl?' on':'')+(bad?' ng':''); $('wp2').innerHTML=ICON; }
+  { const e=$('wp2'), c2='wp'+(pl?' on':'')+(bad?' ng':''); if(e._c!==c2){ e._c=c2; e.className=c2; e.innerHTML=ICON; } } }
 // 鳴っている間だけ動かす。速い揺れは目がチカチカするので、ゆっくり流す
 function loop2(){ if(run2)return; run2=true; last2=0; const f=n=>{ if(!play2||document.body.dataset.step!=='2'){run2=false;drawChord();return;}
   if(last2&&!calm){ const d=Math.min(.1,(n-last2)/1000), D=[0,1,2,3].map(dHz2), k=Math.min(1,3/Math.max(.01,...D.map(Math.abs)));
@@ -13359,13 +13376,13 @@ async function start(){
   muteUntil=0; tLast=-9; spc=null; setRange(); hist=[]; setMic(true);
   stream.getTracks().forEach(t=>t.onended=()=>{ if(stream)stop(); });   // ほかのアプリがマイクを取った時
   ac.onstatechange=()=>{ if(ac&&ac.state!=='running'&&ac.state!=='closed')ac.resume().catch(()=>{}); };
-  awake(); loop();
+  heard=performance.now(); dozed=false; awake(); loop();
 }
 function stop(){ sleepOK(); cancelAnimationFrame(raf); raf=0; muteUntil=0; if(stream)stream.getTracks().forEach(t=>t.stop()); stream=null; an=null; hp=null; lp=[]; tone=null; kbOn=null; if(ac){ try{ac.close();}catch(e){} } ac=null; setMic(false); sfv=null; drawSF(); redraw(); }
 // マイクが使えない時：マイクの印に赤い斜めの線を付けて、理由は設定の中に出す（画面には日本語を出さない）
 function fail(msg){ $('errP').textContent=msg; $('err').hidden=false; $('mic').classList.add('ng'); $('menu').hidden=false; document.querySelector('.shin').scrollTop=0; }
 function setMic(on){ const b=$('mic'); b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); $('micT').textContent=on?'Stop':'Start'; }
-let tLast=-9;
+let tLast=-9, heard=0, dozed=false;   // 3分間、声が無ければ、画面が消えるのを許す（置き忘れで電池が無くなるのを防ぐ）。声がすれば、また消えなくなる
 function loop(){
   raf=requestAnimationFrame(loop); if(!an)return;
   if(ac.state!=='running'){ ac.resume().catch(()=>{}); return; }   // 一時停止されていたら、起こす
@@ -13375,6 +13392,7 @@ function loop(){
   const lv=v=>Math.max(0,Math.min(1,(Math.log10(Math.max(v,1e-5))+4)/3.5));   // 0.0001〜0.3 を0〜1に
   $('lv').firstChild.style.height=(lv(e)*100)+'%'; $('lv').firstChild.classList.toggle('lo',e<OPT.gate); $('lv').lastChild.style.bottom=(lv(OPT.gate)*100)+'%';
   hist.push([now,s.on&&s.raw!==null?s.raw:null]); while(hist.length&&now-hist[0][0]>LEN+.2)hist.shift();
+  { const t=performance.now(); if(s.on){ heard=t; if(dozed){ dozed=false; awake(); } } else if(!dozed&&t-heard>180000){ dozed=true; sleepOK(); } }
   if(s.on){ last=s.m; tLast=now; show(s.m,'on'); } else if(last!==null&&now-tLast<60) show(last,'hold'); else show(null,'idle');
   fa.getFloatFrequencyData(fd); pushSpec(now); if(s.on&&r)measureSF(now); else if(now-sfT>.35)sfv=null; drawSF();   // 声が止まったら、横の棒も戻す
   drawGraph(now);
@@ -13589,13 +13607,15 @@ function plan(){ const lim=ac.currentTime+.12; while(tAt(nq/S.div)<lim){ const q
 function rebase(f){ if(on){ const n=ac.currentTime; q0=qAt(n); t0=n; } f(); }
 // 構えた所（一番高い所＝速さゼロ）から手を離す。だから、始まりもなめらか
 const HOLD=()=>.5;
-async function start(){ getAC(); try{ await Promise.race([ac.resume(),new Promise(r=>setTimeout(r,400))]); }catch(e){} if(on)return; b0=0; nq=0; q0=HOLD()-1; t0=ac.currentTime+.06; on=true; vq=null; plan(); timer=setInterval(plan,25); awake(); btn(); }
-function stop(){ if(!on)return; offQ=vq===null?q0:vq; offT=performance.now(); on=false; clearInterval(timer); sleepOK(); if(out){ const o=out; o.gain.setTargetAtTime(0,ac.currentTime,.01); setTimeout(()=>o.disconnect(),300); mkOut(); } btn(); }
+async function start(){ getAC(); try{ await Promise.race([ac.resume(),new Promise(r=>setTimeout(r,400))]); }catch(e){} if(on)return; b0=0; nq=0; q0=HOLD()-1; t0=ac.currentTime+.06; on=true; vq=null; plan(); timer=setInterval(plan,25); awake(); touch(); btn(); poke(); }
+function stop(){ if(!on)return; offQ=vq===null?q0:vq; offT=performance.now(); on=false; poke(); clearInterval(timer); sleepOK(); if(out){ const o=out; o.gain.setTargetAtTime(0,ac.currentTime,.01); setTimeout(()=>o.disconnect(),300); mkOut(); } btn(); }
 function btn(){ $('go').classList.toggle('on',on); $('go').setAttribute('aria-pressed',on); $('goT').textContent=on?'Stop':'Start'; }
 const toggle=()=>on?stop():start();
 const NV=(()=>{ try{ return top.navigator; }catch(e){ return navigator; } })(); let wake=null;
 async function awake(){ try{ const w=await NV.wakeLock.request('screen'); if(!on||wake){ w.release(); return; } wake=w; w.addEventListener('release',()=>{ if(wake===w)wake=null; }); }catch(e){} }
 function sleepOK(){ const w=wake; wake=null; if(w)w.release().catch(()=>{}); }
+let idleT=0; function touch(){ clearTimeout(idleT); if(on){ if(!wake)awake(); idleT=setTimeout(sleepOK,1800000); } }   // 30分さわらなければ、画面が消えるのを許す（置き忘れを防ぐ）
+document.addEventListener('pointerdown',touch,{capture:true,passive:true});
 document.addEventListener('visibilitychange',()=>{ if(document.hidden)stop(); });
 
 // ── 動き ── q（拍の流れ）から、場所を決める
@@ -13628,8 +13648,11 @@ function ring(x,y,s,big,flat,col=C.main){ if(!live||s<0||s>.42)return; const e=s
 function label(x,y,n,act,r){ if(act)orb(x,y,r,K[kb(n-1)]); else if(free){ g.strokeStyle=C.dot; g.lineWidth=1.3; g.beginPath(); g.arc(x,y,r,0,7); g.stroke(); } if(free)return;   // 拍子なしの時は、数字を出さない
   g.fillStyle=act?'#111':C.sub; g.font=`600 ${Math.round(r*1.15)}px "Noto Sans",sans-serif`; g.textAlign='center'; g.textBaseline='alphabetic'; g.fillText(n,x,y+r*.42); }
 let live=false;
+// 止まっている時は描くのを休む（電池のため）。何かさわった時・大きさや色が変わった時だけ、poke() で少しの間だけ描く
+let pokeT=0, going=false; function poke(){ pokeT=performance.now(); if(!going){ going=true; requestAnimationFrame(draw); } }
 function draw(now){
-  requestAnimationFrame(draw); if(!W||(document.hidden))return;
+  if(on||now-pokeT<900) requestAnimationFrame(draw); else going=false;
+  if(!W||(document.hidden))return;
   C=PAL[root.classList.contains('dark')?'d':'l']; g.clearRect(0,0,W,H); g.lineCap='round'; g.lineJoin='round';
   // 耳に届く時刻に合わせる（スピーカーやBluetoothの遅れの分だけ、動きも待つ）
   if(on){ const lat=ac.outputLatency||ac.baseLatency||0, raw=qAt(ac.currentTime-lat); if(vq===null||Math.abs(raw-vq)*T()>.06)vq=raw; else{ vq+=(now-last)/1000/T(); vq+=(raw-vq)*.12; } vq=Math.max(vq,HOLD()-1); live=vq>HOLD()-1; }
@@ -13726,7 +13749,7 @@ const TERM=[[40,'Grave'],[60,'Largo'],[66,'Larghetto'],[76,'Adagio'],[108,'Andan
 paint();
 // 速さの数字。8分の6などは［付点4分＝○］と［8分＝○］の両方をいつも出し、小さい方を押すと入れかわる（速さそのものは変わらない）
 const U=()=>eighth()?3:1, disp=()=>Math.round(S.bpm*U());
-function show(){ const e=eighth(), v=disp(); $('num').textContent=v; $('unit').innerHTML=(comp?e?SML():BIG():note(1,0))+'='; $('word').textContent=TERM.find(t=>Math.round(S.bpm*(q6&&e?3:1))<t[0])[1];
+function show(){ poke(); const e=eighth(), v=disp(); $('num').textContent=v; $('unit').innerHTML=(comp?e?SML():BIG():note(1,0))+'='; $('word').textContent=TERM.find(t=>Math.round(S.bpm*(q6&&e?3:1))<t[0])[1];
   $('alt').hidden=!comp; if(comp){ $('alt').innerHTML=(e?BIG():SML())+'='+Math.round(S.bpm*(e?1:3)); $('alt').setAttribute('aria-label',e?'大きい音符で合わせる':'小さい音符で合わせる'); }
   const r=$('spd'); r.min=LO*U(); r.max=HI*U(); r.value=v; fill(r); keep(); }
 function setB(v){ v=clamp(Math.round(v),LO*U(),HI*U())/U(); rebase(()=>{ S.bpm=v; }); show(); }
@@ -13741,10 +13764,42 @@ $('tap').onpointerdown=tap; $('tap').onclick=e=>{ if(e.detail===0)tap(e); };
 $('go').onclick=toggle; $('stage').onclick=toggle;
 document.addEventListener('keydown',e=>{ if(e.code==='Space'&&!e.repeat&&!e.target.closest('button')){ e.preventDefault(); toggle(); } });
 document.querySelector('.pages').onclick=e=>{ const a=e.target.closest('a'); if(!a)return; e.preventDefault(); if(a.dataset.page==='tempo')return; stop(); try{ parent.showPage&&parent!==window&&parent.showPage(a.dataset.page); }catch(_){} };
-show(); size(); addEventListener('resize',size); new ResizeObserver(size).observe($('ctl0')); if(document.fonts)document.fonts.ready.then(size); requestAnimationFrame(draw);
+show(); size(); addEventListener('resize',size); new ResizeObserver(size).observe($('ctl0')); if(document.fonts)document.fonts.ready.then(()=>{ size(); poke(); }); poke();
+for(const e of ['pointerdown','pointerup','click','input','change','keydown'])addEventListener(e,poke,{capture:true,passive:true}); addEventListener('pointermove',e=>{ if(e.buttons)poke(); },{passive:true});
+new MutationObserver(poke).observe(root,{attributes:true,attributeFilter:['class']}); new ResizeObserver(poke).observe($('stage')); document.addEventListener('visibilitychange',poke);
 <\/script>
 </body>
 </html>
+</script>
+<script type="text/plain" id="napC">
+// 電池を減らさない仕掛け（全ページの先頭に入る）
+// 1. 見ていないページは、動きを完全に止める（外側の naps() が nap(true) を呼ぶ。戻ると、続きから動く）
+// 3. 前と同じ形・同じ文字の書き直しは、何もしない（図は毎コマ書き直しているが、半分以上は前と同じ）
+// 4. 1秒に120回描ける画面でも、60回までにする（図は60回でなめらかに見えるように作ってある）
+// 2. 音が鳴り終わって20秒たったら、音の仕組みを眠らせる。次に鳴らす時は、各ページの resume() で起きる
+{ const R=window.requestAnimationFrame.bind(window), C=window.cancelAnimationFrame.bind(window), acs=new Set(); let wait=new Map(), z=false, n=0, last=0, tm=0, id=0, lt=0, far=false;
+  const hold=()=>z||(far&&!busy()), go=()=>{ if(wait.size&&!id&&!hold()) id=R(beat); };
+  const beat=t=>{ id=0; if(hold()) return; if(t-lt<10.5&&t>=lt){ id=R(beat); return; } lt=t; const w=wait; wait=new Map(); cur=w; for(const [i,f] of w) if(w.has(i)) try{ f(t); }catch(e){ setTimeout(()=>{ throw e; }); } cur=null; };
+  let cur=null;
+  window.requestAnimationFrame=f=>{ wait.set(++n,f); if(!id) go(); return n; };
+  window.cancelAnimationFrame=i=>{ wait.delete(i); if(cur) cur.delete(i); };
+  { const E=Element.prototype, set=E.setAttribute, get=E.getAttribute; E.setAttribute=function(k,v){ v=String(v); if(get.call(this,k)!==v) set.call(this,k,v); };
+    const T=Object.getOwnPropertyDescriptor(Node.prototype,'textContent'); Object.defineProperty(E,'textContent',{configurable:true,enumerable:true,get(){ return T.get.call(this); },set(v){ const c=this.firstChild; if(c&&c===this.lastChild&&c.nodeType===3&&c.data===String(v??'')) return; T.set.call(this,v); }}); }
+  // 図の大きさ。毎コマ測り直すと重いので、変わった時だけ測る（毎コマ描いている図だけで使う）
+  { const M=new WeakMap(), up=e=>{ const v=M.get(e); v.w=e.clientWidth; v.h=e.clientHeight; }, ob=new ResizeObserver(L=>L.forEach(x=>up(x.target))); window.SZ=e=>{ if(!M.has(e)){ M.set(e,{}); up(e); ob.observe(e); } return M.get(e); }; }
+  const now=()=>performance.now(), busy=()=>{ try{ return !!SOUND(); }catch(e){ return false; } };
+  const off=()=>acs.forEach(a=>{ if(a.state==='closed') acs.delete(a); else if(a.state==='running') a.suspend().catch(()=>{}); });
+  const arm=()=>{ if(!tm) tm=setTimeout(look,5000); };
+  const look=()=>{ tm=0; if(![...acs].some(a=>a.state==='running')) return; if(busy()) last=now(); if(now()-last>20000) off(); else arm(); };
+  const rest=()=>setTimeout(()=>{ if(z||document.hidden) off(); },450);   // 音が消えきったら、すぐ
+  for(const k of ['AudioContext','webkitAudioContext']){ const A=window[k]; if(A) window[k]=class extends A{ constructor(...a){ super(...a); acs.add(this); last=now(); arm(); } resume(){ last=now(); arm(); setTimeout(go,150); return super.resume(); } }; }
+  for(const e of ['pointerdown','keydown']) addEventListener(e,()=>{ last=now(); },{capture:true,passive:true});
+  document.addEventListener('visibilitychange',()=>{ if(document.hidden) rest(); });
+  window.nap=v=>{ if(v===z) return; z=v; if(z){ if(id) C(id); id=0; rest(); } else go(); };
+  // 5. 動く図が全部、画面の外にある時（下の説明を読んでいる時）は、図を止める。見える所へ戻ると、続きから動く。音が鳴っている間は止めない
+  if(EYE&&window.IntersectionObserver) addEventListener('DOMContentLoaded',()=>{ const on=new Set(), o=new IntersectionObserver(L=>{ L.forEach(x=>on[x.isIntersecting?'add':'delete'](x.target)); far=!on.size; go(); });
+    document.querySelectorAll('svg').forEach(e=>{ if(!e.ownerSVGElement&&!e.closest('details,button,nav')) o.observe(e); }); });
+}
 </script>
 <script>
 // 表紙と9つのページを、この1つのファイルの中で切り替える
@@ -13770,14 +13825,18 @@ function koeKind(v){ if(v===koeK) return; koeK=v; koeOpen(koeN); }
 // 辞典の「ページで見る」から呼ぶ。p ページ・n 上の番号・k 発声⑤の組
 function goTo(p,n,k){ if(p==='trouble'){ koeN=n; if(k) koeK=k; koeOpen(n); return; } openPage(p); if(!n) return; const f=frames[p], b=()=>f.contentDocument.querySelector('#steps [data-n="'+n+'"]'); if(b()) b().click(); else f.addEventListener('load',()=>b().click(),{once:true}); }
 function showPage(n){ if(n==='takai') koeN=4; if(['trouble','takai','hiro','kokyu'].includes(n)) koeOpen(koeN); else openPage(n); }
+// 今、音が鳴っているか（ページごと。鳴っている間は、音の仕組みを眠らせない）。Chord（waon）は、3.5秒で自然に消えるので要らない
+const SOUND={hiro:'document.querySelector("#snd .on")',kokyu:'document.querySelector("#br .on")',trouble:'document.querySelector("#snd.on")',takai:'document.querySelector("#snd.on")',ontei:'on1.some(x=>x)||on2.some(x=>x)',piano:'on.size',tempo:'on',tuner:'stream'};
+function naps(){ for(const k in frames){ try{ const w=frames[k].contentWindow; if(w.nap) w.nap(!frames[k].classList.contains('on')); }catch(e){} } }
 function openPage(n){
   if(!TITLES[n]) n='kyouka';
   if(!frames[n]){ const f=document.createElement('iframe'); f.title=TITLES[n]; f.className='on'; f.allow='microphone; screen-wake-lock; fullscreen';
     f.srcdoc=document.getElementById('src-'+n).textContent.trim().replace(/<\\\/script>/g,'</'+'script>')
-      .replace(/<!--書体(\+?)-->/,(m,p)=>'<style>'+$f('fontA')+(p?$f('fontB'):'')+$f('tabC')+'</'+'style>').replace('<html ',dark?'<html class="dark" ':'<html ');
-    f.onload=putDark;
+      .replace(/<!--書体(\+?)-->/,(m,p)=>'<style>'+$f('fontA')+(p?$f('fontB'):'')+$f('tabC')+'</'+'style>').replace('<html ',dark?'<html class="dark" ':'<html ').replace('<head>',()=>'<head><'+'script>const SOUND=()=>'+(SOUND[n]||'0')+',EYE='+/^(hatsuon|hiro|kokyu|trouble|takai)$/.test(n)+';'+$f('napC')+'</'+'script>');
+    f.onload=()=>{ putDark(); naps(); };
     document.body.appendChild(f); frames[n]=f; }
   for(const k in frames) frames[k].classList.toggle('on',k===n);
+  naps();
   document.title=(n==='kyouka'?'':TITLES[n]+'｜')+'府中西高校合唱部 web強化書';
   try{ history.replaceState(null,'',n==='kyouka'?location.pathname+location.search:'#'+(TITLES[n]==='発声'?'trouble':n)); }catch(e){}
 }
