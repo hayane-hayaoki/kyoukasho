@@ -2,6 +2,21 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
+<script>
+// LINEの中で開かれたら、SafariやChromeで開き直す。開き直せなかった時だけ、開き方の案内を出す（LINE以外では何もしない）
+if(/\bLine\//i.test(navigator.userAgent)){
+  const P='openExternalBrowser=1', q=location.search, A=/Android/i.test(navigator.userAgent), W=location.origin+(A?location.pathname:location.pathname.replace(/[^/]*$/,'')), U=W+(q?q+'&':'?')+P+location.hash, B=A?'Chrome':'Safari', C=W+location.hash;
+  const guide=()=>{ if(document.getElementById('lineG'))return; const d=document.createElement('div'); d.id='lineG'; d.lang='ja'; d.setAttribute('role','dialog'); d.setAttribute('aria-label','開き方の案内');
+    d.innerHTML='<style>#lineG{position:fixed;inset:0;z-index:99;overflow:auto;display:grid;place-items:center;padding:20px;background:#fff;color:#111;font:16px/1.8 -apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}#lineG>div{width:min(420px,100%)}#lineG section+section{margin-top:12px}#lineG .u{margin:10px 0;padding:9px 12px;border-radius:8px;background:#e8f6fc;font-size:14px;line-height:1.6;word-break:break-all;-webkit-user-select:all;user-select:all}#lineG .c{width:100%;padding:11px;border:1px solid #a3b3bb;border-radius:999px;background:#fff;color:#111;font:inherit;font-size:15px;font-weight:700}#lineG h1{margin:0 0 6px;font-size:21px;line-height:1.5;text-align:center}#lineG p{margin:0 0 14px;text-align:center}#lineG a{display:block;margin:18px 0;padding:13px;border:1px solid #12a9dc;border-radius:999px;background:linear-gradient(#66d5f8,#2bbaee);color:#111;font-weight:700;text-align:center;text-decoration:none}#lineG section{padding:14px 18px;border:1px solid #a3b3bb;border-radius:12px}#lineG ol{margin:4px 0 0;padding-left:1.5em}#lineG .k{display:block;margin:18px auto 0;padding:10px 16px;border:0;background:none;color:#5d6a71;font:inherit;font-size:14px;text-decoration:underline}</style>'
+      +'<div><h1>'+B+'で開いてください</h1><p>今は、LINEの中で開いています。<br>このままだと、アイコンを置けません。</p><a href="'+U.replace(/&/g,'&amp;').replace(/"/g,'%22')+'">'+B+'で開く</a><section><b>上のボタンで開けない時</b><ol><li>画面の'+(A?'右上か右下':'右下か右上')+'の「︙」を押す</li><li>「'+(A?'デフォルトのブラウザで開く':'ブラウザで開く')+'」を押す</li></ol></section><section><b>それでもダメな時</b><ol><li>下のアドレスをコピーする</li><li>'+B+'に貼り付けて開く</li></ol><div class="u"></div><button type="button" class="c">アドレスをコピー</button></section><button type="button" class="k">このまま見る</button></div>';
+    const u=d.querySelector('.u'), c=d.querySelector('.c'); u.textContent=C; d.querySelector('.k').onclick=()=>d.remove(); document.body.append(d);
+    // コピー：新しいやり方 → 古いやり方 → どちらもダメなら、文字を選んだ状態にして、長押しでコピーしてもらう
+    const pick=()=>{ const r=document.createRange(), s=getSelection(); r.selectNodeContents(u); s.removeAllRanges(); s.addRange(r); }, done=ok=>{ c.textContent=ok?'コピーしました':'上のアドレスを長押しして、コピーしてください'; };
+    c.onclick=async()=>{ try{ await navigator.clipboard.writeText(C); done(true); }catch(e){ pick(); let ok=false; try{ ok=document.execCommand('copy'); }catch(_){} done(ok); } }; };
+  document.readyState==='loading'?addEventListener('DOMContentLoaded',guide):guide();
+  if(!q.includes(P)) location.replace(U);   // しっぽが無い時だけ。付いているのにLINEの中なら、くり返さずに案内だけ出す
+}
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>歌の強化書をアプリにする</title>
 <link rel="manifest" href="manifest.json">
